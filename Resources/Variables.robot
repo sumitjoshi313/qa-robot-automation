@@ -1,0 +1,266 @@
+*** Variables ***
+# Credentials
+${VALID_USERNAME}         satish.kumar+694@zinc.systems
+${VALID_PASSWORD}         584TuDqvDB&P$y
+#${VALID_USERNAME}         satish.kumar+658@zinc.systems
+#${VALID_PASSWORD}         &4Z4UjUB8M!
+${INVALID_USERNAME}       satish.kumar+658@zinc.syst
+${INVALID_PASSWORD}       fsfbD#zn@vP1C9Gl
+${BROWSER}                chrome
+${HEADLESS}               False
+
+# URLs
+${LOGIN_PAGE_URL}       https://analystuat.staging.zinc.systems/#/auth/login
+${DASHBOARD_PAGE_URL}   https://analystuat.staging.zinc.systems/#/analyst/dashboard
+#${LOGIN_PAGE_URL}       https://analyst.staging.zinc.systems/#/auth/login
+#${DASHBOARD_PAGE_URL}   https://analyst.staging.zinc.systems/#/analyst/dashboard
+
+# Login Page Locators
+${LOGO_IMAGE}           xpath=//img[@alt="Synapse Logo"]
+${HEADER_TEXT}          xpath=//h3[@translate="AUTH.LOGIN.TITLE"]
+${USERNAME_FIELD}       id=email
+${PASSWORD_FIELD}       id=password
+${FORGOT_PASSWORD_BUTTON}  id=btn-forgot-password
+${LOGIN_BUTTON}            id=loginButton
+${HOME_BUTTON}                  xpath=//img[@id='app-logo']
+${ALLOW_BUTTON}                 id=btn-allow-location
+${DISCARD_BUTTON}               xpath=//button[normalize-space()='Discard']
+
+# Home Page Locators
+${APP_LOGO}            xpath=//img[@id='app-logo']
+${ADD_BUTTON}          xpath=//button[@id='btn-quick-add']
+${SEARCH_MODULE}       id=navbar-Search
+${DASHBOARDS_MODULE}   id=navbar-Dashboards
+${EVENTS_MODULE}       id=navbar-Events
+${TASKS_MODULE}        id=navbar-Tasks
+${VERIFY_MODULE}       id=navbar-patrol-management
+${NOTIFICATIONS_MODULE}   id=navbar-Notifications
+${LOCATIONS_MODULE}       id=navbar-Locations
+${DATA_MODULE}            id=navbar-Data
+${MY_PROFILE_MODULE}      id=profile-view
+${LOGOUT_OPTION}          id=btn-logout
+
+
+# Dashboard Page Locators
+${DASHBOARD_HEADER}      xpath=//h3[contains(text(), 'Dashboards')]
+${DASHBOARD_HAMBUGER_BUTTON}      id=btn-hambuger
+${DASHBOARD_ADD_PAGE_BUTTON}      xpath=//button[@id='btn-add-page']
+${DASHBOARD_FILTER_LIST}      id=left-panel-search-box
+${DASHBOARD_PAGES_NAME}      xpath=//i/following-sibling::div[contains(@id,'dynamic-page-title')]
+${DASHBOARD_PAGE_MENU}      id=dashboard-collection-item-menu
+${SELECTED_DASHBOARD_TITLE}      xpath=//h1[@id='dashboard-title']
+${SELECTED_DASHBOARD_DESCRIPTION}      id=dynamic-page-description
+${DASHBOARD_SELECT_TIMEFRAME_DROPDOWN}      id=filter-title
+${DASHBOARD_FILTER_BUTTON}      xpath=//button[@id='btn-dynamicPages-filter']/span/i
+${DASHBOARD_REFRESH_BUTTON}      xpath=//button[@id='btn-dynamicPages-refresh']/span/i
+${DASHBOARD_SHARE_BUTTON}      id=btn-dynamicPages-share
+${DASHBOARD_3DOTS_BUTTON}      id=btn-dynamicPages-screen
+${DASHBOARD_TABS_NAME}                xpath=//*[contains(@id,"dashboard-tab-item")]//following-sibling::span
+${DASHBOARD_ADD_PAGE_TITLE}      xpath=//*[@class='slide-out-form-title']/h2/span[text()='Add Page']
+${DASHBOARD_NAME_FIELD}      id=txt-page-or-tab-title
+${DASHBOARD_DESCRIPTION_FIELD}      id=txt-page-or-tab-description
+${DASHBOARD_ICON_FIELD}      xpath=//div[@id='add-page-icon-container']/div
+${DASHBOARD_ICON_SEARCH_BOX}      id=txt-add-page-icon-search-box
+${DASHBOARD_ICON_RESULT_ITEM}      id=icon-collection-item-1
+${DASHBOARD_CLOSE_BUTTON}      id=btn-slide-out-close
+${DASHBOARD_SAVE_BUTTON}      id=btn-slide-out-confirm
+${DASHBOARD_PAGE1_NAME}      id=left-panel-dynamic-page-title1
+${DASHBOARD_TAB1_NAME}      xpath=//mat-chip[@id='dashboard-tab-item1']/span
+${DASHBOARD_EDIT_PAGE_OPTION}      id=dashboard-collection-item-menu-edit
+${DASHBOARD_DELETE_PAGE_OPTION}      id=dashboard-collection-item-menu-delete
+${DASHBOARD_DELETE_CONFIRMATION}      xpath=//div[@class='col-md-12 text-center confirmation-title']
+${DASHBOARD_DELETE_CONFIRM}      id=btn-delete-confirmation
+${DASHBOARD_DELETE_CANCEL}      id=btn-cancel-confirmation
+
+${DASHBOARD_ADD_WIDGET_BUTTON}      xpath=//button[@id='add-widget-btn']/span/span
+${DASHBOARD_LIST_WIDGET_OPTION}      id=widget-ag-grid
+${DASHBOARD_TEXT_WIDGET_OPTION}      id=widget-text
+${DASHBOARD_COUNT_WIDGET_OPTION}     id=widget-count
+${DASHBOARD_MAP_WIDGET_OPTION}       id=widget-map
+${DASHBOARD_CHART_WIDGET_OPTION}     id=widget-chart
+${DASHBOARD_ADD_WIDGET_SLIDEOUT}     xpath=//*[text()=' Add Widget']
+${DASHBOARD_WIDGET_TYPE_SELECTED}    xpath=//select[@id="select-widget-type"]/option
+${DASHBOARD_WIDGET_TITLE_FIELD}      id=widgetTitle
+${DASHBOARD_DATA_SOURCE}             id=DataSource_dummy
+${DASHBOARD_WIDGET_SIZE}             id=widgetSize_dummy
+${DASHBOARD_INCIDENTS_OPTION}        xpath=//div[@role='option' and text()='Incidents']
+${DASHBOARD_100_WIDGET_SIZE}         xpath=//div[@role='option' and text()='Extra Large (100%)']
+${DASHBOARD_FIRST_NEXT_BUTTON}       id=btnStepFirst
+${DASHBOARD_SECOND_NEXT_BUTTON}      id=btnStepTwo
+${DASHBOARD_BACK_BUTTON}             id=btn-incident-final-configuration
+${DASHBOARD_SUBMIT_BUTTON}           id=btnSubmit
+${DASHBOARD_SAVE_BUTTON}             id=btn-slide-out-confirm
+${DASHBOARD_QUERY_BUILDER_TOGGLE}    xpath=//label[@id='queryBuilder']/span
+${DASHBOARD_EDIT_WIDGET_SLIDEOUT}    xpath=//*[text()=' EDIT Widget']
+${DASHBOARD_SLIDEOUT_TITLE}    xpath=//h3[@class="right-panel-title"]/span
+${DASHBOARD_ADD_FILTER_BUTTON}    id=add-query
+
+# Events Page Locators
+${ADD_EVENT_BUTTON}         xpath=//button[@id='btn-quick-add']
+${ADD_NEW_EVENT_OPTION}     id=btn-incident-add--new
+${NEW_EVENT_BREADCRUMBS}         xpath=//p[contains(text(),'New Event')]
+${EVENT_HEADER}             xpath=//h2[text()='Event']
+${REPORT_STAGE_TITLE}       xpath=//span[@class="workflow-stage-title" and text()='Report']
+${REPORT_STAGE_COUNT}       xpath=//span[@class="zd-workflow-stages-count" and text()='1 of 5']
+${REPORT_STEP_TITLE}        xpath=//button[@class="workflow-step-title" and text()='Reporter']
+${REPORT_STEP_COUNT}        xpath=//span[@class="workflow-stage-mandatory" and text()='1 of 4']
+${LOCATION_STEP_TITLE}        xpath=//button[@class="workflow-step-title" and text()='Location']
+${LOCATION_STEP_COUNT}        xpath=//span[@class="workflow-stage-mandatory" and text()='0 of 1']
+${CATEGORISATION_GROUP_TITLE}  xpath=//h2[@class="question-group-title" and text()='Categorisation']
+${CATEGORY_LABEL}     xpath=//label[text()='Category']
+${CATEGORY_DROPDOWN}  xpath=//input[@id='qincident-category_0_3f4ae840-97a1-4126-9038-9fdecc7789f2_dummy']
+${SUBCATEGORY_LABEL}     xpath=//label[text()='Sub-Category']
+${SUBCATEGORY_DROPDOWN}  xpath=//input[@id='qincident-outcome_0_e27f3f64-3e56-4a2b-9c06-48b80590c8d7_dummy']
+${TYPE_LABEL}     xpath=//label[text()='Type']
+${DATETIME_GROUP_TITLE}  xpath=//h2[@class="question-group-title" and text()='Date / Time']
+${DATETIME_OF_EVENT_LABEL}     xpath=//label[text()='Date and time of the event']
+${DATETIME_OF_EVENT_DROPDOWN}     xpath=//input[@id='qtime-incident_0_bc9efe3f-3500-43c9-86d8-ac905e69d8d5']
+${REPORTED_BY_TITLE}  xpath=//h2[@class="question-group-title" and text()='Reported By']
+${LOGGED_BY_LABEL}     xpath=//label[text()='Logged by']
+${WHO_IS_REPORTER_LABEL}     xpath=//label[text()='Who is the reporter?']
+${IM_REPORTER_OPTION}     xpath=//span[@title="I am the reporter"]
+${INTERNAL_OPTION}     xpath=//span[@title="Internal"]
+${EXTERNAL_OPTION}     xpath=//span[@title="External / Contractor"]
+${MEMBER_OPTION}     xpath=//span[@title="Member of the Public"]
+${NEXT_BUTTON}     xpath=//button[text()='Next']
+${ALARM_ACTIVATIONS_OPTION}     xpath=//div[@role='option' and text()='Alarm Activations']
+${SAVE_BUTTON}     id=incident-workflow-save-as-draft
+${INVESTIGATE_STAGE_TITLE}       xpath=//span[@class="workflow-stage-title" and text()='Investigate']
+${INVESTIGATE_STAGE_COUNT}       xpath=//span[@class="zd-workflow-stages-count" and text()='0 of 1']
+${DETAILS_STEP_TITLE}        xpath=//button[@class="workflow-step-title" and text()='Details']
+${LOCATION_TITLE}     xpath=//h2[@class="question-group-title" and text()='Location']
+${SELECT_EVENT_LOCATION_LABEL}     xpath=//label[text()='Select event location']
+${LOCATE_HEADER}     xpath=//div[text()=' Locate']
+${LOCATE_ICON}       xpath=//zd-toolbar-button[@title='Locate']
+${ADD_HEADER}        xpath=//div[text()=' Add']
+${ADD_LOCATION_ICON}  xpath=//zd-toolbar-button[@title='Add Location']
+${ZOOM_HEADER}     xpath=//div[text()=' Zoom']
+${ZOOM_IN_ICON}      xpath=//zd-toolbar-button[@title='Zoom In']
+${ZOOM_OUT_ICON}     xpath=//zd-toolbar-button[@title='Zoom Out']
+${TOOLS_HEADER}      xpath=//div[text()=' Tools']
+${MAP_BUTTON}      xpath=//button[text()='Map']
+${SATELLITE_BUTTON}      xpath=//button[text()='Satellite']
+${EXPORT_ICON}       xpath=//zd-toolbar-button[@title='MAP.EXPORT']
+${FULL_SCREEN_ICON}  xpath=//zd-toolbar-button[@title='Full Screen']
+${CHOOSE_LOCATION_OPTION}  xpath=//li[text()='Choose location']
+${LOCATE_ME_OPTION}  xpath=//li[text()='Locate Me']
+${NEW_LOCATION_OPTION}  xpath=//li[text()='New location']
+${PLEASE_SELECT_LOCATION_DROPDOWN}  id=select-location-dropdown
+${MAPS_COLLAPSE_ICON}  id=icon-maps-collapse
+${MY_LOCATION_CHIP}     xpath=//SPAN[text()='My Location']
+${LOCATION_CLEAR_ICON}     xpath=//SPAN[@class="mbsc-textfield-tag-clear mbsc-icon mbsc-material"]
+${PREVIOUS_BUTTON}     id=incident-workflow-previous
+${GOOGLE_LOGO}     xpath=//img[@alt="Google"]
+${SPECIFIC_DETAILS_GROUP_TITLE}  xpath=//h2[@class="question-group-title" and text()='Specific Details']
+${DESCRIBE_SPECIFIC_LOCATION_LABEL}     xpath=//label[text()='Describe the specific location']
+${DESCRIBE_SPECIFIC_LOCATION_TEXTBOX}  xpath=//input[@id='qa422397d-bad9-4450-89e0-04419b6b2946_0_a422397d-bad9-4450-89e0-04419b6b2946']
+${REPORTER_STEP_TICKMARK}  xpath=//button[text()='Reporter']//following-sibling::i
+${LOCATION_STEP_TICKMARK}  xpath=//button[text()='Location']//following-sibling::i
+${DETAILS_STEP_TICKMARK}  xpath=//button[text()='Details']//following-sibling::i
+${INVOLVED_ENTITIES_TITLE}        xpath=//button[@class="workflow-step-title" and text()='Involved Entities']
+${ASSESSMENT_TITLE}        xpath=//button[@class="workflow-step-title" and text()='Assessment']
+${ASSOCIATED_WITH_GROUP_TITLE}  xpath=//h2[@class="question-group-title" and text()='Associated With']
+${ADD_PEOPLE_TO_INCIDENT_LABEL}     xpath=//label[text()='Do you want to add people to this incident?']
+${PEOPLE_YES_OPTION}     xpath=//*[@label="Do you want to add people to this incident?"]//span[text()='Yes']//parent::p/input
+${PEOPLE_NO_OPTION}     xpath=//*[@label="Do you want to add people to this incident?"]//span[text()='No']//parent::p/input
+${INVOLVED_ENTITIES_STEP_TICKMARK}  xpath=//button[text()='Involved Entities']//following-sibling::i
+${SUBMIT_BUTTON}     xpath=//button[text()='Submit']
+${UPLOAD_ICON}     id=action-upload
+${EVENT_SUBMIT_CONFIRMATION_POPUP}  xpath=//div/div[text()=' You are about to submit this event. Are you sure you wish to proceed? ']
+${CANCEL_BUTTON}               id=btn-confirmation-cancel
+${PROCEED_BUTTON}               id=btn-confirmation-yes
+${EVENT_ID}               id=incidentID
+${ADD_COST_TO_INCIDENT_LABEL}     xpath=//label[text()='Would you like to add any costs?']
+${COST_YES_OPTION}     xpath=//*[@label="Would you like to add any costs?"]//span[text()='Yes']//parent::p/input
+${COST_NO_OPTION}      xpath=//*[@label="Would you like to add any costs?"]//span[text()='No']//parent::p/input
+
+#Event detail page
+${HAMBURGER_BUTTON}   id=btn-hambuger
+${EVENT_NUMBER}       xpath=//h3[@class="ng-star-inserted"]
+${EVENT_FILTER_LIST}      id=left-panel-search-box
+${EVENT_OVERVIEW_MODULE}      xpath=//i/following-sibling::div[text()='Overview']
+${EVENT_LOCATIONS_MODULE}      xpath=//i/following-sibling::div[text()='Locations']
+${EVENT_INVOLVED_ENTITIES_MODULE}      xpath=//i/following-sibling::div[text()='Involved Entities']
+${EVENT_FILES_MODULE}      xpath=//i/following-sibling::div[text()='Files']
+${EVENT_TASKS_MODULE}      xpath=//i/following-sibling::div[text()='Tasks']
+${EVENT_RESPONSES_MODULE}      xpath=//i/following-sibling::div[text()='Responses']
+${EVENT_LINKED_REPORTS_MODULE}      xpath=//i/following-sibling::div[text()='Linked Reports']
+${EVENT_NOTIFICATIONS_MODULE}      xpath=//i/following-sibling::div[text()='Notifications']
+${EVENT_HOME_BREADCRUMB}      xpath=//p[text()='Home']
+${EVENT_EVENTS_BREADCRUMB}      xpath=//p[text()='Events']
+${EVENT_ID_BREADCRUMB}      xpath=//div[@class="col-md-12 breadcrumbs"]/p[3]
+${EVENT_DATE_TIME_FIELD}      xpath=//div[@id="event-date-time" and contains(text(),'Date and time of the event:')]
+${EVENT_LAST_UPDATED_FIELD}   xpath=//div[@class="last-updated-time ng-star-inserted" and contains(text(),'Last updated:')]
+${EVENT_STATUS_FIELD}      xpath=//span[text()='Status:']
+${EVENT_STATUS_VALUE}      xpath=//span[text()='Status:']/following-sibling::span
+${EVENT_SEVERITY_FIELD}    xpath=//span[text()='Severity:']
+${EVENT_SEVERITY_VALUE}    xpath=//span[text()='Severity:']/following-sibling::span
+${EVENT_PRIORITY_FIELD}    xpath=//span[text()='Priority:']
+${EVENT_PRIORITY_VALUE}    xpath=//span[text()='Priority:']/following-sibling::span
+${EVENT_ASSIGNED_TO_FIELD}    xpath=//span[text()='Assigned to:']
+${EVENT_ASSIGNED_TO_VALUE}    xpath=//span[text()='Assigned to:']/following-sibling::span
+${EVENT_SUMMARY_TAB}    xpath=//span[text()='Summary']
+${EVENT_REPORT_TAB}    xpath=//span[text()='Report']
+${EVENT_INVESTIGATE_TAB}    xpath=//span[text()='Investigate']
+${EVENT_ANALYSE_TAB}    xpath=//span[text()='Analyse']
+${EVENT_LINK_RESOURCES_BUTTON}    id=action-link
+${EVENT_REFRESH_BUTTON}    id=action-refresh
+${EVENT_EDIT_BUTTON}    id=action-edit
+${EVENT_MEDIA_UPLOAD_BUTTON}     id=action-upload
+${EVENT_3DOTS_BUTTON}      id=btn-dynamicPages-screen
+${EVENT_LOCATION_WIDGET}      xpath=//h3[text()=' Location ']
+${EVENT_SUMMARY_WIDGET}      xpath=//h3[text()=' Summary ']
+${EVENT_WRITTEN_SUMMARY_WIDGET}      xpath=//h3[text()=' Written Summary ']
+${EVENT_PINNED_LOCATION}      xpath=//img[@src='https://maps.gstatic.com/mapfiles/transparent.png']
+${EVENT_SEARCH_LOCATION_BOX}      xpath=//*[@id='searchbox-container']
+${EVENT_SEARCH_LABEL}      xpath=//*[text()=' Search']
+${SUMMARY_CATEGORY_LABEL}      xpath=//strong[contains(text(),'Category:')]
+${SUMMARY_OUTCOME_LABEL}      xpath=//strong[contains(text(),'Outcome:')]
+${SUMMARY_TYPE_LABEL}          xpath=//strong[contains(text(),'Type:')]
+${SUMMARY_STATUS_LABEL}     xpath=//strong[contains(text(),'Status')]
+${SUMMARY_STATUS_VALUE}     xpath=//strong[contains(text(),'Status')]/parent::p
+${SUMMARY_PRIORITY_LABEL}   xpath=//strong[contains(text(),'Priority')]
+${SUMMARY_PRIORITY_VALUE}   xpath=//strong[contains(text(),'Priority')]/parent::p
+${SUMMARY_SEVERITY_LABEL}   xpath=//strong[contains(text(),'Severity')]
+${SUMMARY_SEVERITY_VALUE}   xpath=//strong[contains(text(),'Severity')]/parent::p
+${SUMMARY_REPORT_DATE_TIME_LABEL}   xpath=//strong[contains(text(),'Report date & time:')]
+${SUMMARY_REPORT_DATE_TIME_VALUE}   xpath=//strong[contains(text(),'Report date & time:')]/parent::p
+${SUMMARY_CREATED_DATE_TIME_LABEL}   xpath=//strong[contains(text(),'Created date & time :')]
+${SUMMARY_CREATED_DATE_TIME_VALUE}   xpath=//strong[contains(text(),'Created date & time :')]/parent::p
+${SUMMARY_REPORTED_BY_LABEL}   xpath=//strong[contains(text(),'Reported by:')]
+${SUMMARY_REPORTED_BY_VALUE}   xpath=//strong[contains(text(),'Reported by:')]/parent::p
+${SUMMARY_ASSIGNED_TO_LABEL}   xpath=//strong[contains(text(),'Currently assigned to:')]
+${SUMMARY_ASSIGNED_TO_VALUE}   xpath=//strong[contains(text(),'Currently assigned to:')]/parent::p
+${SUMMARY_WRITTEN_SUMMARY_LABEL}   xpath=//b[text()='Written summary']
+${SUMMARY_WRITTEN_SUMMARY_VALUE}   xpath=//b[text()='Written summary']//parent::td/following-sibling::td
+
+
+#Add cost Slideout form
+${ADD_COST_SLIDEOUT_TITLE}   xpath=//h2/span[text()='Add Cost']
+${HOW_MANY_PRODUCTS_QUESTIONS}   xpath=//div/label[text()='How many products are you adding?']
+${PRODUCT_COUNT_DECREMENT}   id=decrement-nbr-count-product-theft
+${PRODUCT_COUNT}   id=nbr-count-product-theft
+${PRODUCT_COUNT_INCREMENT}   id=increment-nbr-count-product-theft
+${TOTAL_AMOUNT}   id=span-product-total-amount
+${TOTAL_RECOVERED}   xpath=//div/span[contains(text(),'Recovered ')]
+${TOTAL_DAMAGED}   xpath=//div/span[@class="mat-tooltip-trigger product-summary-amount" and contains(text(),'Damaged')]
+${COST_CANCEL_BUTTON}      id=btn-slide-out-close
+${COST_CONFIRM_BUTTON}      id=btn-slide-out-confirm
+${COST_CATEGORY_DROPDOWN}  xpath=//input[@id='slct-product-category-0input' and @placeholder='Category']
+${COST_BRAND_TEXT_BOX}  xpath=//*[contains(@id,'txt-product-brand')]
+${COST_NAME_TEXT_BOX}   xpath=//*[contains(@id,'txt-product-name')]
+${COST_CODE_TEXT_BOX}   xpath=//*[contains(@id,'txt-product-code')]
+${COST_VALUE_TEXT_BOX}  xpath=//*[contains(@id,'txt-product-value')]
+${COST_QUANTITY_TEXT_BOX}  xpath=//*[contains(@id,'txt-product-quantity')]
+${COST_RECOVERED_TEXT_BOX}  xpath=//*[contains(@id,'txt-product-recovered')]
+${COST_DAMAGED_TEXT_BOX}  xpath=//*[contains(@id,'txt-product-damaged')]
+${COST_REMOVE_BUTTON}  xpath=//*[contains(@id,'spn-product-remove')]
+${COST_COPY_BUTTON}  xpath=//*[contains(@id,'spn-product-copy')]
+${COST_SUBTOTAL_LABEL}  xpath=//span[contains(text(),'Sub total ')]
+${COST_SUBTOTAL_VALUE}  xpath=//span[contains(text(),'Sub total ')]/following-sibling::span
+${COST_SUB_RECOVERED_VALUE}  xpath=//span[contains(text(),'Recovered')]/following-sibling::span[contains(@id,'span-product-individual-recovered-cost')]
+${COST_SUB_DAMAGED_VALUE}  xpath=//span[contains(text(),'Damaged')]/following-sibling::span[contains(@id,'span-product-individual-damaged-cost')]
+${SURE_TO_EXIT_POPUP}  xpath=//div[text()=' Are you sure you wish to exit? ']
+${UNSAVED_CHANGES_MESSAGE}  xpath=//div[text()=' If you choose to leave now all unsaved changes will be lost ']
+${YES_LEAVE_OPTION}  xpath=//button[text()='Yes, Leave']
+${NO_STAY_OPTION}  xpath=//button[text()='No, Stay']

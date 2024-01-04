@@ -1,0 +1,72 @@
+*** Settings ***
+Library  OperatingSystem
+Library  String
+Library  Collections
+Library  Selenium2Library
+Library  DateTime
+Library           random
+Library  ../MyLibrary.py
+Resource   ../Variables.robot
+Resource   LoginKeywords.robot
+
+*** Keywords ***
+Open Browser And Navigate To Analyst Login Page
+    [Arguments]    ${url}
+    ${chromeOptions} =  evaluate    sys.modules['selenium.webdriver'].ChromeOptions()   sys, selenium.webdriver
+#    call method    ${chromeOptions}     add_argument       --start-maximized
+    ${option}=     run keyword    chrome_open
+    ${path}=       run keyword    get_chromedriver_path
+    open browser    ${url}    chrome  options=${option}  executable_path=${path}
+    set selenium implicit wait  5
+
+Go To Home Page
+    set selenium implicit wait  1
+    press keys    None     ESC
+    go to     ${DASHBOARD_PAGE_URL}
+    ${status}=    run keyword and return status    element should be visible   ${DASHBOARD_CLOSE_BUTTON}
+    run keyword if    '${status}'=='True'       click element    ${DASHBOARD_CLOSE_BUTTON}
+    ${dstatus}=    run keyword and return status    element should be visible    ${DISCARD_BUTTON}
+    run keyword if    '${dstatus}'=='True'       click element    ${DISCARD_BUTTON}
+    WAIT UNTIL ELEMENT IS VISIBLE  ${DASHBOARD_HEADER}  30  Failed to go to dashboard page after 30 secs
+    set selenium implicit wait  5
+
+#Go To Home Page
+#    set selenium implicit wait  1
+#    press keys    None     ESC
+#    ${status}=    run keyword and return status    element should be visible   ${DASHBOARD_CLOSE_BUTTON}
+#    run keyword if    '${status}'=='True'       click element    ${DASHBOARD_CLOSE_BUTTON}
+#    ${status}=    run keyword and return status    element should be visible     ${HOME_BUTTON}
+#    run keyword if    '${status}'=='True'       click element    ${HOME_BUTTON}
+#    run keyword if    '${status}'=='False'      go to     ${DASHBOARD_PAGE_URL}
+#    ${dstatus}=    run keyword and return status    element should be visible    ${DISCARD_BUTTON}
+#    run keyword if    '${dstatus}'=='True'       click element    ${DISCARD_BUTTON}
+##    run keyword if    '${dstatus}'=='False'      go to     ${DASHBOARD_PAGE_URL}
+#    WAIT UNTIL ELEMENT IS VISIBLE  ${DASHBOARD_HEADER}  30  Failed to go to dashboard page after 30 secs
+#    set selenium implicit wait  5
+
+Verify_Elements_In_Page                 #Can pass any list as argument or multiple variables
+    [Arguments]    @{All_Locators}
+    FOR  ${locators}  IN  @{All_Locators}
+        log to console   Verifying "${locators}" is present or not
+        run keyword and continue on failure     Wait Until Page Contains Element   ${locators}   3    ${locators} is not shown
+    END
+
+Open Browser And Login To Analyst App
+     Open Browser And Navigate To Analyst Login Page  ${LOGIN_PAGE_URL}
+     Login With Valid Credentials
+     Verify Login Successful
+
+Get Random Value From Dropdown
+     [Arguments]  ${platform}
+     sleep  5
+     Wait Until Page Contains Element    ${platform}  5  Search Result not shown
+     @{results}    Get Webelements    ${platform}
+     ${first_six_options}=  get slice from list   ${results}  end=-5
+     ${element}=  Evaluate  random.choice($first_six_options)
+     ${value}  get text  ${element}
+     FOR  ${v}  IN  @{results}
+               ${actual} =   get text    ${v}
+               log to console  Value='${actual}'
+    END
+     log to console  Random Selected Value='${element}'
+     [Return]  ${value}
