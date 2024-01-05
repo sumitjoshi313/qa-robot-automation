@@ -77,7 +77,7 @@ Verify Elements In Event Overview Page after Adding A New Event
 
 Verify Adding A New Event Without Adding Any Event Cost
     [Documentation]    Test to Verify adding a new event without adding event cost and verify the elements in Add cost slideout form
-    [Tags]  Add-Event
+    [Tags]  Add-Event1
     Navigate To New Event Page
     Select Event Category  Security & Crime
     Select Event Outcome  Violence
