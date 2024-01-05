@@ -51,6 +51,7 @@ class MyLibrary:
         chrome_options.add_argument("--disable-extensions")
         # chrome_options.add_argument("--disable-notifications")
         chrome_options.add_argument("--start-maximized")
+        chrome_options.add_argument("--headless")
         chrome_options.add_argument("--no-sandbox")
         chrome_options.add_argument("--remote-debugging-pipe")
         chrome_options.add_argument("--disable-dev-shm-usage")
