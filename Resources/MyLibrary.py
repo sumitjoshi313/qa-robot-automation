@@ -48,6 +48,7 @@ class MyLibrary:
         chrome_options.add_experimental_option('prefs', merged_prefs)
         chrome_options.add_experimental_option('extensionLoadTimeout', 60000)
         chrome_options.add_experimental_option("excludeSwitches", ["enable-automation"])
+        chrome_options.set_capability('pageLoadStrategy', 'none')
 
         # Other Chrome options
         chrome_options.add_argument("--disable-extensions")
@@ -56,5 +57,6 @@ class MyLibrary:
         chrome_options.add_argument("--no-sandbox")
         chrome_options.add_argument("--remote-debugging-pipe")
         chrome_options.add_argument("--disable-dev-shm-usage")
+        chrome_options.add_argument('--enable-logging')
 
         return chrome_options
