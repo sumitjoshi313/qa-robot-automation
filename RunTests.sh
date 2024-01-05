@@ -4,10 +4,10 @@
 #TestToRun="Tests/LoginTestSuite.robot"
 
 #***To run Full suite***
-#TestToRun="Tests"
+TestToRun="Tests"
 
 #***To run suite based on tags***
-TestToRun="-i Add-Event Tests"
+#TestToRun="-i Add-Event Tests"
 
 TIMESTAMP=$(date +"%Y_%m_%d_%H_%M_%S")
 #TIMESTAMP=1
