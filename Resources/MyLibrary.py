@@ -47,6 +47,7 @@ class MyLibrary:
         }
         chrome_options.add_experimental_option('prefs', merged_prefs)
         chrome_options.add_experimental_option('extensionLoadTimeout', 60000)
+        chrome_options.add_experimental_option("excludeSwitches", ["enable-automation"])
 
         # Other Chrome options
         chrome_options.add_argument("--disable-extensions")
