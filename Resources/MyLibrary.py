@@ -58,5 +58,16 @@ class MyLibrary:
         chrome_options.add_argument("--disable-dev-shm-usage")
         chrome_options.add_argument('--window-size=1920x1080')
         chrome_options.add_argument('--disable-gpu')
+        chrome_options.add_argument("--disable-extensions")
+        chrome_options.add_argument("--disable-notifications")
+        chrome_options.add_argument("--start-maximized")
+        chrome_options.add_argument("--no-sandbox")
+        chrome_options.add_argument("--remote-debugging-pipe")
+        chrome_options.add_argument("--disable-dev-shm-usage")
+        chrome_options.add_argument('--window-size=1920x1080')
+        chrome_options.add_argument('--disable-gpu')
+        chrome_options.add_argument('--disable-software-rasterizer')
+        chrome_options.add_argument("--enable-logging")
+        chrome_options.add_argument("--log-level=DEBUG")
 
         return chrome_options
