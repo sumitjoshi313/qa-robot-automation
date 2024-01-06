@@ -36,25 +36,22 @@ class MyLibrary:
 
         # Exclude automation switch
         chrome_options.add_argument("--no-sandbox")
-        chrome_options.add_experimental_option("excludeSwitches", ['enable-automation'])
-
         # Set geolocation permission to allow (1: allow, 2: deny)
         merged_prefs = {
             "profile.default_content_setting_values.geolocation": 1,
+            'extensionLoadTimeout': 600000,
             'credentials_enable_service': False,
             'profile': {
                 'password_manager_enabled': False
             }
         }
         chrome_options.add_experimental_option('prefs', merged_prefs)
-        chrome_options.add_experimental_option('extensionLoadTimeout', 600000)
         chrome_options.add_experimental_option("excludeSwitches", ["enable-automation"])
 
         # Other Chrome options
         chrome_options.add_argument("--disable-extensions")
-        # chrome_options.add_argument("--disable-notifications")
+        chrome_options.add_argument("--disable-notifications")
         chrome_options.add_argument("--start-maximized")
-
         chrome_options.add_argument("--remote-debugging-pipe")
         chrome_options.add_argument("--disable-dev-shm-usage")
 
