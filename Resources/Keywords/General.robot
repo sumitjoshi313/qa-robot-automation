@@ -15,11 +15,13 @@ Open Browser And Navigate To Analyst Login Page
     ${chromeOptions} =  evaluate    sys.modules['selenium.webdriver'].ChromeOptions()   sys, selenium.webdriver
 #    call method    ${chromeOptions}     add_argument       --start-maximized
     ${option}=     run keyword    chrome_open
-#    ${path}=       run keyword    get_chromedriver_path
-#    log to console  "====${path}"
-#    open browser    ${url}    chrome  options=${option}  executable_path=${EXECDIR}/Resources/Driver/chromedriver
+    ${path}=       run keyword    get_chromedriver_path
+    log to console  "====${path}"
+        log to console  executable_path='${EXECDIR}/Resources/Driver/chromedriver'
+    open browser    ${url}    chrome  options=${option}  executable_path=${EXECDIR}/Resources/Driver/chromedriver
+
 #    open browser    ${url}    chrome  options=${option}  executable_path=${path}
-    open browser    ${url}    chrome  options=${option}
+#    open browser    ${url}    chrome  options=${option}
     set selenium implicit wait  5
 
 Go To Home Page
