@@ -18,6 +18,7 @@ Open Browser And Navigate To Analyst Login Page
     ${path}=       run keyword    get_chromedriver_path
     log to console  "====${path}"
         log to console  executable_path='${EXECDIR}/Resources/Driver/chromedriver'
+    delete all cookies
     open browser    ${url}    chrome  options=${option}  executable_path=${EXECDIR}/Resources/Driver/chromedriver
 
 #    open browser    ${url}    chrome  options=${option}  executable_path=${path}
