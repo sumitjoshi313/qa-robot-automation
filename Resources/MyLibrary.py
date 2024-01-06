@@ -52,7 +52,9 @@ class MyLibrary:
         chrome_options.add_argument("--disable-extensions")
         chrome_options.add_argument("--disable-notifications")
         chrome_options.add_argument("--start-maximized")
+        chrome_options.add_argument("--disable-gpu")
+        chrome_options.add_argument("--incognito")
         # chrome_options.add_argument("--remote-debugging-pipe")
-        chrome_options.add_argument("--disable-dev-shm-usage")
+        # chrome_options.add_argument("--disable-dev-shm-usage")
 
         return chrome_options
