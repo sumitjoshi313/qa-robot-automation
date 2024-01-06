@@ -12,15 +12,14 @@ Resource   LoginKeywords.robot
 *** Keywords ***
 Open Browser And Navigate To Analyst Login Page
     [Arguments]    ${url}
-    ${chromeOptions} =  evaluate    sys.modules['selenium.webdriver'].ChromeOptions()   sys, selenium.webdriver
-#    call method    ${chromeOptions}     add_argument       --start-maximized
+#    ${chromeOptions} =  evaluate    sys.modules['selenium.webdriver'].ChromeOptions()   sys, selenium.webdriver
+##    call method    ${chromeOptions}     add_argument       --start-maximized
     ${option}=     run keyword    chrome_open
-    ${path}=       run keyword    get_chromedriver_path
-    log to console  "====${path}"
-    log to console  executable_path='${EXECDIR}/Resources/Driver/chromedriver'
-    open browser    ${url}    chrome  options=${option}  executable_path=${EXECDIR}/Resources/Driver/chromedriver
-    delete all cookies
-
+#    ${path}=       run keyword    get_chromedriver_path
+#    log to console  "====${path}"
+#    log to console  executable_path='${EXECDIR}/Resources/Driver/chromedriver'
+#    open browser    ${url}    chrome  options=${option}  executable_path=${EXECDIR}/Resources/Driver/chromedriver
+    open browser    ${url}    chrome  options=${option}
 
 #    open browser    ${url}    chrome  options=${option}  executable_path=${path}
 #    open browser    ${url}    chrome  options=${option}
