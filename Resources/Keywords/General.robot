@@ -13,12 +13,16 @@ Resource   LoginKeywords.robot
 Open Browser And Navigate To Analyst Login Page
     [Arguments]    ${url}
 #    ${chromeOptions} =  evaluate    sys.modules['selenium.webdriver'].ChromeOptions()   sys, selenium.webdriver
-##    call method    ${chromeOptions}     add_argument       --start-maximized
-    ${option}=     run keyword    chrome_open
-#    ${path}=       run keyword    get_chromedriver_path
-     ${path}  set variable  ${EXECDIR}/Resources/Driver/chromedriver
-    log to console  "====${path}"
-    open browser    ${url}    chrome  options=${option}  executable_path=${path}
+#    call method    ${chromeOptions}     add_argument       --start-maximized
+    ${chrome_options}=    Evaluate    sys.modules['selenium.webdriver'].ChromeOptions()    sys
+    Call Method    ${chrome_options}    add_argument    --no-sandbox
+    Open Browser    ${url}    chrome     options=${chrome_options}
+    Maximize Browser Window
+#    ${option}=     run keyword    chrome_open
+##    ${path}=       run keyword    get_chromedriver_path
+#     ${path}  set variable  ${EXECDIR}/Resources/Driver/chromedriver
+#    log to console  "====${path}"
+#    open browser    ${url}    chrome  options=${option}  executable_path=${path}
     set selenium implicit wait  5
 
 Go To Home Page
