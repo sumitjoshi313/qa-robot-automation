@@ -57,5 +57,6 @@ class MyLibrary:
         chrome_options.add_argument("--remote-debugging-pipe")
         chrome_options.add_argument("--disable-dev-shm-usage")
         chrome_options.add_argument("--no-sandbox")
+        chrome_options.add_argument("--headless")
 
         return chrome_options
