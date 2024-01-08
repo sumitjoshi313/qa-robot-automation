@@ -31,9 +31,11 @@ Go To Home Page
     press keys    None     ESC
     go to     ${DASHBOARD_PAGE_URL}
     ${status}=    run keyword and return status    element should be visible   ${DASHBOARD_CLOSE_BUTTON}
-    run keyword if    '${status}'=='True'       click element    ${DASHBOARD_CLOSE_BUTTON}
+    run keyword if    '${status}'=='True'       Execute JavaScript    document.evaluate("//*[@id='btn-slide-out-close']", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.click()
     ${dstatus}=    run keyword and return status    element should be visible    ${DISCARD_BUTTON}
-    run keyword if    '${dstatus}'=='True'       click element    ${DISCARD_BUTTON}
+    run keyword if    '${dstatus}'=='True'        Execute JavaScript    document.evaluate("//button[normalize-space()='Discard']", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.click()
+    ${dstatus}=    run keyword and return status    element should be visible    ${YES_LEAVE_OPTION}
+    run keyword if    '${dstatus}'=='True'        Execute JavaScript    document.evaluate("//button[text()='Yes, Leave']", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.click()
     WAIT UNTIL ELEMENT IS VISIBLE  ${DASHBOARD_HEADER}  30  Failed to go to dashboard page after 30 secs
     set selenium implicit wait  5
 
@@ -77,3 +79,10 @@ Get Random Value From Dropdown
     END
      log to console  Random Selected Value='${element}'
      [Return]  ${value}
+
+Get Cost Without Currency Code
+    [Arguments]  ${Cost}
+    ${numeric_part}    Replace String  ${Cost}  ,  ${EMPTY}
+    ${numeric_part}  extract number   ${numeric_part}
+    ${converted_number}=    Convert To Number    ${numeric_part}
+    [Return]  ${converted_number}

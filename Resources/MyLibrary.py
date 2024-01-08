@@ -56,3 +56,20 @@ class MyLibrary:
             chrome_options.add_argument("--headless")
             chrome_options.add_argument("--window-size=1366,768")
         return chrome_options
+
+    def extract_number(self, text):
+        pattern = r"[^\d]+(\d+\.\d+)"
+
+        # Use regular expression to find the number part
+        match = re.search(pattern, text)
+        if match:
+            number_str = match.group(1)
+            try:
+                # Convert the string to a float and return it
+                return float(number_str)
+            except ValueError:
+                # Invalid number format
+                return None
+        else:
+            # No number found
+            return None

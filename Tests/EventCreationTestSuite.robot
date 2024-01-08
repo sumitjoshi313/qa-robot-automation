@@ -77,7 +77,7 @@ Verify Elements In Event Overview Page after Adding A New Event
 
 Verify Adding A New Event Without Adding Any Event Cost
     [Documentation]    Test to Verify adding a new event without adding event cost and verify the elements in Add cost slideout form
-    [Tags]  Add-Event1
+    [Tags]  Add-Event
     Navigate To New Event Page
     Select Event Category  Security & Crime
     Select Event Outcome  Violence
@@ -93,6 +93,7 @@ Verify Adding A New Event Without Adding Any Event Cost
     Go To Invoved Entities Step
     Go To Add People To Incident And Select No Option
     Go To Add Cost Question And Select Yes Option
+    Increment The Product Number
     Verify Cost Slideout And Its Elements
     Click On Cancel Button In Add Cost Slideout
     Verify Popup And Select Yes Leave Option
@@ -100,3 +101,75 @@ Verify Adding A New Event Without Adding Any Event Cost
     Click On Submit Button
     Verify Confirmation Popup And Select Proceed Option
     Verify Event Created Successfully
+
+Verify Adding A New Event Without Adding Any Event Cost
+    [Documentation]    Test to Verify adding a new event with adding event cost
+    [Tags]  Add-Event
+    Navigate To New Event Page
+    Select Event Category  Security & Crime
+    Select Event Outcome  Violence
+    Select Event Type   Verbal Abuse
+    Verify Reporter Step Is Completed
+    Click On Next Button
+    Select Locate Me Option In Map
+    Verify Location Step Is Completed
+    Click On Next Button
+    Verify Detail Step Is Completed
+    Click On Next Button
+    Verify Assessment Step Title Is Shown
+    Go To Invoved Entities Step
+    Go To Add People To Incident And Select No Option
+    Go To Add Cost Question And Select Yes Option
+    Increment The Product Number
+    Select Any Cost Category
+    Enter Brand Name
+    Enter Product Name
+    Enter Product Code
+    Enter Product Value
+    Enter Product Quantity
+    Enter Product Recovered Quantity
+    Enter Product Damaged Quantity
+    Click On Confirm Button In Add Cost Slideout
+    Click On Submit Button
+    Verify Confirmation Popup And Select Proceed Option
+    Verify Event Created Successfully
+
+Verify Copying Event Cost while Adding A New Event
+    [Documentation]    Test to Verify copying a event cost while adding a new event
+    [Tags]  Add-Event
+    Navigate To New Event Page
+    Select Event Category  Security & Crime
+    Select Event Outcome  Violence
+    Select Event Type   Verbal Abuse
+    Verify Reporter Step Is Completed
+    Click On Next Button
+    Select Locate Me Option In Map
+    Verify Location Step Is Completed
+    Click On Next Button
+    Verify Detail Step Is Completed
+    Click On Next Button
+    Verify Assessment Step Title Is Shown
+    Go To Invoved Entities Step
+    Go To Add People To Incident And Select No Option
+    Go To Add Cost Question And Select Yes Option
+    Increment The Product Number
+    Select Any Cost Category
+    Enter Brand Name
+    Enter Product Name
+    Enter Product Code
+    Enter Product Value
+    Enter Product Quantity
+    Enter Product Recovered Quantity
+    Enter Product Damaged Quantity
+    Verify Subtotal of Product
+    Verify Recovered Subtotal of Product
+    Verify Damaged Subtotal of Product
+    Verify Total Amount Of Products
+    Verify Total Amount Of Recovered Products
+    Verify Total Amount Of Damaged Products
+    Click On Copy Button of Cost
+    Verify Total Amount Of Products
+    Verify Total Amount Of Recovered Products
+    Verify Total Amount Of Damaged Products
+
+

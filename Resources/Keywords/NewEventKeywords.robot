@@ -2,6 +2,9 @@
 Library    Selenium2Library
 Library    Collections
 Library    DateTime
+Library    OperatingSystem
+Library    String
+
 Resource   ../Variables.robot
 Resource   General.robot
 
@@ -216,9 +219,6 @@ Select Locate Me Option And Verify Map Elements
 
 Verify Cost Slideout And Its Elements
     [Documentation]    Verifies elements on the cost slideout.
-    Wait Until Element Is Visible    ${ADD_COST_SLIDEOUT_TITLE}  10   Add Cost slideout is not shown
-    CLICK ELEMENT  ${PRODUCT_COUNT_INCREMENT}
-    sleep  0.5
     @{Add_Cost_Locators} =     Create List    ${HOW_MANY_PRODUCTS_QUESTIONS}    ${PRODUCT_COUNT_DECREMENT}   ${PRODUCT_COUNT}
                          ...      ${PRODUCT_COUNT_INCREMENT}   ${TOTAL_AMOUNT}   ${TOTAL_RECOVERED}    ${TOTAL_DAMAGED}
                          ...      ${COST_CANCEL_BUTTON}   ${COST_CONFIRM_BUTTON}   ${COST_CATEGORY_DROPDOWN}   ${COST_BRAND_TEXT_BOX}
@@ -242,3 +242,176 @@ Verify Popup And Select Yes Leave Option
     wait until element is visible  ${SURE_TO_EXIT_POPUP}
     wait until element is visible  ${UNSAVED_CHANGES_MESSAGE}
     click element  ${YES_LEAVE_OPTION}
+
+Increment The Product Number
+    Wait Until Element Is Visible    ${PRODUCT_COUNT_INCREMENT}  10   Product count increment + button is not shown
+    CLICK ELEMENT  ${PRODUCT_COUNT_INCREMENT}
+    sleep  0.5
+
+Select Any Cost Category
+    Wait Until Element Is Visible    ${COST_CATEGORY_DROPDOWN}  30   Cost category dropedown is not shown
+    click element  ${COST_CATEGORY_DROPDOWN}
+    sleep  0.5
+    wait until element is visible    ${COST_CATEGORY_OPTIONS}       10     No Cost Category option is shown
+    ${Cost_Category}  get text  ${COST_CATEGORY_OPTIONS}
+    click element    ${COST_CATEGORY_OPTIONS}
+    log to console  Selected cost category is "${Cost_Category}"
+    set suite variable  ${Selected_Cost_Category}  ${Cost_Category}
+
+Enter Brand Name
+    scroll element into view  ${COST_BRAND_TEXT_BOX}
+    ${Current_Time} =    Get Current Date   increment=00:00:00  result_format=%m-%d_%H-%M-%S
+    ${Brand_Name}  set variable    Automated BrandName @ ${Current_Time}
+    wait until element is visible  ${COST_BRAND_TEXT_BOX}
+    input text  ${COST_BRAND_TEXT_BOX}  ${Brand_Name}
+    log to console  Added brand name is "${Brand_Name}"
+    set suite variable  ${Added_Brand_Name}  ${Brand_Name}
+
+Enter Product Name
+    scroll element into view  ${COST_NAME_TEXT_BOX}
+    ${Current_Time} =    Get Current Date   increment=00:00:00  result_format=%m-%d_%H-%M-%S
+    ${Product_Name}  set variable    Automated Name @ ${Current_Time}
+    wait until element is visible  ${COST_NAME_TEXT_BOX}
+    input text  ${COST_NAME_TEXT_BOX}  ${Product_Name}
+    log to console  Added product name is "${Product_Name}"
+    set suite variable  ${Added_Product_Name}  ${Product_Name}
+
+Enter Product Code
+    scroll element into view  ${COST_CODE_TEXT_BOX}
+    ${Product_Code}=    Generate Random String    10    [NUMBERS] [UPPERCASE] [LOWERCASE]
+    wait until element is visible  ${COST_CODE_TEXT_BOX}
+    input text  ${COST_CODE_TEXT_BOX}  ${Product_Code}
+    log to console  Added product Code is "${Product_Code}"
+    set suite variable  ${Added_Product_Code}  ${Product_Code}
+
+Enter Product Value
+    scroll element into view  ${COST_VALUE_TEXT_BOX}
+    ${Product_Value}=    Evaluate    round(random.uniform(0, 100), 2)
+    wait until element is visible  ${COST_VALUE_TEXT_BOX}
+    input text  ${COST_VALUE_TEXT_BOX}  123456789012345678
+    capture page screenshot
+    input text  ${COST_VALUE_TEXT_BOX}  ${Product_Value}
+    log to console  Added product value is "${Product_Value}"
+    set suite variable  ${Added_Product_Value}  ${Product_Value}
+
+Enter Product Quantity
+    scroll element into view  ${COST_QUANTITY_TEXT_BOX}
+    ${Product_Quantity}=    Evaluate    random.randint(1, 100)
+    wait until element is visible  ${COST_QUANTITY_TEXT_BOX}
+    input text  ${COST_QUANTITY_TEXT_BOX}  ${Product_Quantity}
+    capture page screenshot
+    input text  ${COST_QUANTITY_TEXT_BOX}  ${Product_Quantity}
+    log to console  Added product quantity is "${Product_Quantity}"
+    set suite variable  ${Added_Product_Quantity}  ${Product_Quantity}
+
+Verify Subtotal of Product
+    sleep  1
+    ${Actual_Cost_With_Currency_Code}=    Get Text   ${COST_SUBTOTAL_VALUE}
+    ${Actual_Cost}   Get Cost Without Currency Code  ${Actual_Cost_With_Currency_Code}
+    ${Expected_Cost}=    Evaluate    ${Added_Product_Value} * ${Added_Product_Quantity}
+    log to console  Actual_Cost='${Actual_Cost}',Expected_Cost='${Expected_Cost}'
+    should be equal as numbers    ${Actual_Cost}    ${Expected_Cost}   Displayed Total subcost is not same as expected
+
+Enter Product Recovered Quantity
+    scroll element into view  ${COST_RECOVERED_TEXT_BOX}
+    ${Recovered_Quantity}=    Evaluate    random.randint(1, ${Added_Product_Quantity})
+    wait until element is visible  ${COST_RECOVERED_TEXT_BOX}
+    input text  ${COST_RECOVERED_TEXT_BOX}  ${Recovered_Quantity}
+    log to console  Added product recovered quantity is "${Recovered_Quantity}"
+    set suite variable  ${Added_Recovered_Quantity}  ${Recovered_Quantity}
+
+Verify Recovered Subtotal of Product
+    sleep  1
+    ${Actual_Cost_With_Currency_Code}=    Get Text   ${COST_SUB_RECOVERED_VALUE}
+    ${Actual_Cost}   Get Cost Without Currency Code  ${Actual_Cost_With_Currency_Code}
+    ${Expected_Cost}=    Evaluate    ${Added_Product_Value} * ${Added_Recovered_Quantity}
+    log to console  Actual_Cost='${Actual_Cost}',Expected_Cost='${Expected_Cost}'
+    should be equal as numbers    ${Actual_Cost}    ${Expected_Cost}   Displayed recovered cost is not same as expected
+
+Enter Product Damaged Quantity
+    scroll element into view  ${COST_DAMAGED_TEXT_BOX}
+    ${Damaged_Quantity}=    Evaluate    random.randint(1, ${Added_Recovered_Quantity})
+    wait until element is visible  ${COST_DAMAGED_TEXT_BOX}
+    input text  ${COST_DAMAGED_TEXT_BOX}  ${Damaged_Quantity}
+    log to console  Added product damaged quantity is "${Damaged_Quantity}"
+    set suite variable  ${Added_Damaged_Quantity}  ${Damaged_Quantity}
+    capture page screenshot
+
+Verify Damaged Subtotal of Product
+    sleep  1
+    ${Actual_Cost_With_Currency_Code}=    Get Text   ${COST_SUB_DAMAGED_VALUE}
+    ${Actual_Cost}   Get Cost Without Currency Code  ${Actual_Cost_With_Currency_Code}
+    ${Expected_Cost}=    Evaluate    ${Added_Product_Value} * ${Added_Damaged_Quantity}
+    log to console  Actual_Cost='${Actual_Cost}',Expected_Cost='${Expected_Cost}'
+    should be equal as numbers    ${Actual_Cost}    ${Expected_Cost}   Displayed Total subcost is not same as expected
+
+Verify Total Amount Of Products
+    sleep  1
+    ${Actual_Cost_With_Currency_Code}=    Get Text   ${TOTAL_AMOUNT}
+    ${Actual_Cost}   Get Cost Without Currency Code  ${Actual_Cost_With_Currency_Code}
+    ${Expected_Cost}=    Calculate Total Cost Of Products from Subtotals
+    log to console  Actual_Cost='${Actual_Cost}',Expected_Cost='${Expected_Cost}'
+    should be equal as numbers    ${Actual_Cost}    ${Expected_Cost}   Displayed Total subcost is not same as expected
+
+Calculate Total Cost Of Products from Subtotals
+    ${subtotals}    Get WebElements     ${COST_SUBTOTAL_VALUE}
+    ${Total}  set variable  0
+    FOR    ${subtotal}    IN    @{subtotals}
+         sleep  1
+         scroll element into view  ${subtotal}
+         sleep  1
+         ${cost_with_currency}=    Get Text    ${subtotal}
+         ${cost}   Get Cost Without Currency Code  ${cost_with_currency}
+         ${Total}  evaluate  ${Total} + ${cost}
+    END
+    log to console  Total=${Total}
+    [Return]   ${Total}
+
+Verify Total Amount Of Recovered Products
+    sleep  1
+    ${Actual_Cost_With_Currency_Code}=    Get Text   ${TOTAL_RECOVERED}
+    ${Actual_Cost}   Get Cost Without Currency Code  ${Actual_Cost_With_Currency_Code}
+    ${Expected_Cost}=    Calculate Total Cost Of Recovered Products from Subtotals
+    log to console  Actual_Cost='${Actual_Cost}',Expected_Cost='${Expected_Cost}'
+    should be equal as numbers    ${Actual_Cost}    ${Expected_Cost}   Displayed Total subcost is not same as expected
+
+Calculate Total Cost Of Recovered Products from Subtotals
+    ${subtotals}    Get WebElements     ${COST_SUB_RECOVERED_VALUE}
+    ${Total}  set variable  0
+    FOR    ${subtotal}    IN    @{subtotals}
+         sleep  1
+         scroll element into view  ${subtotal}
+         sleep  1
+         ${cost_with_currency}=    Get Text    ${subtotal}
+         ${cost}   Get Cost Without Currency Code  ${cost_with_currency}
+         ${Total}  evaluate  ${Total} + ${cost}
+    END
+    log to console  Total=${Total}
+    [Return]   ${Total}
+
+Verify Total Amount Of Damaged Products
+    sleep  1
+    ${Actual_Cost_With_Currency_Code}=    Get Text   ${TOTAL_DAMAGED}
+    ${Actual_Cost}   Get Cost Without Currency Code  ${Actual_Cost_With_Currency_Code}
+    ${Expected_Cost}=    Calculate Total Cost Of Damaged Products from Subtotals
+    log to console  Actual_Cost='${Actual_Cost}',Expected_Cost='${Expected_Cost}'
+    should be equal as numbers    ${Actual_Cost}    ${Expected_Cost}   Displayed Total subcost is not same as expected
+
+Calculate Total Cost Of Damaged Products from Subtotals
+    ${subtotals}    Get WebElements     ${COST_SUB_DAMAGED_VALUE}
+    ${Total}  set variable  0
+    FOR    ${subtotal}    IN    @{subtotals}
+         sleep  1
+         scroll element into view  ${subtotal}
+         sleep  1
+         ${cost_with_currency}=    Get Text    ${subtotal}
+         ${cost}   Get Cost Without Currency Code  ${cost_with_currency}
+         ${Total}  evaluate  ${Total} + ${cost}
+    END
+    log to console  Total=${Total}
+    [Return]   ${Total}
+
+Click On Copy Button of Cost
+    wait until element is visible  ${COST_COPY_BUTTON}
+    click element  ${COST_COPY_BUTTON}
+    sleep  2
