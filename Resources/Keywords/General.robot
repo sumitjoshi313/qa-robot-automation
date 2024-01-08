@@ -14,7 +14,7 @@ Open Browser And Navigate To Analyst Login Page
     [Arguments]    ${url}
 #    ${chromeOptions} =  evaluate    sys.modules['selenium.webdriver'].ChromeOptions()   sys, selenium.webdriver
 #    call method    ${chromeOptions}     add_argument       --start-maximized
-    Set Environment Variable    DISPLAY    :0
+#    Set Environment Variable    DISPLAY    :0
     ${option}=     run keyword    chrome_open
     ${path}=       run keyword    get_chromedriver_path
 #     ${path}  set variable  ${EXECDIR}/Resources/Driver/chromedriver
