@@ -16,10 +16,11 @@ Open Browser And Navigate To Analyst Login Page
 #    call method    ${chromeOptions}     add_argument       --start-maximized
 #    Set Environment Variable    DISPLAY    :0
     ${option}=     run keyword    chrome_open
-    ${path}=       run keyword    get_chromedriver_path
-#     ${path}  set variable  ${EXECDIR}/Resources/Driver/chromedriver
+#    ${path}=       run keyword    get_chromedriver_path
+     ${path}  set variable  ${EXECDIR}/Resources/Driver/chromedriver
     log to console  "====${path}"
     open browser    ${url}    chrome  options=${option}  executable_path=${path}
+    maximize browser window
     set selenium implicit wait  5
 
 Go To Home Page
