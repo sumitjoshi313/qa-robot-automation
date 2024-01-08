@@ -30,8 +30,7 @@ class MyLibrary:
             print(f"Error: {e}")
             return None
 
-
-    def chrome_open(self):
+    def chrome_open(self, headless=True):
         chrome_options = webdriver.ChromeOptions();
 
         # Exclude automation switch
@@ -53,5 +52,7 @@ class MyLibrary:
         chrome_options.add_argument("--start-maximized")
         chrome_options.add_argument("--no-sandbox")
         chrome_options.add_argument("--disable-dev-shm-usage")
-
+        if headless:
+            chrome_options.add_argument("--headless")
+            chrome_options.add_argument("--window-size=1366,768")
         return chrome_options

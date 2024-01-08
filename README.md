@@ -13,11 +13,12 @@ Clone this repository:
 #### To install all required packages run below command
 - pip install -r Requirements.txt
 
-### Running Tests
+### Running Tests (Uncomment and modify TestToRun in RunTests.sh as required)
 
 Navigate to the project directory
 
 cd Analyst_FE_Automation
 
 chmod +x RunTests.sh
-./RunTests.sh
+sh ./RunTests.sh
+

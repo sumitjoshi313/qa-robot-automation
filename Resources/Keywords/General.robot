@@ -12,16 +12,19 @@ Resource   LoginKeywords.robot
 *** Keywords ***
 Open Browser And Navigate To Analyst Login Page
     [Arguments]    ${url}
-#    ${chromeOptions} =  evaluate    sys.modules['selenium.webdriver'].ChromeOptions()   sys, selenium.webdriver
-#    call method    ${chromeOptions}     add_argument       --start-maximized
-#    Set Environment Variable    DISPLAY    :0
-    ${option}=     run keyword    chrome_open
-#    ${path}=       run keyword    get_chromedriver_path
-     ${path}  set variable  ${EXECDIR}/Resources/Driver/chromedriver
+    ${option}=     run keyword    chrome_open  headless=${HEADLESS}
+    ${path}=       run keyword    get_chromedriver_path
+#   ${path}  set variable  ${EXECDIR}/Resources/Driver/chromedriver
     log to console  "====${path}"
-    open browser    ${url}    chrome  options=${option}  executable_path=${path}
+    open browser    ${url}    ${BROWSER}  options=${option}  executable_path=${path}
+    run keyword if    '${HEADLESS}'=='True'  Set Dummy Geolocation
     maximize browser window
     set selenium implicit wait  5
+
+Set Dummy Geolocation  # This keyword is used to add geolocation manually to run on headless mode as chromeoption "profile.default_content_setting_values.geolocation": 1 wont work in headless mode
+    ${latitude}=    Set Variable    37.7749
+    ${longitude}=    Set Variable    -122.4194
+    Execute JavaScript    navigator.geolocation.getCurrentPosition = function(success){var position = {coords: {latitude: ${latitude}, longitude: ${longitude}}};success(position);}
 
 Go To Home Page
     set selenium implicit wait  1

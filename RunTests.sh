@@ -9,6 +9,9 @@ TestToRun="Tests"
 #***To run suite based on tags***
 #TestToRun="-i Add-Event Tests"
 
+#***To run suite headless***
+#TestToRun="-i Add-Event -v HEADLESS:True Tests"
+
 TIMESTAMP=$(date +"%Y_%m_%d_%H_%M_%S")
 #TIMESTAMP=1
 OUTPUT_DIR="Test_Reports/Reports_${TIMESTAMP}"
