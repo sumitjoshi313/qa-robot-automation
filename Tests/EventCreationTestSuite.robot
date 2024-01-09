@@ -102,7 +102,7 @@ Verify Adding A New Event Without Adding Any Event Cost
     Verify Confirmation Popup And Select Proceed Option
     Verify Event Created Successfully
 
-Verify Adding A New Event Without Adding Any Event Cost
+Verify Adding A New Event With Adding Any Event Cost
     [Documentation]    Test to Verify adding a new event with adding event cost
     [Tags]  Add-Event
     Navigate To New Event Page
@@ -171,5 +171,59 @@ Verify Copying Event Cost while Adding A New Event
     Verify Total Amount Of Products
     Verify Total Amount Of Recovered Products
     Verify Total Amount Of Damaged Products
+
+Verify Event Cost Added In Add Cost Slideout Is Shown Under Add Cost Question In Workflow
+    [Documentation]    Test to Verify added event cost is shown in workflow
+    [Tags]  Add-Event1
+    Navigate To New Event Page
+    Select Event Category  Security & Crime
+    Select Event Outcome  Violence
+    Select Event Type   Verbal Abuse
+    Verify Reporter Step Is Completed
+    Click On Next Button
+    Select Locate Me Option In Map
+    Verify Location Step Is Completed
+    Click On Next Button
+    Verify Detail Step Is Completed
+    Click On Next Button
+    Verify Assessment Step Title Is Shown
+    Go To Invoved Entities Step
+    Go To Add People To Incident And Select No Option
+    Go To Add Cost Question And Select Yes Option
+    Increment The Product Number
+    ${Cost_Category_In_Slideout}  Select Any Cost Category
+    ${Brand_Name_In_Slideout}  Enter Brand Name
+    ${Product_Name_In_Slideout}  Enter Product Name
+    ${Product_Code_In_Slideout}  Enter Product Code
+    ${Product_Value_In_Slideout}  Enter Product Value
+    ${Product_Quantity_In_Slideout}  Enter Product Quantity
+    ${Product_Recovered_In_Slideout}  Enter Product Recovered Quantity
+    ${Product_Damaged_In_Slideout}  Enter Product Damaged Quantity
+    ${Sub_Total_In_Add_Cost_Slideout}  Verify Subtotal of Product
+    ${Sub_Recovered_In_Add_Cost_Slideout}  Verify Recovered Subtotal of Product
+    ${Sub_Damaged_In_Add_Cost_Slideout}  Verify Damaged Subtotal of Product
+    ${Total_In_Add_Cost_Slideout}   Verify Total Amount Of Products
+    ${Total_Recovered_In_Add_Cost_Slideout}   Verify Total Amount Of Recovered Products
+    ${Total_Damaged_In_Add_Cost_Slideout}   Verify Total Amount Of Damaged Products
+    Click On Confirm Button In Add Cost Slideout
+    Validate Yes Option Is Selected For Cost Question
+    Verify Fields Under Add Cost Question In Workflow
+    Verify Subtotal of Product In Workflow         ${Sub_Total_In_Add_Cost_Slideout}
+    Verify Sub Recovered of Product In Workflow    ${Sub_Recovered_In_Add_Cost_Slideout}
+    Verify Sub Damaged of Product In Workflow      ${Sub_Damaged_In_Add_Cost_Slideout}
+    Verify Total of Product In Workflow            ${Total_In_Add_Cost_Slideout}
+    Verify Total Recovered of Product In Workflow  ${Total_Recovered_In_Add_Cost_Slideout}
+    Verify Total Damaged of Product In Workflow    ${Total_Damaged_In_Add_Cost_Slideout}
+    Verify Cost Category In Workflow               ${Cost_Category_In_Slideout}
+    Verify Brand Name In Workflow                  ${Brand_Name_In_Slideout}
+    Verify Product Name In Workflow                ${Product_Name_In_Slideout}
+    Verify Product Code In Workflow                ${Product_Code_In_Slideout}
+    Verify Product Value In Workflow               ${Product_Value_In_Slideout}
+    Verify Product Quantity In Workflow            ${Product_Quantity_In_Slideout}
+    Verify Product Recovered In Workflow           ${Product_Recovered_In_Slideout}
+    Verify Product Damaged In Workflow             ${Product_Damaged_In_Slideout}
+    Click On Submit Button
+    Verify Confirmation Popup And Select Proceed Option
+    Verify Event Created Successfully
 
 

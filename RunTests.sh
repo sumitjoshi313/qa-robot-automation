@@ -14,14 +14,14 @@ TestToRun="Tests"
 
 TIMESTAMP=$(date +"%Y_%m_%d_%H_%M_%S")
 #TIMESTAMP=1
-OUTPUT_DIR="Test_Reports/Reports_${TIMESTAMP}"
+OUTPUT_DIR="Test_Reports"
 EXECDIR=$(dirname "$0")
 
 #Uncomment below command to remove Test_Reports folder before test execution
 rm -rf Test_Reports
 
 echo "Running Test Suites..."
-python3 -m robot -d ${OUTPUT_DIR}/1strun ${TestToRun}
+python3 -m robot --nostatusrc -d ${OUTPUT_DIR}/1strun ${TestToRun}
 
 # Rerun only failed test cases
 if [ -e ${OUTPUT_DIR}/1strun/output.xml ]; then

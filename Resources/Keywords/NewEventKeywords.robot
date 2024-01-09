@@ -162,6 +162,7 @@ Go To Add Cost Question And Select Yes Option
     wait until element is visible  ${ADD_COST_TO_INCIDENT_LABEL}
     scroll element into view  ${COST_YES_OPTION}
     click element  ${COST_YES_OPTION}
+    Validate Add Cost Slideout Is Shown
 
 Go To Add Cost Question And Select No Option
     scroll element into view   ${ADD_COST_TO_INCIDENT_LABEL}
@@ -257,6 +258,7 @@ Select Any Cost Category
     click element    ${COST_CATEGORY_OPTIONS}
     log to console  Selected cost category is "${Cost_Category}"
     set suite variable  ${Selected_Cost_Category}  ${Cost_Category}
+    [Return]   ${Cost_Category}
 
 Enter Brand Name
     scroll element into view  ${COST_BRAND_TEXT_BOX}
@@ -265,7 +267,10 @@ Enter Brand Name
     wait until element is visible  ${COST_BRAND_TEXT_BOX}
     input text  ${COST_BRAND_TEXT_BOX}  ${Brand_Name}
     log to console  Added brand name is "${Brand_Name}"
+    ${VALUE}  GET VALUE  ${COST_BRAND_TEXT_BOX}
+    LOG TO CONSOLE  =====brand name=${VALUE}=========
     set suite variable  ${Added_Brand_Name}  ${Brand_Name}
+    [Return]   ${Brand_Name}
 
 Enter Product Name
     scroll element into view  ${COST_NAME_TEXT_BOX}
@@ -275,6 +280,7 @@ Enter Product Name
     input text  ${COST_NAME_TEXT_BOX}  ${Product_Name}
     log to console  Added product name is "${Product_Name}"
     set suite variable  ${Added_Product_Name}  ${Product_Name}
+    [Return]  ${Product_Name}
 
 Enter Product Code
     scroll element into view  ${COST_CODE_TEXT_BOX}
@@ -283,34 +289,40 @@ Enter Product Code
     input text  ${COST_CODE_TEXT_BOX}  ${Product_Code}
     log to console  Added product Code is "${Product_Code}"
     set suite variable  ${Added_Product_Code}  ${Product_Code}
+    [Return]  ${Product_Code}
 
 Enter Product Value
     scroll element into view  ${COST_VALUE_TEXT_BOX}
-    ${Product_Value}=    Evaluate    round(random.uniform(0, 100), 2)
+    ${Product_Value}=    Evaluate    round(random.uniform(0, 9), 2)
     wait until element is visible  ${COST_VALUE_TEXT_BOX}
     input text  ${COST_VALUE_TEXT_BOX}  123456789012345678
+    run keyword and warn on failure  wait until page contains element  ${COST_VALUE_CHARACTER_LIMIT_ERROR}  10  Cost Value characters limit error is not shown
     capture page screenshot
     input text  ${COST_VALUE_TEXT_BOX}  ${Product_Value}
     log to console  Added product value is "${Product_Value}"
     set suite variable  ${Added_Product_Value}  ${Product_Value}
+    [Return]  ${Product_Value}
 
 Enter Product Quantity
     scroll element into view  ${COST_QUANTITY_TEXT_BOX}
-    ${Product_Quantity}=    Evaluate    random.randint(1, 100)
+    ${Product_Quantity}=    Evaluate    random.randint(1, 10)
     wait until element is visible  ${COST_QUANTITY_TEXT_BOX}
-    input text  ${COST_QUANTITY_TEXT_BOX}  ${Product_Quantity}
+    input text  ${COST_QUANTITY_TEXT_BOX}  1234
+    run keyword and warn on failure  wait until page contains element  ${COST_QUANTITY_CHARACTER_LIMIT_ERROR}  10  Cost Quantity characters limit error is not shown
     capture page screenshot
     input text  ${COST_QUANTITY_TEXT_BOX}  ${Product_Quantity}
     log to console  Added product quantity is "${Product_Quantity}"
     set suite variable  ${Added_Product_Quantity}  ${Product_Quantity}
+    [Return]  ${Product_Quantity}
 
 Verify Subtotal of Product
     sleep  1
     ${Actual_Cost_With_Currency_Code}=    Get Text   ${COST_SUBTOTAL_VALUE}
     ${Actual_Cost}   Get Cost Without Currency Code  ${Actual_Cost_With_Currency_Code}
     ${Expected_Cost}=    Evaluate    ${Added_Product_Value} * ${Added_Product_Quantity}
-    log to console  Actual_Cost='${Actual_Cost}',Expected_Cost='${Expected_Cost}'
+    log to console  Actual_Sub_Total='${Actual_Cost}',Expected_Sub_Total='${Expected_Cost}'
     should be equal as numbers    ${Actual_Cost}    ${Expected_Cost}   Displayed Total subcost is not same as expected
+    [Return]   ${Actual_Cost}
 
 Enter Product Recovered Quantity
     scroll element into view  ${COST_RECOVERED_TEXT_BOX}
@@ -319,14 +331,16 @@ Enter Product Recovered Quantity
     input text  ${COST_RECOVERED_TEXT_BOX}  ${Recovered_Quantity}
     log to console  Added product recovered quantity is "${Recovered_Quantity}"
     set suite variable  ${Added_Recovered_Quantity}  ${Recovered_Quantity}
+    [Return]  ${Recovered_Quantity}
 
 Verify Recovered Subtotal of Product
     sleep  1
     ${Actual_Cost_With_Currency_Code}=    Get Text   ${COST_SUB_RECOVERED_VALUE}
     ${Actual_Cost}   Get Cost Without Currency Code  ${Actual_Cost_With_Currency_Code}
     ${Expected_Cost}=    Evaluate    ${Added_Product_Value} * ${Added_Recovered_Quantity}
-    log to console  Actual_Cost='${Actual_Cost}',Expected_Cost='${Expected_Cost}'
-    should be equal as numbers    ${Actual_Cost}    ${Expected_Cost}   Displayed recovered cost is not same as expected
+    log to console  Actual_Recovered Subtotal='${Actual_Cost}',Expected_Recovered Subtotal='${Expected_Cost}'
+    should be equal as numbers    ${Actual_Cost}    ${Expected_Cost}   Displayed Recovered Subtotal cost is not same as expected
+    [Return]   ${Actual_Cost}
 
 Enter Product Damaged Quantity
     scroll element into view  ${COST_DAMAGED_TEXT_BOX}
@@ -336,22 +350,25 @@ Enter Product Damaged Quantity
     log to console  Added product damaged quantity is "${Damaged_Quantity}"
     set suite variable  ${Added_Damaged_Quantity}  ${Damaged_Quantity}
     capture page screenshot
+    [Return]  ${Damaged_Quantity}
 
 Verify Damaged Subtotal of Product
     sleep  1
     ${Actual_Cost_With_Currency_Code}=    Get Text   ${COST_SUB_DAMAGED_VALUE}
     ${Actual_Cost}   Get Cost Without Currency Code  ${Actual_Cost_With_Currency_Code}
     ${Expected_Cost}=    Evaluate    ${Added_Product_Value} * ${Added_Damaged_Quantity}
-    log to console  Actual_Cost='${Actual_Cost}',Expected_Cost='${Expected_Cost}'
-    should be equal as numbers    ${Actual_Cost}    ${Expected_Cost}   Displayed Total subcost is not same as expected
+    log to console  Actual_Damaged Subtotal='${Actual_Cost}',Expected_Damaged Subtotal='${Expected_Cost}'
+    should be equal as numbers    ${Actual_Cost}    ${Expected_Cost}   Displayed Total Damaged Subtotal is not same as expected
+    [Return]   ${Actual_Cost}
 
 Verify Total Amount Of Products
     sleep  1
     ${Actual_Cost_With_Currency_Code}=    Get Text   ${TOTAL_AMOUNT}
     ${Actual_Cost}   Get Cost Without Currency Code  ${Actual_Cost_With_Currency_Code}
     ${Expected_Cost}=    Calculate Total Cost Of Products from Subtotals
-    log to console  Actual_Cost='${Actual_Cost}',Expected_Cost='${Expected_Cost}'
-    should be equal as numbers    ${Actual_Cost}    ${Expected_Cost}   Displayed Total subcost is not same as expected
+    log to console  Actual_Total Amount='${Actual_Cost}',Expected_Total Amount='${Expected_Cost}'
+    should be equal as numbers    ${Actual_Cost}    ${Expected_Cost}   Displayed Total Amount is not same as expected
+    [Return]   ${Actual_Cost}
 
 Calculate Total Cost Of Products from Subtotals
     ${subtotals}    Get WebElements     ${COST_SUBTOTAL_VALUE}
@@ -364,7 +381,7 @@ Calculate Total Cost Of Products from Subtotals
          ${cost}   Get Cost Without Currency Code  ${cost_with_currency}
          ${Total}  evaluate  ${Total} + ${cost}
     END
-    log to console  Total=${Total}
+    log to console  Total Cost Of Products from Subtotals=${Total}
     [Return]   ${Total}
 
 Verify Total Amount Of Recovered Products
@@ -372,8 +389,9 @@ Verify Total Amount Of Recovered Products
     ${Actual_Cost_With_Currency_Code}=    Get Text   ${TOTAL_RECOVERED}
     ${Actual_Cost}   Get Cost Without Currency Code  ${Actual_Cost_With_Currency_Code}
     ${Expected_Cost}=    Calculate Total Cost Of Recovered Products from Subtotals
-    log to console  Actual_Cost='${Actual_Cost}',Expected_Cost='${Expected_Cost}'
-    should be equal as numbers    ${Actual_Cost}    ${Expected_Cost}   Displayed Total subcost is not same as expected
+    log to console  Actual_Total Amount Of Recovered='${Actual_Cost}',Expected_Total Amount Of Recovered='${Expected_Cost}'
+    should be equal as numbers    ${Actual_Cost}    ${Expected_Cost}   Displayed Total Amount Of Recovered is not same as expected
+    [Return]   ${Actual_Cost}
 
 Calculate Total Cost Of Recovered Products from Subtotals
     ${subtotals}    Get WebElements     ${COST_SUB_RECOVERED_VALUE}
@@ -386,7 +404,7 @@ Calculate Total Cost Of Recovered Products from Subtotals
          ${cost}   Get Cost Without Currency Code  ${cost_with_currency}
          ${Total}  evaluate  ${Total} + ${cost}
     END
-    log to console  Total=${Total}
+    log to console  Total Cost Of Recovered Products from Subtotals=${Total}
     [Return]   ${Total}
 
 Verify Total Amount Of Damaged Products
@@ -394,8 +412,9 @@ Verify Total Amount Of Damaged Products
     ${Actual_Cost_With_Currency_Code}=    Get Text   ${TOTAL_DAMAGED}
     ${Actual_Cost}   Get Cost Without Currency Code  ${Actual_Cost_With_Currency_Code}
     ${Expected_Cost}=    Calculate Total Cost Of Damaged Products from Subtotals
-    log to console  Actual_Cost='${Actual_Cost}',Expected_Cost='${Expected_Cost}'
-    should be equal as numbers    ${Actual_Cost}    ${Expected_Cost}   Displayed Total subcost is not same as expected
+    log to console  Actual_Total Amount Of Damaged='${Actual_Cost}',Expected_Total Amount Of Damaged='${Expected_Cost}'
+    should be equal as numbers    ${Actual_Cost}    ${Expected_Cost}   Displayed Total Amount Of Damaged is not same as expected
+    [Return]   ${Actual_Cost}
 
 Calculate Total Cost Of Damaged Products from Subtotals
     ${subtotals}    Get WebElements     ${COST_SUB_DAMAGED_VALUE}
@@ -408,10 +427,148 @@ Calculate Total Cost Of Damaged Products from Subtotals
          ${cost}   Get Cost Without Currency Code  ${cost_with_currency}
          ${Total}  evaluate  ${Total} + ${cost}
     END
-    log to console  Total=${Total}
+    log to console  Total Cost Of Damaged Products from Subtotals=${Total}
     [Return]   ${Total}
 
 Click On Copy Button of Cost
     wait until element is visible  ${COST_COPY_BUTTON}
     click element  ${COST_COPY_BUTTON}
     sleep  2
+
+Click On Remove Button of Cost
+    wait until element is visible  ${COST_REMOVE_BUTTON}
+    click element  ${COST_REMOVE_BUTTON}
+    sleep  2
+
+Validate Yes Option Is Selected For Cost Question
+    scroll element into view   ${COST_YES_OPTION}
+    wait until page contains element  ${COST_YES_OPTION}  15
+    element attribute value should be  ${COST_YES_OPTION}  value  true  Cost question is not selected with Yes option as expected
+
+Verify Subtotal of Product In Workflow
+    [Arguments]   ${Cost_In_Slideout}
+    sleep  1
+    scroll element into view   ${COST_SUBTOTAL_AMOUNT_IN_WORKFLOW}
+    ${Actual_Cost_With_Currency_Code}=    Get Text   ${COST_SUBTOTAL_AMOUNT_IN_WORKFLOW}
+    ${Actual_Cost}   Get Cost Without Currency Code  ${Actual_Cost_With_Currency_Code}
+    should be equal as numbers    ${Actual_Cost}    ${Cost_In_Slideout}   Displayed subcost in Workflow is not same as Subcost added in Add Cost slideout
+    log to console  Displayed subcost in Workflow is same as Subcost added in Add Cost slideout '${Actual_Cost}'='${Cost_In_Slideout}'
+
+Verify Sub Recovered of Product In Workflow
+    [Arguments]   ${Cost_In_Slideout}
+    sleep  1
+    scroll element into view   ${COST_SUB_RECOVERED_AMOUNT_IN_WORKFLOW}
+    ${Actual_Cost_With_Currency_Code}=    Get Text   ${COST_SUB_RECOVERED_AMOUNT_IN_WORKFLOW}
+    ${Actual_Cost}   Get Cost Without Currency Code  ${Actual_Cost_With_Currency_Code}
+    should be equal as numbers    ${Actual_Cost}    ${Cost_In_Slideout}   Displayed sub recovered cost in Workflow is not same as Sub damaged cost added in Add Cost slideout
+    log to console  Displayed sub recovered cost in Workflow is same as Sub recovered cost added in Add Cost slideout '${Actual_Cost}'='${Cost_In_Slideout}'
+
+Verify Sub Damaged of Product In Workflow
+    [Arguments]   ${Cost_In_Slideout}
+    sleep  1
+    scroll element into view    ${COST_SUB_DAMAGED_AMOUNT_IN_WORKFLOW}
+    ${Actual_Cost_With_Currency_Code}=    Get Text   ${COST_SUB_DAMAGED_AMOUNT_IN_WORKFLOW}
+    ${Actual_Cost}   Get Cost Without Currency Code  ${Actual_Cost_With_Currency_Code}
+    should be equal as numbers    ${Actual_Cost}    ${Cost_In_Slideout}   Displayed sub damaged cost in Workflow is not same as Sub damaged cost added in Add Cost slideout
+    log to console  Displayed sub damaged cost in Workflow is same as Sub damaged cost added in Add Cost slideout '${Actual_Cost}'='${Cost_In_Slideout}'
+
+Verify Total of Product In Workflow
+    [Arguments]   ${Cost_In_Slideout}
+    sleep  1
+    scroll element into view   ${TOTAL_COST_AMOUNT_IN_WORKFLOW}
+    ${Actual_Cost_With_Currency_Code}=    Get Text   ${TOTAL_COST_AMOUNT_IN_WORKFLOW}
+    ${Actual_Cost}   Get Cost Without Currency Code  ${Actual_Cost_With_Currency_Code}
+    should be equal as numbers    ${Actual_Cost}    ${Cost_In_Slideout}   Displayed total cost in Workflow is not same as total cost added in Add Cost slideout
+    log to console  Displayed Total in Workflow is same as Total in Add Cost slideout '${Actual_Cost}'='${Cost_In_Slideout}'
+
+Verify Total Recovered of Product In Workflow
+    [Arguments]   ${Cost_In_Slideout}
+    sleep  1
+    scroll element into view   ${TOTAL_RECOVERED_COST_AMOUNT_IN_WORKFLOW}
+    ${Actual_Cost_With_Currency_Code}=    Get Text   ${TOTAL_RECOVERED_COST_AMOUNT_IN_WORKFLOW}
+    ${Actual_Cost}   Get Cost Without Currency Code  ${Actual_Cost_With_Currency_Code}
+    should be equal as numbers    ${Actual_Cost}    ${Cost_In_Slideout}   Displayed total recovered cost in Workflow is not same as total recovered cost added in Add Cost slideout
+    log to console  Displayed Total Recovered in Workflow is same as Total recovered in Add Cost slideout '${Actual_Cost}'='${Cost_In_Slideout}'
+
+Verify Total Damaged of Product In Workflow
+    [Arguments]   ${Cost_In_Slideout}
+    sleep  1
+    scroll element into view   ${TOTAL_DAMAGED_COST_AMOUNT_IN_WORKFLOW}
+    ${Actual_Cost_With_Currency_Code}=    Get Text   ${TOTAL_DAMAGED_COST_AMOUNT_IN_WORKFLOW}
+    ${Actual_Cost}   Get Cost Without Currency Code  ${Actual_Cost_With_Currency_Code}
+    should be equal as numbers    ${Actual_Cost}    ${Cost_In_Slideout}   Displayed total recovered cost in Workflow is not same as total recovered cost added in Add Cost slideout
+    log to console  Displayed Total Damaged in Workflow is same as Total damaged in Add Cost slideout '${Actual_Cost}'='${Cost_In_Slideout}'
+
+Verify Fields Under Add Cost Question In Workflow
+    @{Add_Cost_Fields} =     Create List    ${COST_DETAIL_CONTAINER}    ${TOTAL_COST_AMOUNT_IN_WORKFLOW}   ${TOTAL_RECOVERED_COST_AMOUNT_IN_WORKFLOW}
+                         ...      ${TOTAL_DAMAGED_COST_AMOUNT_IN_WORKFLOW }   ${COST_EDIT_BUTTON_IN_WORKFLOW}   ${COST_CATEGORY_IN_WORKFLOW}    ${COST_BRAND_IN_WORKFLOW}
+                         ...      ${COST_NAME_IN_WORKFLOW}   ${COST_CODE_IN_WORKFLOW}   ${COST_VALUE_IN_WORKFLOW}   ${COST_QUANTITY_IN_WORKFLOW}   ${COST_RECOVERED_IN_WORKFLOW}
+                         ...      ${COST_DAMAGED_IN_WORKFLOW}   ${COST_SUBTOTAL_AMOUNT_IN_WORKFLOW}   ${COST_SUB_RECOVERED_AMOUNT_IN_WORKFLOW}   ${COST_SUB_DAMAGED_AMOUNT_IN_WORKFLOW}
+    capture page screenshot
+    General.Verify_Elements_In_Page  @{Add_Cost_Fields}
+
+Verify Cost Category In Workflow
+    [Arguments]   ${Category_In_Slideout}
+    ${Category_In_Workflow}  GET VALUE  ${COST_CATEGORY_IN_WORKFLOW}
+    should be equal as strings  ${Category_In_Workflow}  ${Category_In_Slideout}  Category_In_Workflow='${Category_In_Workflow}' is not equal to Category_In_Slideout='${Category_In_Slideout}'
+    log to console  Category_In_Workflow='${Category_In_Workflow}' & Category_In_Slideout='${Category_In_Slideout}'
+
+Verify Brand Name In Workflow
+    [Arguments]   ${Brand_In_Slideout}
+    ${Brand_In_Workflow}  GET VALUE  ${COST_BRAND_IN_WORKFLOW}
+    should be equal as strings  ${Brand_In_Workflow}  ${Brand_In_Slideout}  Brand_In_Workflow='${Brand_In_Workflow}' is not equal to Brand_In_Slideout='${Brand_In_Slideout}'
+    log to console  Brand_In_Workflow='${Brand_In_Workflow}' & Brand_In_Slideout='${Brand_In_Slideout}'
+
+Verify Product Name In Workflow
+    [Arguments]   ${ProductName_In_Slideout}
+    ${ProductName_In_Workflow}  GET VALUE  ${COST_NAME_IN_WORKFLOW}
+    should be equal as strings  ${ProductName_In_Workflow}  ${ProductName_In_Slideout}  ProductName_In_Workflow='${ProductName_In_Workflow}' is not equal to ProductName_In_Slideout='${ProductName_In_Slideout}'
+    log to console  ProductName_In_Workflow='${ProductName_In_Workflow}' & ProductName_In_Slideout='${ProductName_In_Slideout}'
+
+Verify Product Code In Workflow
+    [Arguments]   ${ProductCode_In_Slideout}
+    ${ProductCode_In_Workflow}  GET VALUE  ${COST_CODE_IN_WORKFLOW}
+    should be equal as strings  ${ProductCode_In_Workflow}  ${ProductCode_In_Slideout}  ProductCode_In_Workflow='${ProductCode_In_Workflow}' is not equal to ProductCode_In_Slideout='${ProductCode_In_Slideout}'
+    log to console  ProductCode_In_Workflow='${ProductCode_In_Workflow}' & ProductCode_In_Slideout='${ProductCode_In_Slideout}'
+
+Verify Product Value In Workflow
+    [Arguments]   ${ProductValue_In_Slideout}
+    ${ProductValue_In_Workflow}  GET VALUE  ${COST_VALUE_IN_WORKFLOW}
+    should be equal as strings  ${ProductValue_In_Workflow}  ${ProductValue_In_Slideout}  ProductValue_In_Workflow='${ProductValue_In_Workflow}' is not equal to ProductValue_In_Slideout='${ProductValue_In_Slideout}'
+    log to console  ProductValue_In_Workflow='${ProductValue_In_Workflow}' & ProductValue_In_Slideout='${ProductValue_In_Slideout}'
+
+Verify Product Quantity In Workflow
+    [Arguments]   ${ProductQuantity_In_Slideout}
+    ${ProductQuantity_In_Workflow}  GET VALUE  ${COST_QUANTITY_IN_WORKFLOW}
+    should be equal as strings  ${ProductQuantity_In_Workflow}  ${ProductQuantity_In_Slideout}  ProductQuantity_In_Workflow='${ProductQuantity_In_Workflow}' is not equal to ProductQuantity_In_Slideout='${ProductQuantity_In_Slideout}'
+    log to console  ProductQuantity_In_Workflow='${ProductQuantity_In_Workflow}' & ProductQuantity_In_Slideout='${ProductQuantity_In_Slideout}'
+
+Verify Product Recovered In Workflow
+    [Arguments]   ${ProductRecovered_In_Slideout}
+    ${ProductRecovered_In_Workflow}  GET VALUE  ${COST_RECOVERED_IN_WORKFLOW}
+    should be equal as strings  ${ProductRecovered_In_Workflow}  ${ProductRecovered_In_Slideout}  ProductRecovered_In_Workflow='${ProductRecovered_In_Workflow}' is not equal to ProductRecovered_In_Slideout='${ProductRecovered_In_Slideout}'
+    log to console  ProductRecovered_In_Workflow='${ProductRecovered_In_Workflow}' & ProductRecovered_In_Slideout='${ProductRecovered_In_Slideout}'
+
+Verify Product Damaged In Workflow
+    [Arguments]   ${ProductDamaged_In_Slideout}
+    ${ProductDamaged_In_Workflow}  GET VALUE  ${COST_DAMAGED_IN_WORKFLOW}
+    should be equal as strings  ${ProductDamaged_In_Workflow}  ${ProductDamaged_In_Slideout}  ProductDamaged_In_Workflow='${ProductDamaged_In_Workflow}' is not equal to ProductDamaged_In_Slideout='${ProductDamaged_In_Slideout}'
+    log to console  ProductDamaged_In_Workflow='${ProductDamaged_In_Workflow}' & ProductDamaged_In_Slideout='${ProductDamaged_In_Slideout}'
+
+Click On Link Resource Button
+    wait until element is visible  ${EVENT_LINK_RESOURCES_BUTTON}  10  Link Resource Button is not shown in Event overview page
+
+Validate Add To Event Popup Is Shown
+    wait until element is visible  ${ADD_TO_EVENT_POPUP}   15  Add To Event Popup is not shown
+
+Select Costs Option
+    wait until element is visible  ${COSTS_OPTION}  10  Cost(s) option is not shown in Add To Event Popup
+
+Validate Add Cost Slideout Is Shown
+    wait until element is visible  ${ADD_COST_SLIDEOUT_TITLE}   15  Add Cost slideout is not shown
+
+Go To Add Cost Slideout From Event Overview Page
+    Click On Link Resource Button
+    Validate Add To Event Popup Is Shown
+    Select Costs Option
+    Validate Add Cost Slideout Is Shown

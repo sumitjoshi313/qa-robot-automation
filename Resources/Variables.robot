@@ -265,3 +265,27 @@ ${UNSAVED_CHANGES_MESSAGE}  xpath=//div[text()=' If you choose to leave now all 
 ${YES_LEAVE_OPTION}  xpath=//button[text()='Yes, Leave']
 ${NO_STAY_OPTION}  xpath=//button[text()='No, Stay']
 ${COST_CATEGORY_OPTIONS}  xpath=//*[@class='zd-select-option']
+${COST_DETAIL_CONTAINER}  xpath=//div[@class="mbsc-col-sm-12 mbsc-col-md-8 cost-detail-container p-0"]
+${TOTAL_COST_AMOUNT_IN_WORKFLOW}  xpath=//h1[@class="total-cost"]
+${TOTAL_RECOVERED_COST_AMOUNT_IN_WORKFLOW}  xpath=//div[@class="total-sum product-details p-0"]/span[contains(text(),'Recovered')]
+${TOTAL_DAMAGED_COST_AMOUNT_IN_WORKFLOW}  xpath=//div[@class="total-sum product-details p-0"]/span[contains(text(),'Damaged')]
+${COST_EDIT_BUTTON_IN_WORKFLOW}  xpath=//div[contains(@class,"edit-product-btn")]/i
+${COST_CATEGORY_IN_WORKFLOW}  xpath=//input[@placeholder='Category']
+${COST_BRAND_IN_WORKFLOW}  xpath=//*[contains(@id,'product-brand')]
+${COST_NAME_IN_WORKFLOW}  xpath=//*[contains(@id,'product-name')]
+${COST_CODE_IN_WORKFLOW}  xpath=//*[contains(@id,'product-code')]
+${COST_VALUE_IN_WORKFLOW}  xpath=//*[contains(@id,'product-value')]
+${COST_QUANTITY_IN_WORKFLOW}  xpath=//*[contains(@id,'product-quantity')]
+${COST_RECOVERED_IN_WORKFLOW}  xpath=//*[contains(@id,'product-recovered')]
+${COST_DAMAGED_IN_WORKFLOW}  xpath=//*[contains(@id,'product-damaged')]
+${COST_SUBTOTAL_AMOUNT_IN_WORKFLOW}  xpath=//*[contains(text(),'Sub total')]
+${COST_SUB_RECOVERED_AMOUNT_IN_WORKFLOW}  xpath=//*[contains(text(),'Sub total')]/following-sibling::span[contains(text(),'Recovered')]
+${COST_SUB_DAMAGED_AMOUNT_IN_WORKFLOW}  xpath=//*[contains(text(),'Sub total')]/following-sibling::span[contains(text(),'Damaged')]
+${COST_VALUE_CHARACTER_LIMIT_ERROR}  xpath=//*[contains(text(),'The value character limit has been reached')]
+${COST_QUANTITY_CHARACTER_LIMIT_ERROR}  xpath=//*[contains(text(),'The quantity character limit has been reached')]
+
+
+${ADD_TO_EVENT_POPUP}  xpath=//*[@class="bottom-panel-title"]/*[text()=' Add to Event']
+${CLOSE_ADD_TO_EVENT_POPUP}  id=bottom-sheet-close
+${COSTS_OPTION}  id=widget-add-product-to-incident
+
