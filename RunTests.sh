@@ -31,7 +31,7 @@ if [ -e ${OUTPUT_DIR}/1strun/output.xml ]; then
         python3 -m robot --rerunfailed ${OUTPUT_DIR}/1strun/output.xml -d ${OUTPUT_DIR}/2ndrun ${TestToRun}
         # Combine all output files into one
         echo "Merging all test suite reports..."
-        python3 -m robot.rebot  --merge  --outputdir ${OUTPUT_DIR}/Final_Report  ${OUTPUT_DIR}/1strun/output.xml ${OUTPUT_DIR}/2ndrun/output.xml
+        python3 -m robot.rebot  --merge  --outputdir ${OUTPUT_DIR}/Final_Report --output output.xml  ${OUTPUT_DIR}/1strun/output.xml ${OUTPUT_DIR}/2ndrun/output.xml
         echo "Reports are located in ${OUTPUT_DIR}/Final_Report folder "
     else
         echo "No failed tests to rerun."

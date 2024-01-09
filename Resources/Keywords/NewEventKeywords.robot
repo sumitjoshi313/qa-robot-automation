@@ -250,7 +250,7 @@ Increment The Product Number
     sleep  0.5
 
 Select Any Cost Category
-    Wait Until Element Is Visible    ${COST_CATEGORY_DROPDOWN}  30   Cost category dropedown is not shown
+    Wait Until Element Is Visible    ${COST_CATEGORY_DROPDOWN}  30   Cost category dropdown is not shown
     click element  ${COST_CATEGORY_DROPDOWN}
     sleep  0.5
     wait until element is visible    ${COST_CATEGORY_OPTIONS}       10     No Cost Category option is shown
