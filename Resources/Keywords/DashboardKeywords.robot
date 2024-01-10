@@ -104,7 +104,7 @@ Add Incidents List Widget In DashBoard Page
     click element    ${DASHBOARD_SAVE_BUTTON}
     sleep  5
     ${status}  run keyword and return status  element should be visible  xpath=//h3[@class="m-portlet__head-text" and contains(text(),'${Name}')]
-    run keyword if    '${status}'=='False'       reload page
+    run keyword if    '${status}'=='False'       Reload Page And Allow Location Access
     wait until page contains element  xpath=//h3[@class="m-portlet__head-text" and contains(text(),'${Name}')]   20
     scroll element into view   xpath=//h3[@class="m-portlet__head-text" and contains(text(),'${Name}')]
     wait until element is visible  xpath=//h3[@class="m-portlet__head-text" and contains(text(),'${Name}')]   5
@@ -137,7 +137,7 @@ Add A Global Incident Filter In Dashboard Page
     ${Current_Time}    Get Current Date   increment=00:00:00  result_format=%m-%d_%H-%M-%S
     ${Name}  set variable    Automated_Filter${Current_Time}
     ${status}  run keyword and return status  element should be visible  id=add-query
-    run keyword if    '${status}'=='False'       Reload Page
+    run keyword if    '${status}'=='False'       Reload Page And Allow Location Access
     wait until element is visible  id=add-query  20
     click element     id=add-query
     element should contain   xpath=//*[@class="slide-out-form-title"]/h2/span    Query Builder
@@ -170,7 +170,7 @@ Add A Global Incident Filter In Dashboard Page
 Verify Added Filter In Query Builder
     [Arguments]   ${Name}  ${value}
     ${status}  run keyword and return status  element should be visible  id=add-query
-    run keyword if    '${status}'=='False'       Reload Page
+    run keyword if    '${status}'=='False'       Reload Page And Allow Location Access
     wait until element is visible  id=add-query  20
     click element     id=add-query
     element should contain   xpath=//*[@class="slide-out-form-title"]/h2/span    Query Builder
@@ -183,8 +183,11 @@ Verify Added Filter In Query Builder
     element should contain     xpath=//*[@class="zd-select-option"]  ${Name}
     click element  xpath=//*[@class="zd-select-option"]
     scroll element into view  id=div-query-builder-dropdown-value
+    get value  id=div-query-builder-dropdown-value
     click element  id=div-query-builder-dropdown-value
-    element should contain     xpath=//*[@class="mbsc-scroller-wheel-item mbsc-material mbsc-ltr mbsc-wheel-item-checkmark mbsc-selected"]/div/div  ${value}
+    sleep  2
+    wait until page contains element    xpath=//*[@class="mbsc-scroller-wheel-item mbsc-material mbsc-ltr mbsc-wheel-item-checkmark mbsc-selected"]/div/div   10
+    element should contain     xpath=//*[@class="mbsc-scroller-wheel-item mbsc-material mbsc-ltr mbsc-wheel-item-checkmark mbsc-selected"]/div/div   ${value}
     capture page screenshot
     press keys    None     ESC
     click element  ${DASHBOARD_CLOSE_BUTTON}

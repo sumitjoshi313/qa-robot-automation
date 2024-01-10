@@ -86,3 +86,9 @@ Get Cost Without Currency Code
     ${numeric_part}  extract number   ${numeric_part}
     ${converted_number}=    Convert To Number    ${numeric_part}
     [Return]  ${converted_number}
+
+Reload Page And Allow Location Access
+    reload page
+    sleep  2
+    ${element_present}=    Run Keyword And Return Status    Page Should Contain Element    ${ALLOW_BUTTON}
+    RUN KEYWORD IF    ${element_present}   click element    ${ALLOW_BUTTON}

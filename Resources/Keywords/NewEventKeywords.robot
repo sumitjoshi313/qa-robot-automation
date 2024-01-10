@@ -109,7 +109,7 @@ Verify Reporter Step Is Completed
     wait until element is visible  ${REPORTER_STEP_TICKMARK}
 
 Click On Next Button
-    wait until element is visible  ${NEXT_BUTTON}
+    wait until element is visible  ${NEXT_BUTTON}  15
     click element  ${NEXT_BUTTON}
 
 Verify Investigate Stage Title And Count Is Shown
@@ -557,18 +557,157 @@ Verify Product Damaged In Workflow
 
 Click On Link Resource Button
     wait until element is visible  ${EVENT_LINK_RESOURCES_BUTTON}  10  Link Resource Button is not shown in Event overview page
+    click element  ${EVENT_LINK_RESOURCES_BUTTON}
 
 Validate Add To Event Popup Is Shown
     wait until element is visible  ${ADD_TO_EVENT_POPUP}   15  Add To Event Popup is not shown
 
 Select Costs Option
     wait until element is visible  ${COSTS_OPTION}  10  Cost(s) option is not shown in Add To Event Popup
+    click element  ${COSTS_OPTION}
 
 Validate Add Cost Slideout Is Shown
     wait until element is visible  ${ADD_COST_SLIDEOUT_TITLE}   15  Add Cost slideout is not shown
 
+Validate Edit Cost Slideout Is Shown
+    wait until element is visible  ${EDIT_COST_SLIDEOUT_TITLE}   15  Add Cost slideout is not shown
+
 Go To Add Cost Slideout From Event Overview Page
+    sleep  40
+    Wait Until Element Is Visible    ${EVENT_LOCATION_WIDGET}  30   Event header is not shown in Add new event Page
+    sleep  10
     Click On Link Resource Button
     Validate Add To Event Popup Is Shown
     Select Costs Option
     Validate Add Cost Slideout Is Shown
+
+Go To Add Cost Slideout By Editing Event
+    Wait Until Element Is Visible    ${EVENT_EDIT_BUTTON}  30   Event header is not shown in Add new event Page
+    click element  ${EVENT_EDIT_BUTTON}
+    FOR    ${i}    IN RANGE    1    8
+        wait until page contains element  ${SUBMIT_BUTTON}  25
+        ${costquestion}       Run Keyword And Return Status    page should contain element  ${ADD_COST_TO_INCIDENT_LABEL}
+        Run Keyword If    ${costquestion} == True   exit for loop
+        Run Keyword If    ${costquestion} == False   click on next button
+        Run Keyword If    ${i} == 7 and ${costquestion} == False   Reload Page And Allow Location Access
+        Run Keyword If    ${i} == 7 and ${costquestion} == False   Fail  Failed to view cost question for event
+    END
+    wait until element is visible  ${COST_EDIT_BUTTON_IN_WORKFLOW}
+    click element  ${COST_EDIT_BUTTON_IN_WORKFLOW}
+    Validate Edit Cost Slideout Is Shown
+
+Get The Count of Products In Add Cost Slideout
+    wait until element is visible  ${PRODUCT_COUNT}
+    ${count}  GET VALUE  ${PRODUCT_COUNT}
+    [Return]   ${count}
+
+Verify Cost Category In Add Cost Slideout
+    [Arguments]   ${Category_Added}
+    ${Category_Present}  GET VALUE  ${COST_CATEGORY_DROPDOWN}
+    should be equal as strings  ${Category_Present}  ${Category_Added}  Category_Present='${Category_Present}' is not equal to Category_Added='${Category_Added}'
+    log to console  Category_Present='${Category_Present}' & Category_Added='${Category_Added}'
+
+Verify Brand Name In Add Cost Slideout
+    [Arguments]   ${Brand_Added}
+    ${Brand_Present}  GET VALUE  ${COST_BRAND_TEXT_BOX}
+    should be equal as strings  ${Brand_Present}  ${Brand_Added}  Brand_Present='${Brand_Present}' is not equal to Brand_Added='${Brand_Added}'
+    log to console  Brand_Present='${Brand_Present}' & Brand_Added='${Brand_Added}'
+
+Verify Product Name In Add Cost Slideout
+    [Arguments]   ${Product_Added}
+    ${Product_Present}  GET VALUE  ${COST_NAME_TEXT_BOX}
+    should be equal as strings  ${Product_Present}  ${Product_Added}  Product_Present='${Product_Present}' is not equal to Product_Added='${Product_Added}'
+    log to console  Product_Present='${Product_Present}' & Product_Added='${Product_Added}'
+
+Verify Product Code In Add Cost Slideout
+    [Arguments]   ${Code_Added}
+    ${Code_Present}  GET VALUE  ${COST_CODE_TEXT_BOX}
+    should be equal as strings  ${Code_Present}  ${Code_Added}  Code_Present='${Code_Present}' is not equal to Code_Added='${Code_Added}'
+    log to console  Code_Present='${Code_Present}' & Code_Added='${Code_Added}'
+
+Verify Product Value In Add Cost Slideout
+    [Arguments]   ${Value_Added}
+    ${Value_Present}  GET VALUE  ${COST_VALUE_TEXT_BOX}
+    should be equal as strings  ${Value_Present}  ${Value_Added}  Value_Present='${Value_Present}' is not equal to Value_Added='${Value_Added}'
+    log to console  Value_Present='${Value_Present}' & Value_Added='${Value_Added}'
+
+Verify Product Quantity In Add Cost Slideout
+    [Arguments]   ${Quantity_Added}
+    ${Quantity_Present}  GET VALUE  ${COST_QUANTITY_TEXT_BOX}
+    should be equal as strings  ${Quantity_Present}  ${Quantity_Added}  Quantity_Present='${Quantity_Present}' is not equal to Quantity_Added='${Quantity_Added}'
+    log to console  Quantity_Present='${Quantity_Present}' & Quantity_Added='${Quantity_Added}'
+
+Verify Product Recovered In Add Cost Slideout
+    [Arguments]   ${Recovered_Added}
+    ${Recovered_Present}  GET VALUE  ${COST_RECOVERED_TEXT_BOX}
+    should be equal as strings  ${Recovered_Present}  ${Recovered_Added}  Recovered_Present='${Recovered_Present}' is not equal to Recovered_Added='${Recovered_Added}'
+    log to console  Recovered_Present='${Recovered_Present}' & Recovered_Added='${Recovered_Added}'
+
+Verify Product Damaged In Add Cost Slideout
+    [Arguments]   ${Damaged_Added}
+    ${Damaged_Present}  GET VALUE  ${COST_DAMAGED_TEXT_BOX}
+    should be equal as strings  ${Damaged_Present}  ${Damaged_Added}  Damaged_Present='${Damaged_Present}' is not equal to Damaged_Added='${Damaged_Added}'
+    log to console  Damaged_Present='${Damaged_Present}' & Damaged_Added='${Damaged_Added}'
+
+Verify Subtotal of Product In Add Cost Slideout
+    [Arguments]   ${Cost_In_Slideout}
+    sleep  1
+    scroll element into view   ${COST_SUBTOTAL_VALUE}
+    ${Actual_Cost_With_Currency_Code}=    Get Text   ${COST_SUBTOTAL_VALUE}
+    ${Actual_Cost}   Get Cost Without Currency Code  ${Actual_Cost_With_Currency_Code}
+    should be equal as numbers    ${Actual_Cost}    ${Cost_In_Slideout}   Displayed subcost in Add Cost slideout is not same as Subcost added in Add Cost slideout
+    log to console  Displayed subcost in Add Cost slideout is same as Subcost added in Add Cost slideout '${Actual_Cost}'='${Cost_In_Slideout}'
+
+Verify Sub Recovered of Product In Add Cost Slideout
+    [Arguments]   ${Cost_In_Slideout}
+    sleep  1
+    scroll element into view   ${COST_SUB_RECOVERED_VALUE}
+    ${Actual_Cost_With_Currency_Code}=    Get Text   ${COST_SUB_RECOVERED_VALUE}
+    ${Actual_Cost}   Get Cost Without Currency Code  ${Actual_Cost_With_Currency_Code}
+    should be equal as numbers    ${Actual_Cost}    ${Cost_In_Slideout}   Displayed sub recovered cost in Add Cost slideout is not same as Sub damaged cost added in Add Cost slideout
+    log to console  Displayed sub recovered cost in Add Cost slideout is same as Sub recovered cost added in Add Cost slideout '${Actual_Cost}'='${Cost_In_Slideout}'
+
+Verify Sub Damaged of Product In Add Cost Slideout
+    [Arguments]   ${Cost_In_Slideout}
+    sleep  1
+    scroll element into view    ${COST_SUB_DAMAGED_VALUE}
+    ${Actual_Cost_With_Currency_Code}=    Get Text   ${COST_SUB_DAMAGED_VALUE}
+    ${Actual_Cost}   Get Cost Without Currency Code  ${Actual_Cost_With_Currency_Code}
+    should be equal as numbers    ${Actual_Cost}    ${Cost_In_Slideout}   Displayed sub damaged cost in Add Cost slideout is not same as Sub damaged cost added in Add Cost slideout
+    log to console  Displayed sub damaged cost in Add Cost slideout is same as Sub damaged cost added in Add Cost slideout '${Actual_Cost}'='${Cost_In_Slideout}'
+
+Verify Total of Product In Add Cost Slideout
+    [Arguments]   ${Cost_In_Slideout}
+    sleep  1
+    scroll element into view   ${TOTAL_AMOUNT}
+    ${Actual_Cost_With_Currency_Code}=    Get Text   ${TOTAL_AMOUNT}
+    ${Actual_Cost}   Get Cost Without Currency Code  ${Actual_Cost_With_Currency_Code}
+    should be equal as numbers    ${Actual_Cost}    ${Cost_In_Slideout}   Displayed total cost in Add Cost slideout is not same as total cost added in Add Cost slideout
+    log to console  Displayed Total in Add Cost slideout is same as Total in Add Cost slideout '${Actual_Cost}'='${Cost_In_Slideout}'
+
+Verify Total Recovered of Product In Add Cost Slideout
+    [Arguments]   ${Cost_In_Slideout}
+    sleep  1
+    scroll element into view   ${TOTAL_RECOVERED}
+    ${Actual_Cost_With_Currency_Code}=    Get Text   ${TOTAL_RECOVERED}
+    ${Actual_Cost}   Get Cost Without Currency Code  ${Actual_Cost_With_Currency_Code}
+    should be equal as numbers    ${Actual_Cost}    ${Cost_In_Slideout}   Displayed total recovered cost in Add Cost slideout is not same as total recovered cost added in Add Cost slideout
+    log to console  Displayed Total Recovered in Add Cost slideout is same as Total recovered in Add Cost slideout '${Actual_Cost}'='${Cost_In_Slideout}'
+
+Verify Total Damaged of Product In Add Cost Slideout
+    [Arguments]   ${Cost_In_Slideout}
+    sleep  1
+    scroll element into view   ${TOTAL_DAMAGED}
+    ${Actual_Cost_With_Currency_Code}=    Get Text   ${TOTAL_DAMAGED}
+    ${Actual_Cost}   Get Cost Without Currency Code  ${Actual_Cost_With_Currency_Code}
+    should be equal as numbers    ${Actual_Cost}    ${Cost_In_Slideout}   Displayed total recovered cost in Add Cost slideout is not same as total recovered cost added in Add Cost slideout
+    log to console  Displayed Total Damaged in Add Cost slideout is same as Total damaged in Add Cost slideout '${Actual_Cost}'='${Cost_In_Slideout}'
+
+Verify Event Edited Successfully
+    sleep  3
+    run keyword and continue on failure  wait until page contains  successfully been edited   20   Toast message not shown after submitting event creation
+    capture page screenshot
+    wait until element is visible      ${EVENT_ID}   30   Failed to see incident id, hence failed to create new event
+    ${ID} =   get text   ${EVENT_ID}
+    log to console  Edited event id '${ID}'
+

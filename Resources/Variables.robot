@@ -237,6 +237,7 @@ ${SUMMARY_WRITTEN_SUMMARY_VALUE}   xpath=//b[text()='Written summary']//parent::
 
 #Add cost Slideout form
 ${ADD_COST_SLIDEOUT_TITLE}   xpath=//h2/span[text()='Add Cost']
+${EDIT_COST_SLIDEOUT_TITLE}   xpath=//h2/span[text()='Edit Cost']
 ${HOW_MANY_PRODUCTS_QUESTIONS}   xpath=//div/label[text()='How many products are you adding?']
 ${PRODUCT_COUNT_DECREMENT}   id=decrement-nbr-count-product-theft
 ${PRODUCT_COUNT}   id=nbr-count-product-theft
