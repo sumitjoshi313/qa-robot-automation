@@ -205,6 +205,7 @@ Select Locate Me Option In Map
     WAIT UNTIL ELEMENT IS VISIBLE  ${MY_LOCATION_CHIP}
 
 Select Locate Me Option And Verify Map Elements
+    capture page screenshot
     Wait Until Element Is Visible    ${LOCATION_TITLE}  30   Location header is not shown in Location Page
     Wait Until Element Is Visible    ${GOOGLE_LOGO}  30  Google logo is not shown in Location Page
     scroll element into view  ${GOOGLE_LOGO}

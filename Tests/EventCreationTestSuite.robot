@@ -22,6 +22,7 @@ Verify Elements In Map While Adding A New Event
     Select Event Category  Alarm Activations
     Select Event Outcome  Activated Alarms
     Select Event Type   Alarm Not Set
+    sleep  2
     Click On Next Button
     Select Locate Me Option And Verify Map Elements
 
@@ -177,7 +178,6 @@ Add Event WorkFlow With Event Cost Copying
     Verify Event Created Successfully
 
 Verify Event Cost Added In Add Cost Slideout Is Shown Under Add Cost Question In Workflow
-    [Documentation]    Test to Verify added event cost is shown in workflow
     [Documentation]    Test to Verify added event cost is shown in workflow is same as added in slideout
     [Tags]  Add-Event
     Navigate To New Event Page
@@ -233,7 +233,7 @@ Verify Event Cost Added In Add Cost Slideout Is Shown Under Add Cost Question In
 
 Verify Event Cost Added While Adding Event Remains Same During Editing the Event
     [Documentation]    Test to Verify Event Cost Added While Adding A New Event Is Same While Editing the Event
-    [Tags]  Add-Event1
+    [Tags]  Add-Event
     Navigate To New Event Page
     Select Event Category  Security & Crime
     Select Event Outcome  Violence
