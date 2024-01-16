@@ -293,5 +293,68 @@ Verify Event Cost Added While Adding Event Remains Same During Editing the Event
     Verify Confirmation Popup And Select Proceed Option
     Verify Event Edited Successfully
 
+Verify Event Cost Added While Adding Event Remains Same In Event Overview Page
+    [Documentation]    Test to Verify Event Cost Added While Adding A New Event Is Same While Editing the Event
+    [Tags]  Add-Event1
+    Navigate To New Event Page
+    Select Event Category  Security & Crime
+    Select Event Outcome  Violence
+    Select Event Type   Verbal Abuse
+    Verify Reporter Step Is Completed
+    Click On Next Button
+    Select Locate Me Option In Map
+    Verify Location Step Is Completed
+    Click On Next Button
+    Verify Detail Step Is Completed
+    Click On Next Button
+    Verify Assessment Step Title Is Shown
+    Go To Invoved Entities Step
+    Go To Add People To Incident And Select No Option
+    Go To Add Cost Question And Select Yes Option
+    Increment The Product Number
+    ${Cost_Category_In_Slideout}  Select Any Cost Category
+    ${Brand_Name_In_Slideout}  Enter Brand Name
+    ${Product_Name_In_Slideout}  Enter Product Name
+    ${Product_Code_In_Slideout}  Enter Product Code
+    ${Product_Value_In_Slideout}  Enter Product Value
+    ${Product_Quantity_In_Slideout}  Enter Product Quantity
+    ${Product_Recovered_In_Slideout}  Enter Product Recovered Quantity
+    ${Product_Damaged_In_Slideout}  Enter Product Damaged Quantity
+    ${Sub_Total_In_Add_Cost_Slideout}  Verify Subtotal of Product
+    ${Sub_Recovered_In_Add_Cost_Slideout}  Verify Recovered Subtotal of Product
+    ${Sub_Damaged_In_Add_Cost_Slideout}  Verify Damaged Subtotal of Product
+    ${Total_In_Add_Cost_Slideout}   Verify Total Amount Of Products
+    ${Total_Recovered_In_Add_Cost_Slideout}   Verify Total Amount Of Recovered Products
+    ${Total_Damaged_In_Add_Cost_Slideout}   Verify Total Amount Of Damaged Products
+    ${count1}   Get The Count of Products In Add Cost Slideout
+    Click On Confirm Button In Add Cost Slideout
+    Validate Yes Option Is Selected For Cost Question
+    Verify Fields Under Add Cost Question In Workflow
+    Click On Submit Button
+    Verify Confirmation Popup And Select Proceed Option
+    Verify Event Created Successfully
+    Reload Page And Allow Location Access
+    Go To Add Cost Slideout From Event Overview Page
+    Verify Cost Category In Add Cost Slideout      ${Cost_Category_In_Slideout}
+    Verify Brand Name In Add Cost Slideout         ${Brand_Name_In_Slideout}
+    Verify Product Name In Add Cost Slideout       ${Product_Name_In_Slideout}
+    Verify Product Code In Add Cost Slideout       ${Product_Code_In_Slideout}
+    Verify Product Value In Add Cost Slideout      ${Product_Value_In_Slideout}
+    Verify Product Quantity In Add Cost Slideout   ${Product_Quantity_In_Slideout}
+    Verify Product Recovered In Add Cost Slideout  ${Product_Recovered_In_Slideout}
+    Verify Product Damaged In Add Cost Slideout    ${Product_Damaged_In_Slideout}
+    Verify Subtotal of Product In Add Cost Slideout        ${Sub_Total_In_Add_Cost_Slideout}
+    Verify Sub Recovered of Product In Add Cost Slideout    ${Sub_Recovered_In_Add_Cost_Slideout}
+    Verify Sub Damaged of Product In Add Cost Slideout      ${Sub_Damaged_In_Add_Cost_Slideout}
+    Verify Total of Product In Add Cost Slideout            ${Total_In_Add_Cost_Slideout}
+    Verify Total Recovered of Product In Add Cost Slideout  ${Total_Recovered_In_Add_Cost_Slideout}
+    Verify Total Damaged of Product In Add Cost Slideout    ${Total_Damaged_In_Add_Cost_Slideout}
+    ${count2}   Get The Count of Products In Add Cost Slideout
+    should be equal as numbers  ${count1}  ${count2}  Number of Costs added is not same
+    Click On Confirm Button In Add Cost Slideout
+    Click On Submit Button
+    Verify Confirmation Popup And Select Proceed Option
+    Verify Event Edited Successfully
+
 
 

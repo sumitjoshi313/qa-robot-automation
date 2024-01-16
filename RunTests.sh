@@ -37,6 +37,7 @@ if [ -e ${OUTPUT_DIR}/1strun/output.xml ]; then
         echo "No failed tests to rerun."
         mkdir -p  "${EXECDIR}/${OUTPUT_DIR}"/Final_Report
         cp  "${EXECDIR}/${OUTPUT_DIR}/1strun/"*.html   "${EXECDIR}/${OUTPUT_DIR}"/Final_Report
+        cp  "${EXECDIR}/${OUTPUT_DIR}/1strun/"*.xml   "${EXECDIR}/${OUTPUT_DIR}"/Final_Report
         echo "Reports are located in "${OUTPUT_DIR}/Final_Report" folder "
     fi
 else

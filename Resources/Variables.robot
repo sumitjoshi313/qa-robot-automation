@@ -290,3 +290,11 @@ ${ADD_TO_EVENT_POPUP}  xpath=//*[@class="bottom-panel-title"]/*[text()=' Add to 
 ${CLOSE_ADD_TO_EVENT_POPUP}  id=bottom-sheet-close
 ${COSTS_OPTION}  id=widget-add-product-to-incident
 
+
+# Search Page Locators
+${SEARCH_HEADER}      xpath=//h1[text()='Search']
+${SEARCH_TEXTFIELD}      xpath=//input[@id='txt-global-search']
+${SEARCH_BUTTON}      xpath=//button[@id='btn-global-search']
+${PREVIOUS_SEARCH_LABEL}      xpath=//h4[text()='Previous Searches']
+${CLEAR_ALL_BUTTON}      xpath=//span[text()=' Clear All ']
+${SEARCHED_ITEMS}      xpath=//div[contains(@id,'recent-search-item')]
