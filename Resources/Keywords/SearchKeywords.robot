@@ -14,6 +14,20 @@ Verify Search Page Elements
     [Documentation]    Verifies elements on the Search page.
     Wait Until Element Is Visible    ${SEARCH_HEADER}  30   Search header is not shown in Search Page
     @{Search_Locators} =     Create List    ${SEARCH_TEXTFIELD}    ${SEARCH_BUTTON}   ${PREVIOUS_SEARCH_LABEL}   ${CLEAR_ALL_BUTTON}
-                         ...      ${SEARCHED_ITEMS}
+                         ...      ${SEARCHED_ITEMS}  ${SEARCHED_RESULT}   ${EDIT_SEARCHED_RESULT}  ${VIEW_SEARCHED_RESULT}
     General.Verify_Elements_In_Page  @{Search_Locators}
+
+Search For Event
+    [Arguments]  ${ID}
+    wait until element is visible  ${SEARCH_TEXTFIELD}   10  Search text field is not visible
+    input text  ${SEARCH_TEXTFIELD}  ${ID}
+    click element  ${SEARCH_BUTTON}
+
+View The Searched Event
+    wait until element is visible  ${VIEW_SEARCHED_RESULT}   10  View button for searched event is not shown
+    click element  ${VIEW_SEARCHED_RESULT}
+
+Edit The Searched Event
+    wait until element is visible  ${EDIT_SEARCHED_RESULT}   10  Edit button for searched event is not shown
+    click element  ${EDIT_SEARCHED_RESULT}
 

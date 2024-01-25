@@ -138,7 +138,7 @@ Add A Global Incident Filter In Dashboard Page
     ${Name}  set variable    Automated_Filter${Current_Time}
     ${status}  run keyword and return status  element should be visible  id=add-query
     run keyword if    '${status}'=='False'       Reload Page And Allow Location Access
-    wait until element is visible  id=add-query  20
+    wait until element is visible  id=add-query  20  Query Builder option not shown after waiting for 20 secs
     click element     id=add-query
     element should contain   xpath=//*[@class="slide-out-form-title"]/h2/span    Query Builder
     wait until element is visible  id=query-name  5
@@ -171,7 +171,7 @@ Verify Added Filter In Query Builder
     [Arguments]   ${Name}  ${value}
     ${status}  run keyword and return status  element should be visible  id=add-query
     run keyword if    '${status}'=='False'       Reload Page And Allow Location Access
-    wait until element is visible  id=add-query  20
+    wait until element is visible  id=add-query  20  Query Builder option not shown after waiting for 20 secs
     click element     id=add-query
     element should contain   xpath=//*[@class="slide-out-form-title"]/h2/span    Query Builder
     wait until element is visible  id=query-name  5

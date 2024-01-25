@@ -194,15 +194,23 @@ Verify Event Created Successfully
     set suite variable  ${Created_Event_ID}  ${ID}
     Set Test Message   Created event id '${ID}'
     capture page screenshot
+    [Return]   ${ID}
 
 Select Locate Me Option In Map
     Wait Until Element Is Visible    ${LOCATION_TITLE}  30   Location header is not shown in Location Page
     Wait Until Element Is Visible    ${GOOGLE_LOGO}  30  Google logo is not shown in Location Page
     scroll element into view  ${GOOGLE_LOGO}
     scroll element into view  ${GOOGLE_LOGO}
-    CLICK ELEMENT  ${LOCATE_ME_OPTION}
+    ${locate_me}  run keyword and return status  CLICK ELEMENT  ${LOCATE_ME_OPTION}
+    Run Keyword If    ${locate_me} == True   WAIT UNTIL ELEMENT IS VISIBLE  ${MY_LOCATION_CHIP}   10  My Location chip is not shown after clicking on Locate Me option for Lacation
+    Run Keyword If    ${locate_me} == False   CLICK ELEMENT  ${MY_CURRENT_LOCATION_OPTION}
+    ${Current_Time} =    Get Current Date   increment=00:00:00  result_format=%d_%H-%M-%S
+    ${Location_Name}  set variable    Automated Name ${Current_Time}
+    sleep  2
+    Run Keyword If    ${locate_me} == False   INPUT TEXT  ${MY_CURRENT_LOCATION_NAME}  ${Location_Name}
+    sleep  1
     capture page screenshot
-    WAIT UNTIL ELEMENT IS VISIBLE  ${MY_LOCATION_CHIP}
+
 
 Select Locate Me Option And Verify Map Elements
     capture page screenshot
@@ -247,6 +255,7 @@ Verify Popup And Select Yes Leave Option
 
 Increment The Product Number
     Wait Until Element Is Visible    ${PRODUCT_COUNT_INCREMENT}  10   Product count increment + button is not shown
+    sleep  0.5
     CLICK ELEMENT  ${PRODUCT_COUNT_INCREMENT}
     sleep  0.5
 
@@ -574,17 +583,19 @@ Validate Edit Cost Slideout Is Shown
     wait until element is visible  ${EDIT_COST_SLIDEOUT_TITLE}   15  Add Cost slideout is not shown
 
 Go To Add Cost Slideout From Event Overview Page
-    sleep  40
-    Wait Until Element Is Visible    ${EVENT_LOCATION_WIDGET}  30   Event header is not shown in Add new event Page
+    sleep  20
+    Wait Until Element Is Visible    ${EVENT_LOCATION_WIDGET}  50   Event header is not shown in Add new event Page
     sleep  10
     Click On Link Resource Button
     Validate Add To Event Popup Is Shown
     Select Costs Option
     Validate Add Cost Slideout Is Shown
 
-Go To Add Cost Slideout By Editing Event
+Click On Edit Button In Event Overview Page
     Wait Until Element Is Visible    ${EVENT_EDIT_BUTTON}  30   Event header is not shown in Add new event Page
     click element  ${EVENT_EDIT_BUTTON}
+
+Go To Add Cost Slideout While Editing Event
     FOR    ${i}    IN RANGE    1    8
         wait until page contains element  ${SUBMIT_BUTTON}  25
         ${costquestion}       Run Keyword And Return Status    page should contain element  ${ADD_COST_TO_INCIDENT_LABEL}
@@ -712,3 +723,6 @@ Verify Event Edited Successfully
     ${ID} =   get text   ${EVENT_ID}
     log to console  Edited event id '${ID}'
 
+Click On Refresh Button In Event Overview Page
+    wait until element is visible  ${EVENT_REFRESH_BUTTON}  10  Refresh button in event overview page is not shown
+    click element  ${EVENT_REFRESH_BUTTON}

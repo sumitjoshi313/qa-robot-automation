@@ -144,6 +144,8 @@ ${EXPORT_ICON}       xpath=//zd-toolbar-button[@title='MAP.EXPORT']
 ${FULL_SCREEN_ICON}  xpath=//zd-toolbar-button[@title='Full Screen']
 ${CHOOSE_LOCATION_OPTION}  xpath=//li[text()='Choose location']
 ${LOCATE_ME_OPTION}  xpath=//li[text()='Locate Me']
+${MY_CURRENT_LOCATION_OPTION}  xpath=//*[text()='My Current Location']
+${MY_CURRENT_LOCATION_NAME}  id=txt-new-location-name
 ${NEW_LOCATION_OPTION}  xpath=//li[text()='New location']
 ${PLEASE_SELECT_LOCATION_DROPDOWN}  id=select-location-dropdown
 ${MAPS_COLLAPSE_ICON}  id=icon-maps-collapse
@@ -296,5 +298,8 @@ ${SEARCH_HEADER}      xpath=//h1[text()='Search']
 ${SEARCH_TEXTFIELD}      xpath=//input[@id='txt-global-search']
 ${SEARCH_BUTTON}      xpath=//button[@id='btn-global-search']
 ${PREVIOUS_SEARCH_LABEL}      xpath=//h4[text()='Previous Searches']
-${CLEAR_ALL_BUTTON}      xpath=//span[text()=' Clear All ']
-${SEARCHED_ITEMS}      xpath=//div[contains(@id,'recent-search-item')]
+${CLEAR_ALL_BUTTON}     xpath=//span[text()=' Clear All ']
+${SEARCHED_ITEMS}       xpath=//div[contains(@id,'recent-search-item')]
+${SEARCHED_RESULT}      xpath=//h3[@class="incident-outer-title"]
+${EDIT_SEARCHED_RESULT}      id=action-edit
+${VIEW_SEARCHED_RESULT}      id=action-view
