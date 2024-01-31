@@ -22,6 +22,7 @@ Search For Event
     wait until element is visible  ${SEARCH_TEXTFIELD}   10  Search text field is not visible
     input text  ${SEARCH_TEXTFIELD}  ${ID}
     click element  ${SEARCH_BUTTON}
+    Wait For Condition    return document.readyState == 'complete'    timeout=10s
 
 View The Searched Event
     wait until element is visible  ${VIEW_SEARCHED_RESULT}   10  View button for searched event is not shown

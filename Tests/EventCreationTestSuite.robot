@@ -335,6 +335,7 @@ Verify Event Cost Added While Adding Event Remains Same In Event Overview Page
     Click On Submit Button
     Verify Confirmation Popup And Select Proceed Option
     Verify Event Created Successfully
+    reload page and allow location access
     Click On Refresh Button In Event Overview Page
     Go To Add Cost Slideout From Event Overview Page
     Verify Cost Category In Add Cost Slideout      ${Cost_Category_In_Slideout}

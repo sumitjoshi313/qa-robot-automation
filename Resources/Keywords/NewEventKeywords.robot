@@ -203,7 +203,7 @@ Select Locate Me Option In Map
     scroll element into view  ${GOOGLE_LOGO}
     ${locate_me}  run keyword and return status  CLICK ELEMENT  ${LOCATE_ME_OPTION}
     Run Keyword If    ${locate_me} == True   WAIT UNTIL ELEMENT IS VISIBLE  ${MY_LOCATION_CHIP}   10  My Location chip is not shown after clicking on Locate Me option for Lacation
-    Run Keyword If    ${locate_me} == False   CLICK ELEMENT  ${MY_CURRENT_LOCATION_OPTION}
+    Run Keyword If    ${locate_me} == False   wait until keyword succeeds  3x  200ms  CLICK ELEMENT  ${MY_CURRENT_LOCATION_OPTION}
     ${Current_Time} =    Get Current Date   increment=00:00:00  result_format=%d_%H-%M-%S
     ${Location_Name}  set variable    Automated Name ${Current_Time}
     sleep  2
@@ -217,15 +217,26 @@ Select Locate Me Option And Verify Map Elements
     Wait Until Element Is Visible    ${LOCATION_TITLE}  30   Location header is not shown in Location Page
     Wait Until Element Is Visible    ${GOOGLE_LOGO}  30  Google logo is not shown in Location Page
     scroll element into view  ${GOOGLE_LOGO}
-    CLICK ELEMENT  ${LOCATE_ME_OPTION}
-    @{New_Event_Locators} =     Create List    ${SELECT_EVENT_LOCATION_LABEL}    ${LOCATE_HEADER}   ${LOCATE_ICON}   ${ADD_HEADER}  ${ADD_LOCATION_ICON}
+    ${locate_me}  run keyword and return status  CLICK ELEMENT  ${LOCATE_ME_OPTION}
+    Run Keyword If    ${locate_me} == True   WAIT UNTIL ELEMENT IS VISIBLE  ${MY_LOCATION_CHIP}   10  My Location chip is not shown after clicking on Locate Me option for Lacation
+    Run Keyword If    ${locate_me} == False   wait until keyword succeeds  3x  200ms  CLICK ELEMENT  ${MY_CURRENT_LOCATION_OPTION}
+    ${Current_Time} =    Get Current Date   increment=00:00:00  result_format=%d_%H-%M-%S
+    ${Location_Name}  set variable    Automated Name ${Current_Time}
+    sleep  2
+    @{Locate_Me_Locators} =     Create List    ${SELECT_EVENT_LOCATION_LABEL}    ${LOCATE_HEADER}   ${LOCATE_ICON}   ${ADD_HEADER}  ${ADD_LOCATION_ICON}
                          ...      ${ZOOM_HEADER}   ${ZOOM_IN_ICON}   ${ZOOM_OUT_ICON}    ${TOOLS_HEADER}  ${MAP_BUTTON}  ${SATELLITE_BUTTON}
                          ...      ${EXPORT_ICON}  ${FULL_SCREEN_ICON}  ${CHOOSE_LOCATION_OPTION}  ${LOCATE_ME_OPTION}  ${NEW_LOCATION_OPTION}
                          ...      ${PLEASE_SELECT_LOCATION_DROPDOWN}  ${MAPS_COLLAPSE_ICON}   ${MY_LOCATION_CHIP}  ${LOCATION_CLEAR_ICON}
 #                         ...      ${DASHBOARD_REFRESH_BUTTON}  ${DASHBOARD_SHARE_BUTTON}  ${DASHBOARD_3DOTS_BUTTON}   #651 site has refresh and share options
+    @{My_Current_Location_Locators} =     Create List    ${ADDRESS_LINE1}    ${ADDRESS_LINE2}   ${ADDRESS_LINE3}   ${CITY}  ${POSTCODE}
+                         ...      ${COUNTRY}   ${REGION}   ${LATITUDE}    ${LONGITUDE}  ${MAP_BUTTON}  ${SATELLITE_BUTTON}
+                         ...      ${EXPORT_ICON}  ${FULL_SCREEN_ICON}  ${CLEAR_MY_CURRENT_LOCATION}
+    Run Keyword If    ${locate_me} == True   WAIT UNTIL ELEMENT IS VISIBLE  ${MY_LOCATION_CHIP}
+    Run Keyword If    ${locate_me} == True   General.Verify_Elements_In_Page  @{Locate_Me_Locators}
+    Run Keyword If    ${locate_me} == False   INPUT TEXT  ${MY_CURRENT_LOCATION_NAME}  ${Location_Name}
+    sleep  1
     capture page screenshot
-    WAIT UNTIL ELEMENT IS VISIBLE  ${MY_LOCATION_CHIP}
-    General.Verify_Elements_In_Page  @{New_Event_Locators}
+    Run Keyword If    ${locate_me} == False   General.Verify_Elements_In_Page  @{My_Current_Location_Locators}
 
 Verify Cost Slideout And Its Elements
     [Documentation]    Verifies elements on the cost slideout.

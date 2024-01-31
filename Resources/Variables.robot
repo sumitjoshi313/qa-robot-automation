@@ -146,6 +146,16 @@ ${CHOOSE_LOCATION_OPTION}  xpath=//li[text()='Choose location']
 ${LOCATE_ME_OPTION}  xpath=//li[text()='Locate Me']
 ${MY_CURRENT_LOCATION_OPTION}  xpath=//*[text()='My Current Location']
 ${MY_CURRENT_LOCATION_NAME}  id=txt-new-location-name
+${CLEAR_MY_CURRENT_LOCATION}  id=location-search-clear
+${ADDRESS_LINE1}  id=txt-new-location-address-line-1
+${ADDRESS_LINE2}  id=txt-new-location-address-line-2
+${ADDRESS_LINE3}  id=txt-new-location-address-line-3
+${CITY}  id=txt-new-location-city
+${POSTCODE}  id=txt-new-location-postcode
+${COUNTRY}  xpath=//span[text()='Country']
+${REGION}  xpath=//span[text()='Region']
+${LATITUDE}  id=txt-new-location-latitude
+${LONGITUDE}  id=txt-new-location-longitude
 ${NEW_LOCATION_OPTION}  xpath=//li[text()='New location']
 ${PLEASE_SELECT_LOCATION_DROPDOWN}  id=select-location-dropdown
 ${MAPS_COLLAPSE_ICON}  id=icon-maps-collapse
