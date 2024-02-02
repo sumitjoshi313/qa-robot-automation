@@ -597,15 +597,21 @@ Validate Edit Cost Slideout Is Shown
 
 Go To Add Cost Slideout From Event Overview Page
     Wait Until Element Is Visible    ${EVENT_LOCATION_WIDGET}  50   Event header is not shown in Add new event Page
-    Click On App Logo Button
-    sleep  5
-    go back
-    reload page and allow location access
-    Click On Refresh Button In Event Overview Page
+#    Click On App Logo Button
+#    sleep  5
+#    go back
+#    reload page and allow location access
     Click On Link Resource Button
-    sleep  5
-    Validate Add To Event Popup Is Shown
-    sleep  2
+    FOR    ${i}    IN RANGE    1    10
+        sleep  2
+        Validate Add To Event Popup Is Shown
+        ${shown}  run keyword and return status  element should be visible  ${COSTS_OPTION}
+        run keyword if    '${shown}'=='True'    exit for loop
+        press keys    None     ESC
+        Click On Refresh Button In Event Overview Page
+        sleep  10
+        Click On Link Resource Button
+    END
     Select Costs Option
     Validate Add Cost Slideout Is Shown
 

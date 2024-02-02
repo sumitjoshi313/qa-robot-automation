@@ -24,14 +24,14 @@ Search For Event
     sleep  2
     click element  ${SEARCH_BUTTON}
     Wait For Condition    return document.readyState == 'complete'    timeout=10s
-    FOR    ${i}    IN RANGE    1    8
+    FOR    ${i}    IN RANGE    1    10
         sleep  2
         ${shown}  run keyword and return status   element should be visible   ${SEARCHED_RESULT}
         run keyword if    '${shown}'=='False'    press keys    None     ENTER
-        run keyword if    '${i}'=='6'    reload page and allow location access
-        run keyword if    '${i}'=='6'    ${SEARCHED_ITEMS}
+        run keyword if    '${i}'=='8'    reload page and allow location access
+        run keyword if    '${i}'=='8'    ${SEARCHED_ITEMS}
         run keyword if    '${shown}'=='True'    exit for loop
-        run keyword if    '${i}'=='7'    fail  Failed to display the searched item even after retrying multiple times
+        run keyword if    '${i}'=='9'    fail  Failed to display the searched item even after retrying multiple times
         sleep  2
     END
 

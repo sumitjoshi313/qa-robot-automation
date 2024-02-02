@@ -394,8 +394,8 @@ Verify Event Cost In Search Event View Workflow
     Click On Submit Button
     Verify Confirmation Popup And Select Proceed Option
     ${ID}   Verify Event Created Successfully
-    Click On App Logo Button
-    reload page and allow location access
+#    Click On App Logo Button
+#    reload page and allow location access
     Navigate To Search Page
     Search For Event  ${ID}
     Verify Search Page Elements
@@ -460,8 +460,8 @@ Verify Event Cost In Search Event Edit Workflow
     Click On Submit Button
     Verify Confirmation Popup And Select Proceed Option
     ${ID}   Verify Event Created Successfully
-    Click On App Logo Button
-    reload page and allow location access
+#    Click On App Logo Button
+#    reload page and allow location access
     Navigate To Search Page
     Search For Event  ${ID}
     Verify Search Page Elements
