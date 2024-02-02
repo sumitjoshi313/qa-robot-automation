@@ -180,7 +180,7 @@ Add Event WorkFlow With Event Cost Copying
 
 Verify Event Cost Added In Add Cost Slideout Is Shown Under Add Cost Question In Workflow
     [Documentation]    Test to Verify added event cost is shown in workflow is same as added in slideout
-    [Tags]  Add-Event
+    [Tags]  Add-Event2
     Navigate To New Event Page
     Select Event Category  Security & Crime
     Select Event Outcome  Violence
@@ -297,7 +297,7 @@ Verify Event Cost Added While Adding Event Remains Same During Editing the Event
 
 Verify Event Cost Added While Adding Event Remains Same In Event Overview Page
     [Documentation]    Test to Verify Event Cost Added While Adding A New Event Is Same While Editing the Event
-    [Tags]  Add-Event
+    [Tags]  Add-Event2
     Navigate To New Event Page
     Select Event Category  Security & Crime
     Select Event Outcome  Violence
@@ -335,8 +335,6 @@ Verify Event Cost Added While Adding Event Remains Same In Event Overview Page
     Click On Submit Button
     Verify Confirmation Popup And Select Proceed Option
     Verify Event Created Successfully
-    reload page and allow location access
-    Click On Refresh Button In Event Overview Page
     Go To Add Cost Slideout From Event Overview Page
     Verify Cost Category In Add Cost Slideout      ${Cost_Category_In_Slideout}
     Verify Brand Name In Add Cost Slideout         ${Brand_Name_In_Slideout}
@@ -358,7 +356,7 @@ Verify Event Cost Added While Adding Event Remains Same In Event Overview Page
 
 Verify Event Cost In Search Event View Workflow
     [Documentation]    Test to Verify Event Cost Added While Adding A New Event Is Same While Editing the Event
-    [Tags]  Add-Event
+    [Tags]  Add-Event2
     Navigate To New Event Page
     Select Event Category  Security & Crime
     Select Event Outcome  Violence
@@ -396,6 +394,7 @@ Verify Event Cost In Search Event View Workflow
     Click On Submit Button
     Verify Confirmation Popup And Select Proceed Option
     ${ID}   Verify Event Created Successfully
+    Click On App Logo Button
     reload page and allow location access
     Navigate To Search Page
     Search For Event  ${ID}
@@ -423,7 +422,7 @@ Verify Event Cost In Search Event View Workflow
 
 Verify Event Cost In Search Event Edit Workflow
     [Documentation]    Test to Verify Event Cost Added While Adding A New Event Is Same While Editing the Event
-    [Tags]  Add-Event
+    [Tags]  Add-Event2
     Navigate To New Event Page
     Select Event Category  Security & Crime
     Select Event Outcome  Violence
@@ -461,6 +460,7 @@ Verify Event Cost In Search Event Edit Workflow
     Click On Submit Button
     Verify Confirmation Popup And Select Proceed Option
     ${ID}   Verify Event Created Successfully
+    Click On App Logo Button
     reload page and allow location access
     Navigate To Search Page
     Search For Event  ${ID}

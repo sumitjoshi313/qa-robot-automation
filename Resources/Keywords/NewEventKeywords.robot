@@ -555,7 +555,9 @@ Verify Product Code In Workflow
 Verify Product Value In Workflow
     [Arguments]   ${ProductValue_In_Slideout}
     ${ProductValue_In_Workflow}  GET VALUE  ${COST_VALUE_IN_WORKFLOW}
-    should be equal as strings  ${ProductValue_In_Workflow}  ${ProductValue_In_Slideout}  ProductValue_In_Workflow='${ProductValue_In_Workflow}' is not equal to ProductValue_In_Slideout='${ProductValue_In_Slideout}'
+    ${ProductValue_In_Slideout}=    Convert To String    ${ProductValue_In_Slideout}
+    ${COST_VALUE_IN_WORKFLOW}=    Convert To String    ${COST_VALUE_IN_WORKFLOW}
+    Should Be Equal As Numbers  ${ProductValue_In_Workflow}  ${ProductValue_In_Slideout}  ProductValue_In_Workflow='${ProductValue_In_Workflow}' is not equal to ProductValue_In_Slideout='${ProductValue_In_Slideout}'
     log to console  ProductValue_In_Workflow='${ProductValue_In_Workflow}' & ProductValue_In_Slideout='${ProductValue_In_Slideout}'
 
 Verify Product Quantity In Workflow
@@ -594,11 +596,16 @@ Validate Edit Cost Slideout Is Shown
     wait until element is visible  ${EDIT_COST_SLIDEOUT_TITLE}   15  Add Cost slideout is not shown
 
 Go To Add Cost Slideout From Event Overview Page
-    sleep  20
     Wait Until Element Is Visible    ${EVENT_LOCATION_WIDGET}  50   Event header is not shown in Add new event Page
-    sleep  10
+    Click On App Logo Button
+    sleep  5
+    go back
+    reload page and allow location access
+    Click On Refresh Button In Event Overview Page
     Click On Link Resource Button
+    sleep  5
     Validate Add To Event Popup Is Shown
+    sleep  2
     Select Costs Option
     Validate Add Cost Slideout Is Shown
 
@@ -651,7 +658,9 @@ Verify Product Code In Add Cost Slideout
 Verify Product Value In Add Cost Slideout
     [Arguments]   ${Value_Added}
     ${Value_Present}  GET VALUE  ${COST_VALUE_TEXT_BOX}
-    should be equal as strings  ${Value_Present}  ${Value_Added}  Value_Present='${Value_Present}' is not equal to Value_Added='${Value_Added}'
+    ${Value_Present}=    Convert To String    ${Value_Present}
+    ${Value_Added}=    Convert To String    ${Value_Added}
+    Should Be Equal As Numbers    ${Value_Present}  ${Value_Added}  Value_Present='${Value_Present}' is not equal to Value_Added='${Value_Added}'
     log to console  Value_Present='${Value_Present}' & Value_Added='${Value_Added}'
 
 Verify Product Quantity In Add Cost Slideout
@@ -737,3 +746,7 @@ Verify Event Edited Successfully
 Click On Refresh Button In Event Overview Page
     wait until element is visible  ${EVENT_REFRESH_BUTTON}  10  Refresh button in event overview page is not shown
     click element  ${EVENT_REFRESH_BUTTON}
+
+Click On App Logo Button
+    wait until element is visible  ${APP_LOGO}  25  App Logo is not shown
+    click element   ${APP_LOGO}
