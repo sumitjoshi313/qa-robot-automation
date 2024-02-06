@@ -113,7 +113,7 @@ ${SUBCATEGORY_LABEL}     xpath=//label[text()='Sub-Category']
 ${SUBCATEGORY_DROPDOWN}  xpath=//input[@id='qincident-outcome_0_e27f3f64-3e56-4a2b-9c06-48b80590c8d7_dummy']
 ${TYPE_LABEL}     xpath=//label[text()='Type']
 ${DATETIME_GROUP_TITLE}  xpath=//h2[@class="question-group-title" and text()='Date / Time']
-${DATETIME_OF_EVENT_LABEL}     xpath=//label[text()='Date and time of the event']
+${DATETIME_OF_EVENT_LABEL}     xpath=//*[@label="Date and time of the event"]//input
 ${DATETIME_OF_EVENT_DROPDOWN}     xpath=//input[@id='qtime-incident_0_bc9efe3f-3500-43c9-86d8-ac905e69d8d5']
 ${REPORTED_BY_TITLE}  xpath=//h2[@class="question-group-title" and text()='Reported By']
 ${LOGGED_BY_LABEL}     xpath=//label[text()='Logged by']

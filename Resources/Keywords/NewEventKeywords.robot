@@ -203,10 +203,12 @@ Select Locate Me Option In Map
     scroll element into view  ${GOOGLE_LOGO}
     ${locate_me}  run keyword and return status  CLICK ELEMENT  ${LOCATE_ME_OPTION}
     Run Keyword If    ${locate_me} == True   WAIT UNTIL ELEMENT IS VISIBLE  ${MY_LOCATION_CHIP}   10  My Location chip is not shown after clicking on Locate Me option for Lacation
-    Run Keyword If    ${locate_me} == False   wait until keyword succeeds  3x  200ms  CLICK ELEMENT  ${MY_CURRENT_LOCATION_OPTION}
+    Run Keyword If    ${locate_me} == False  CLICK ELEMENT  ${MY_CURRENT_LOCATION_OPTION}
     ${Current_Time} =    Get Current Date   increment=00:00:00  result_format=%d_%H-%M-%S
     ${Location_Name}  set variable    Automated Name ${Current_Time}
     sleep  2
+    ${shown}  run keyword and return status  element should be visible  ${MY_CURRENT_LOCATION_NAME}
+    Run Keyword If    ${shown} == False  CLICK ELEMENT  ${MY_CURRENT_LOCATION_OPTION}
     Run Keyword If    ${locate_me} == False   INPUT TEXT  ${MY_CURRENT_LOCATION_NAME}  ${Location_Name}
     sleep  1
     capture page screenshot
@@ -628,9 +630,6 @@ Go To Add Cost Slideout While Editing Event
         Run Keyword If    ${i} == 7 and ${costquestion} == False   Reload Page And Allow Location Access
         Run Keyword If    ${i} == 7 and ${costquestion} == False   Fail  Failed to view cost question for event
     END
-    wait until element is visible  ${COST_EDIT_BUTTON_IN_WORKFLOW}
-    click element  ${COST_EDIT_BUTTON_IN_WORKFLOW}
-    Validate Edit Cost Slideout Is Shown
 
 Get The Count of Products In Add Cost Slideout
     wait until element is visible  ${PRODUCT_COUNT}
@@ -756,3 +755,34 @@ Click On Refresh Button In Event Overview Page
 Click On App Logo Button
     wait until element is visible  ${APP_LOGO}  25  App Logo is not shown
     click element   ${APP_LOGO}
+
+Add Date And Time Of Event
+    [Arguments]   ${Date of Entry}=01/01/2020 12:34
+    scroll element into view   ${DATETIME_OF_EVENT_DROPDOWN}
+    sleep  1
+    wait until element is visible   ${DATETIME_OF_EVENT_LABEL}   5
+    click element   ${DATETIME_OF_EVENT_LABEL}
+    Set_Date_And_Time  ${Date of Entry}
+    [Return]   ${Date of Entry}
+
+Get Selected Date And Time Of Event
+    wait until element is visible  ${DATETIME_OF_EVENT_DROPDOWN}
+    ${Date_Time}  GET VALUE  ${DATETIME_OF_EVENT_LABEL}
+    LOG TO CONSOLE  Selected Date and Time Of Event =${Date_Time}
+    [Return]   ${Date_Time}
+
+Get Date And Time Of Event Shown In Event Detail Page
+    wait until element is visible  ${EVENT_DATE_TIME_FIELD}
+    ${Date_Time}  GET TEXT  ${EVENT_DATE_TIME_FIELD}
+    ${dates}    Split String    ${Date_Time}    ${SPACE}at${SPACE}
+    ${date}    Split String    ${dates}[0]    :${SPACE}
+    ${formatted_date_time}    Set Variable    ${date}[1] ${dates}[1][0:5]
+    LOG TO CONSOLE  Date and Time Of Event in Detail page=${formatted_date_time}
+    [Return]   ${formatted_date_time}
+
+Get Date And Time Oda
+    ${date_and_time}    Set Variable    Date and time of the event: 04/02/2024 at 12:56:00
+    ${dates}    Split String    ${date_and_time}    ${SPACE}at${SPACE}
+    ${date}    Split String    ${dates}[0]    :${SPACE}
+    ${formatted_date_time}    Set Variable    ${date}[1] ${dates}[1][0:5]
+    Log To Console    ${formatted_date_time}

@@ -92,3 +92,123 @@ Reload Page And Allow Location Access
     sleep  2
     ${element_present}=    Run Keyword And Return Status    Page Should Contain Element    ${ALLOW_BUTTON}
     RUN KEYWORD IF    ${element_present}   click element    ${ALLOW_BUTTON}
+
+Set_Date_And_Time
+    [Arguments]    ${Date of Entry}
+    ${month}=    Convert Date	   ${Date of Entry}    result_format=%m  date_format=%d/%m/%Y %H:%M
+    ${date}=     Convert Date	   ${Date of Entry}    result_format=%d  date_format=%d/%m/%Y %H:%M
+    ${year}=     Convert Date	   ${Date of Entry}    result_format=%Y  date_format=%d/%m/%Y %H:%M
+    ${hour}=     Convert Date	   ${Date of Entry}    result_format=%H  date_format=%d/%m/%Y %H:%M
+    ${minute}=   Convert Date	   ${Date of Entry}    result_format=%M  date_format=%d/%m/%Y %H:%M
+    Log To Console   ${Date of Entry}==month= ${month}, date=${date}, year=${year},hour=${hour}, minute=${minute}
+    sleep  1
+    run keyword and continue on failure  Set Year  ${year}
+    run keyword and continue on failure  Set Month  ${month}
+    run keyword and continue on failure  Set Date  ${date}
+#    run keyword and continue on failure  Set Hour  ${hour}
+#    run keyword and continue on failure  Set Minute  ${minute}
+    press keys    None     ENTER
+    sleep  1
+    capture page screenshot
+
+
+Set Date
+    [Arguments]  ${required_date}
+    sleep  2
+    FOR    ${index}    IN RANGE    10
+        ${required_date}    Convert To Integer    ${required_date}
+        ${locator}    Set Variable    xpath=//div[@aria-label='Day']//div[@data-val="${required_date}"]
+        ${visible}    Run Keyword And Return Status    Element Should Be Visible   ${locator}
+        run keyword and ignore error  Run Keyword If    '${visible}' == 'True'  Click Element    ${locator}
+        sleep  0.5
+        ${selected_date}    Get Text    //div[@aria-label='Day']//div[@aria-selected="true"]
+        ${selected_date}    Convert To Integer    ${selected_date}
+        log to console  required_date=${required_date}=${selected_date}
+        Run Keyword If    ${required_date} == ${selected_date}  exit for loop
+        ${date_lesser}     Evaluate    ${required_date} < ${selected_date}
+        ${date_greater}    Evaluate    ${required_date} > ${selected_date}
+        run keyword if   '${date_greater}' == 'True'  Click Element    xpath=//div[@aria-label='Day']//div[@data-val="${selected_date+3}"]
+        run keyword if   '${date_lesser}' == 'True'  Click Element    xpath=//div[@aria-label='Day']//div[@data-val="${selected_date-3}"]
+        Sleep    2
+    END
+
+Set Month
+    [Arguments]  ${required_month}
+    sleep  2
+    ${required_month}    Convert To Integer    ${required_month}
+    ${required_month}    Set Variable    ${required_month-1}
+    FOR    ${index}    IN RANGE    10
+        ${locator}    Set Variable    xpath=//div[@aria-label='Month']//div[@data-val="${required_month}"]
+        ${visible}    Run Keyword And Return Status    Element Should Be Visible   ${locator}
+        run keyword and ignore error  Run Keyword If    '${visible}' == 'True'  Click Element    ${locator}
+        sleep  0.5
+        ${selected_month}    get element attribute   //div[@aria-label='Month']//div[@aria-selected="true"]  data-val
+        ${selected_month}    Convert To Integer    ${selected_month}
+        log to console  required_month=${required_month}=${selected_month}
+        Run Keyword If    ${required_month} == ${selected_month}  exit for loop
+        ${date_lesser}     Evaluate    ${required_month} < ${selected_month}
+        ${date_greater}    Evaluate    ${required_month} > ${selected_month}
+        run keyword if   '${date_greater}' == 'True'  Click Element    xpath=//div[@aria-label='Month']//div[@data-val="${selected_month+3}"]
+        run keyword if   '${date_lesser}' == 'True'  Click Element    xpath=//div[@aria-label='Month']//div[@data-val="${selected_month-3}"]
+        Sleep    2
+    END
+
+Set Year
+    [Arguments]  ${required_year}
+    sleep  2
+    FOR    ${index}    IN RANGE    10
+        ${required_year}    Convert To Integer    ${required_year}
+        ${locator}    Set Variable    xpath=//div[@aria-label='Year']//div[@data-val="${required_year}"]
+        ${visible}    Run Keyword And Return Status    Element Should Be Visible   ${locator}
+        run keyword and ignore error  Run Keyword If    '${visible}' == 'True'  Click Element    ${locator}
+        sleep  0.5
+        ${selected_year}    Get Text    //div[@aria-label='Year']//div[@aria-selected="true"]
+        ${selected_year}    Convert To Integer    ${selected_year}
+        log to console  required_year=${required_year}, selected_year=${selected_year}
+        Run Keyword If    ${required_year} == ${selected_year}  exit for loop
+        ${date_lesser}     Evaluate    ${required_year} < ${selected_year}
+        ${date_greater}    Evaluate    ${required_year} > ${selected_year}
+        run keyword if   '${date_greater}' == 'True'  Click Element    xpath=//div[@aria-label='Year']//div[@data-val="${selected_year+3}"]
+        run keyword if   '${date_lesser}' == 'True'  Click Element    xpath=//div[@aria-label='Year']//div[@data-val="${selected_year-3}"]
+        Sleep    2
+    END
+
+Set Hour
+    [Arguments]  ${required_hr}
+    sleep  2
+    FOR    ${index}    IN RANGE    15
+        ${required_hr}    Convert To Integer    ${required_hr}
+        ${locator}    Set Variable    xpath=//div[@aria-label='Hours']//div[@data-val="${required_hr}"]
+        ${visible}    Run Keyword And Return Status    Element Should Be Visible   ${locator}
+        run keyword and ignore error  Run Keyword If    '${visible}' == 'True'  Click Element    ${locator}
+        sleep  0.5
+        ${selected_hr}    Get Text    //div[@aria-label='Hours']//div[@aria-selected="true"]
+        ${selected_hr}    Convert To Integer    ${selected_hr}
+        log to console  required_hour=${required_hr}, selected_hour=${selected_hr}
+        Run Keyword If    ${required_hr} == ${selected_hr}  exit for loop
+        ${date_lesser}     Evaluate    ${required_hr} < ${selected_hr}
+        ${date_greater}    Evaluate    ${required_hr} > ${selected_hr}
+        run keyword if   '${date_greater}' == 'True'  Click Element    xpath=//div[@aria-label='Hours']//div[@data-val="${selected_hr+3}"]
+        run keyword if   '${date_lesser}' == 'True'  Click Element    xpath=//div[@aria-label='Hours']//div[@data-val="${selected_hr-3}"]
+        Sleep    2
+    END
+
+Set Minute
+    [Arguments]  ${required_min}
+    sleep  2
+    FOR    ${index}    IN RANGE    20
+        ${required_min}    Convert To Integer    ${required_min}
+        ${locator}    Set Variable    xpath=//div[@aria-label='Minutes']//div[@data-val="${required_min}"]
+        ${visible}    Run Keyword And Return Status    Element Should Be Visible   ${locator}
+        run keyword and ignore error  Run Keyword If    '${visible}' == 'True'  Click Element    ${locator}
+        sleep  1
+        ${selected_min}    Get Text    //div[@aria-label='Minutes']//div[@aria-selected="true"]
+        ${selected_min}    Convert To Integer    ${selected_min}
+        log to console  required_minute=${required_min}, selected_minute=${selected_min}
+        Run Keyword If    ${required_min} == ${selected_min}  exit for loop
+        ${date_lesser}     Evaluate    ${required_min} < ${selected_min}
+        ${date_greater}    Evaluate    ${required_min} > ${selected_min}
+        Wait Until Keyword Succeeds    10s    1s    Run Keyword If    '${date_greater}' == 'True'  Click Element    xpath=//div[@aria-label='Minutes']//div[@data-val="${selected_min+3}"]
+        Wait Until Keyword Succeeds    10s    1s    Run Keyword If    '${date_lesser}' == 'True'  Click Element    xpath=//div[@aria-label='Minutes']//div[@data-val="${selected_min-3}"]
+        Sleep    3
+    END
