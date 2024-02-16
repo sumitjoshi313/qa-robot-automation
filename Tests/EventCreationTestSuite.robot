@@ -563,3 +563,27 @@ Editing An Event By Updating Date Of Event And Adding Event Cost
     ${count2}   Get The Count of Products In Add Cost Slideout
     should be equal as numbers  ${count1}  ${count2}  Number of Costs added is not same
     Click On Confirm Button In Add Cost Slideout
+
+Viewing An Event And Verifying Pages And Tabs
+    [Documentation]    Test to Verify Event details and view the details page header and all pages and tabs configured for that Event category.
+    [Tags]  Add-Event
+    Navigate To Search Page
+    Search For Event  sec
+    Verify Search Page Elements
+    View The Searched Event
+    Verify Event Details Page Header And All Pages And Tabs
+
+Assigning Event To A User
+    [Documentation]    Test to Verify Assigning An user to Event works fine and same is reflected in event detail page
+    [Tags]  Add-Event
+    Navigate To Search Page
+    Search For Event  sec
+    Verify Search Page Elements
+    View The Searched Event
+    ${first_assigned}   Get Assigned To User In Event Detail Page
+    log to console  First Assigned To=${first_assigned}
+    ${selected_owner}  Assign User To The Event
+    ${second_assigned}   Get Assigned To User In Event Detail Page
+    log to console  Second Assigned To=${second_assigned}
+    should be equal  ${selected_owner}  ${second_assigned}
+    should not be equal  ${first_assigned}  ${second_assigned}

@@ -57,7 +57,7 @@ Verify_Elements_In_Page                 #Can pass any list as argument or multip
     [Arguments]    @{All_Locators}
     FOR  ${locators}  IN  @{All_Locators}
         log to console   Verifying "${locators}" is present or not
-        run keyword and continue on failure     Wait Until Page Contains Element   ${locators}   3    ${locators} is not shown
+        run keyword and continue on failure     Wait Until Page Contains Element   ${locators}   8    ${locators} is not shown
     END
 
 Open Browser And Login To Analyst App

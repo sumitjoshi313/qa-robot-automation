@@ -29,8 +29,7 @@ Verify New Event Page Elements
 
 Verify Elements In Event Overview Page
     [Documentation]    Verifies elements on the new event page.
-    sleep  40
-    Wait Until Element Is Visible    ${EVENT_LOCATION_WIDGET}  30   Event header is not shown in Add new event Page
+    Wait Until Element Is Visible    ${EVENT_LOCATION_WIDGET}  50   Event header is not shown in Add new event Page
     sleep  10
     @{Event_Overview_Locators} =     Create List    ${HAMBURGER_BUTTON}    ${EVENT_NUMBER}    ${EVENT_FILTER_LIST}    ${EVENT_OVERVIEW_MODULE}
          ...      ${EVENT_LOCATIONS_MODULE}    ${EVENT_INVOLVED_ENTITIES_MODULE}    ${EVENT_FILES_MODULE}
@@ -786,3 +785,74 @@ Get Date And Time Oda
     ${date}    Split String    ${dates}[0]    :${SPACE}
     ${formatted_date_time}    Set Variable    ${date}[1] ${dates}[1][0:5]
     Log To Console    ${formatted_date_time}
+
+Verify Event Details Page Header And All Pages And Tabs
+    Wait Until Element Is Visible    ${EVENT_LOCATION_WIDGET}  50   Event header is not shown in Add new event Page
+    @{Event_Detail_Pages} =     Create List  ${EVENT_OVERVIEW_MODULE}   ${EVENT_LOCATIONS_MODULE}
+         ...      ${EVENT_INVOLVED_ENTITIES_MODULE}    ${EVENT_FILES_MODULE}  ${EVENT_TASKS_MODULE}
+         ...      ${EVENT_RESPONSES_MODULE}    ${EVENT_LINKED_REPORTS_MODULE}   ${EVENT_NOTIFICATIONS_MODULE}
+    General.Verify_Elements_In_Page  @{Event_Detail_Pages}
+    click element  ${EVENT_SUMMARY_TAB}
+    General.Verify_Elements_In_Page  ${EVENT_LOCATION_WIDGET}    ${EVENT_SUMMARY_WIDGET}  ${EVENT_WRITTEN_SUMMARY_WIDGET}
+    click element  ${EVENT_REPORT_TAB}
+    General.Verify_Elements_In_Page  ${REPORTER_TAB_WHEN_AND_WHO_WIDGET}    ${REPORTER_TAB_WHERE_WIDGET}  ${REPORTER_TAB_OVERVIEW_WIDGET}  ${REPORTER_TAB_SPECIFIC_DETAILS_WIDGET}
+    click element  ${EVENT_INVESTIGATE_TAB}
+    General.Verify_Elements_In_Page  ${INVESTIGATE_TAB_ASSESSMENT_WIDGET}    ${INVESTIGATE_TAB_METHODOLOGY_WIDGET}
+    click element  ${EVENT_ANALYSE_TAB}
+    General.Verify_Elements_In_Page  ${ANALYSE_TAB_EVALUATION_WIDGET}    ${ANALYSE_TAB_ANALYSIS_WIDGET}
+    click element  ${EVENT_LOCATIONS_MODULE}
+    General.Verify_Elements_In_Page  ${LOCATIONS_PAGE_LOCATION_TAB}    ${LOCATIONS_PAGE_LOCATION_WIDGET}    ${LOCATIONS_PAGE_LOCATION_DETAILS_WIDGET}
+    click element  ${EVENT_INVOLVED_ENTITIES_MODULE}
+    General.Verify_Elements_In_Page  ${INVOLVED_ENTITIES_PAGE_SUSPECTS_TAB}    ${INVOLVED_ENTITIES_PAGE_SUSPECTS_WIDGET}
+    click element  ${INVOLVED_ENTITIES_PAGE_IMPACTED_PERSONS_TAB}
+    General.Verify_Elements_In_Page  ${INVOLVED_ENTITIES_PAGE_VICTIMS_WIDGET}
+    click element  ${INVOLVED_ENTITIES_PAGE_WITNESSES_TAB}
+    General.Verify_Elements_In_Page  ${INVOLVED_ENTITIES_PAGE_WITNESS_WIDGET}
+    click element  ${INVOLVED_ENTITIES_PAGE_VEHICLES_TAB}
+    General.Verify_Elements_In_Page  ${INVOLVED_ENTITIES_PAGE_VEHICLES_WIDGET}
+    click element  ${EVENT_FILES_MODULE}
+    General.Verify_Elements_In_Page  ${FILES_PAGE_UPLOADED_ITEMS_TAB}   ${FILES_PAGE_LINKED_ATTACHEMENTS_WIDGET}
+    click element  ${EVENT_TASKS_MODULE}
+    General.Verify_Elements_In_Page  ${TASKS_PAGE_ALL_TASKS_TAB}   ${TASKS_PAGE_ASSOCIATED_TASKS_WIDGET}
+    click element  ${TASKS_PAGE_EOPS_SOPS_TAB}
+    General.Verify_Elements_In_Page  ${TASKS_PAGE_EOPS_SOPS_WIDGET}
+    click element  ${EVENT_RESPONSES_MODULE}
+    General.Verify_Elements_In_Page  ${RESPONSES_PAGE_COMMENTS_TAB}    ${RESPONSES_PAGE_ALL_COMMENTS_WIDGET}
+    click element  ${RESPONSES_PAGE_VEHICLES_TAB}
+    General.Verify_Elements_In_Page  ${RESPONSES_PAGE_VEHICLES_WIDGET}
+    click element  ${RESPONSES_PAGE_PRODUCTS_TAB}
+    General.Verify_Elements_In_Page  ${RESPONSES_PAGE_PRODUCTS_WIDGET}
+    click element  ${RESPONSES_PAGE_STATEMENTS_TAB}
+    General.Verify_Elements_In_Page  ${RESPONSES_PAGE_WITNESS_STATEMENTS_WIDGET}
+    click element  ${RESPONSES_PAGE_INJURIES_TAB}
+    General.Verify_Elements_In_Page  ${RESPONSES_PAGE_RECORDED_INJURIES_WIDGET}
+    click element  ${EVENT_LINKED_REPORTS_MODULE}
+    General.Verify_Elements_In_Page  ${LINKED_REPORTS_PAGE_SEARCH_AND_LINK_TAB}  ${LINKED_REPORTS_PAGE_LINKED_REPORTS_WIDGET}  ${LINKED_REPORTS_PAGE_SEARCH_AND_LINK_WIDGET}
+    click element  ${EVENT_NOTIFICATIONS_MODULE}
+    General.Verify_Elements_In_Page  ${NOTIFICATION_PAGE_SENT_NOTIFICATIONS_TAB}    ${NOTIFICATION_PAGE_SENT_NOTIFICATIONS_WIDGET}
+
+Assign User To The Event
+    wait until element is visible  ${EVENT_ASSIGNED_TO_VALUE}
+    ${assigned}  GET TEXT  ${EVENT_ASSIGNED_TO_VALUE}
+    click element  ${EVENT_ASSIGNED_TO_FIELD}
+    wait until element is visible  ${CHANGE_OWNER_SLIDEOUT_HEADER}  10  Change owner slideout not shown
+    General.Verify_Elements_In_Page  ${CHANGE_OWNER_SLIDEOUT_TITLE}    ${SELECT_NEW_ASSIGNED_MEMBER_QUESTION}  ${CHANGE_OWNER_SLIDEOUT_CLOSE_BUTTON}    ${CHANGE_OWNER_SLIDEOUT_SAVE_BUTTON}
+    click element  ${CHANGE_OWNER_SLIDEOUT_SAVE_BUTTON}
+    wait until page contains  ${CHANGE_OWNER_ERROR_TOAST_MESSAGE}  5  Failed to show "Please select another staff member"
+    click element  ${CHANGE_OWNER_PLEASE_SELECT_DROPDOWN}
+    Run Keyword If    '${assigned}' == 'Satish Kumar'    input text  ${CHANGE_OWNER_SEARCH_BOX}  Vaishakh
+    ...    ELSE    input text  ${CHANGE_OWNER_SEARCH_BOX}  satish
+    sleep  3
+    wait until element is visible  ${CHANGE_OWNER_SEARCHED_RESULT}  5
+    click element  ${CHANGE_OWNER_SEARCHED_RESULT}
+    wait until element is visible  ${CHANGE_OWNER_SLIDEOUT_SAVE_BUTTON}  5  Save button not shown
+    ${selected_owner}  GET VALUE  ${CHANGE_OWNER_PLEASE_SELECT_DROPDOWN}
+    click element  ${CHANGE_OWNER_SLIDEOUT_SAVE_BUTTON}
+    wait until page contains  ${CHANGE_OWNER_SUCCESS_TOAST_MESSAGE}   15  Failed to show "Assigned Incident Successfully"
+    sleep  2
+    [Return]  ${selected_owner}
+
+Get Assigned To User In Event Detail Page
+    wait until element is visible  ${EVENT_ASSIGNED_TO_VALUE}  10
+    ${assigned}  GET TEXT  ${EVENT_ASSIGNED_TO_VALUE}
+    [Return]  ${assigned}

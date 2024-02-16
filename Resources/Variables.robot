@@ -190,14 +190,14 @@ ${COST_NO_OPTION}      xpath=//*[@label="Would you like to add any costs?"]//spa
 ${HAMBURGER_BUTTON}   id=btn-hambuger
 ${EVENT_NUMBER}       xpath=//h3[@class="ng-star-inserted"]
 ${EVENT_FILTER_LIST}      id=left-panel-search-box
-${EVENT_OVERVIEW_MODULE}      xpath=//i/following-sibling::div[text()='Overview']
-${EVENT_LOCATIONS_MODULE}      xpath=//i/following-sibling::div[text()='Locations']
-${EVENT_INVOLVED_ENTITIES_MODULE}      xpath=//i/following-sibling::div[text()='Involved Entities']
-${EVENT_FILES_MODULE}      xpath=//i/following-sibling::div[text()='Files']
-${EVENT_TASKS_MODULE}      xpath=//i/following-sibling::div[text()='Tasks']
-${EVENT_RESPONSES_MODULE}      xpath=//i/following-sibling::div[text()='Responses']
-${EVENT_LINKED_REPORTS_MODULE}      xpath=//i/following-sibling::div[text()='Linked Reports']
-${EVENT_NOTIFICATIONS_MODULE}      xpath=//i/following-sibling::div[text()='Notifications']
+${EVENT_OVERVIEW_MODULE}      xpath=//div[text()='Overview']/preceding-sibling::i
+${EVENT_LOCATIONS_MODULE}      xpath=//div[text()='Locations']/preceding-sibling::i
+${EVENT_INVOLVED_ENTITIES_MODULE}      xpath=//div[text()='Involved Entities']/preceding-sibling::i
+${EVENT_FILES_MODULE}      xpath=//div[text()='Files']/preceding-sibling::i
+${EVENT_TASKS_MODULE}      xpath=//div[text()='Tasks']/preceding-sibling::i
+${EVENT_RESPONSES_MODULE}      xpath=//div[text()='Responses']/preceding-sibling::i
+${EVENT_LINKED_REPORTS_MODULE}      xpath=//div[text()='Linked Reports']/preceding-sibling::i
+${EVENT_NOTIFICATIONS_MODULE}      xpath=//div[text()='Notifications']/preceding-sibling::i
 ${EVENT_HOME_BREADCRUMB}      xpath=//p[text()='Home']
 ${EVENT_EVENTS_BREADCRUMB}      xpath=//p[text()='Events']
 ${EVENT_ID_BREADCRUMB}      xpath=//div[@class="col-md-12 breadcrumbs"]/p[3]
@@ -313,3 +313,60 @@ ${SEARCHED_ITEMS}       xpath=//div[contains(@id,'recent-search-item')]
 ${SEARCHED_RESULT}      xpath=//h3[@class="incident-outer-title"]
 ${EDIT_SEARCHED_RESULT}      id=action-edit
 ${VIEW_SEARCHED_RESULT}      id=action-view
+
+
+
+${REPORTER_TAB_WHEN_AND_WHO_WIDGET}      xpath=//h3[text()=' When & Who? ']
+${REPORTER_TAB_WHERE_WIDGET}      xpath=//h3[text()=' Where? ']
+${REPORTER_TAB_OVERVIEW_WIDGET}      xpath=//h3[text()=' Overview ']
+${REPORTER_TAB_SPECIFIC_DETAILS_WIDGET}      xpath=//h3[text()=' Specific Details ']
+${INVESTIGATE_TAB_ASSESSMENT_WIDGET}      xpath=//h3[text()=' Assessment ']
+${INVESTIGATE_TAB_METHODOLOGY_WIDGET}      xpath=//h3[text()=' Methodology ']
+${ANALYSE_TAB_EVALUATION_WIDGET}      xpath=//h3[text()=' Evaluation / Conclusion ']
+${ANALYSE_TAB_ANALYSIS_WIDGET}      xpath=//h3[text()=' Analysis ']
+${LOCATIONS_PAGE_LOCATION_TAB}      xpath=//span[text()='Location']
+${LOCATIONS_PAGE_LOCATION_WIDGET}      xpath=//h3[text()=' Incident Location ']
+${LOCATIONS_PAGE_LOCATION_DETAILS_WIDGET}      xpath=//h3[text()=' Location Details ']
+${INVOLVED_ENTITIES_PAGE_SUSPECTS_TAB}      xpath=//span[text()='Suspects']
+${INVOLVED_ENTITIES_PAGE_SUSPECTS_WIDGET}      xpath=//h3[text()=' Suspects ']
+${INVOLVED_ENTITIES_PAGE_IMPACTED_PERSONS_TAB}      xpath=//span[text()='Impacted Persons']
+${INVOLVED_ENTITIES_PAGE_VICTIMS_WIDGET}      xpath=//h3[text()=' Victims linked ']
+${INVOLVED_ENTITIES_PAGE_WITNESSES_TAB}      xpath=//span[text()='Witnesses']
+${INVOLVED_ENTITIES_PAGE_WITNESS_WIDGET}      xpath=//h3[text()=' Witnesses Linked ']
+${INVOLVED_ENTITIES_PAGE_VEHICLES_TAB}      xpath=//span[text()='Vehicles']
+${INVOLVED_ENTITIES_PAGE_VEHICLES_WIDGET}      xpath=//h3[text()=' Vehicles ']
+${FILES_PAGE_UPLOADED_ITEMS_TAB}      xpath=//span[text()='Uploaded Items']
+${FILES_PAGE_LINKED_ATTACHEMENTS_WIDGET}      xpath=//h3[text()=' Linked Attachments ']
+${TASKS_PAGE_ALL_TASKS_TAB}      xpath=//span[text()='All Tasks']
+${TASKS_PAGE_ASSOCIATED_TASKS_WIDGET}      xpath=//h3[text()=' Associated Tasks ']
+${TASKS_PAGE_EOPS_SOPS_TAB}      xpath=//span[text()='EOPs / SOPs']
+${TASKS_PAGE_EOPS_SOPS_WIDGET}      xpath=//h3[text()=' EOPs / SOPs ']
+${RESPONSES_PAGE_COMMENTS_TAB}      xpath=//span[text()='Comments']
+${RESPONSES_PAGE_ALL_COMMENTS_WIDGET}      xpath=//h3[text()=' All Comments ']
+${RESPONSES_PAGE_VEHICLES_TAB}      xpath=//span[text()='Vehicles']
+${RESPONSES_PAGE_VEHICLES_WIDGET}      xpath=//h3[text()=' Vehicles ']
+${RESPONSES_PAGE_PRODUCTS_TAB}      xpath=//span[text()='Products']
+${RESPONSES_PAGE_PRODUCTS_WIDGET}      xpath=//h3[text()=' Products ']
+${RESPONSES_PAGE_STATEMENTS_TAB}      xpath=//span[text()='Statements']
+${RESPONSES_PAGE_WITNESS_STATEMENTS_WIDGET}      xpath=//h3[text()=' Witness Statements ']
+${RESPONSES_PAGE_INJURIES_TAB}      xpath=//span[text()='Injuries']
+${RESPONSES_PAGE_RECORDED_INJURIES_WIDGET}      xpath=//h3[text()=' Recorded Injuries ']
+${LINKED_REPORTS_PAGE_SEARCH_AND_LINK_TAB}      xpath=//span[text()='Search & Link']
+${LINKED_REPORTS_PAGE_LINKED_REPORTS_WIDGET}      xpath=//h3[text()=' Linked Reports ']
+${LINKED_REPORTS_PAGE_SEARCH_AND_LINK_WIDGET}      xpath=//h3[text()=' Search & Link ']
+${NOTIFICATION_PAGE_SENT_NOTIFICATIONS_TAB}      xpath=//span[text()='Sent Notifications']
+${NOTIFICATION_PAGE_SENT_NOTIFICATIONS_WIDGET}      xpath=//h3[text()=' Sent Notifications ']
+
+${CHANGE_OWNER_SLIDEOUT_HEADER}           xpath=//h2/span[text()='Change Owner']
+${CHANGE_OWNER_SLIDEOUT_TITLE}            xpath=//h3[text()=' Change Owner ']
+${SELECT_NEW_ASSIGNED_MEMBER_QUESTION}    xpath=//label[text()='Select the new assigned member of staff below']
+${CHANGE_OWNER_PLEASE_SELECT_DROPDOWN}    id=incident-details-assigned-toinput
+${CHANGE_OWNER_SEARCH_BOX}                xpath=//input[@placeholder="Search"]
+${CHANGE_OWNER_SEARCHED_RESULT}           xpath=//*[@class='zd-select-option']
+${CHANGE_OWNER_SLIDEOUT_CLOSE_BUTTON}     id=btn-slide-out-close
+${CHANGE_OWNER_SLIDEOUT_SAVE_BUTTON}      id=btn-slide-out-confirm
+${CHANGE_OWNER_SUCCESS_TOAST_MESSAGE}     Assigned Incident Successfully
+${CHANGE_OWNER_ERROR_TOAST_MESSAGE}       Please select another staff member
+
+
+
