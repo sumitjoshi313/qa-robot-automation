@@ -587,3 +587,26 @@ Assigning Event To A User
     log to console  Second Assigned To=${second_assigned}
     should be equal  ${selected_owner}  ${second_assigned}
     should not be equal  ${first_assigned}  ${second_assigned}
+
+Add A Response Form With Attachments within the Event Detail Page And Validate Data in Response list
+    [Documentation]    Test to Verify from within the Event ‘view' page, being able to submit a new entry/record of a Response form.
+    [Tags]  Add-Event
+    Navigate To Search Page
+    Search For Event  sec
+    Verify Search Page Elements
+    View The Searched Event
+    sleep  15
+    Go To Responses Page
+    Add Vehicle Response Form
+
+Add A Task To An Event With Attachments And Validate Data in Tasks list and task preview page
+    [Documentation]    Test to Verify from within the Event ‘view' page, being able to submit a new entry/record of a  task.
+    [Tags]  Add-Event3
+    Navigate To Search Page
+    Search For Event  sec
+    Verify Search Page Elements
+    View The Searched Event
+    sleep  15
+    Go To Tasks Page
+    Add New Task
+

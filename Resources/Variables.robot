@@ -369,4 +369,97 @@ ${CHANGE_OWNER_SUCCESS_TOAST_MESSAGE}     Assigned Incident Successfully
 ${CHANGE_OWNER_ERROR_TOAST_MESSAGE}       Please select another staff member
 
 
+${ADD_NEW_VEHICLE_FORM}          id=add-new-widget-btn
+${ADD_NEW_SLIDEOUT}              xpath=//h2/span[text()='Add New']
+${VEHICLE_FORM_TITLE}            xpath=//h3[text()=' Vehicle Form ']
+${VEHICLE_REG_NO_HINT_TEXT}      xpath=//span[text()=' Vehicle Reg. No.']
+${VEHICLE_REG_NO_PLACEHOLDER}    xpath=//input[@placeholder="Enter the vehicle registration number here"]
+${VEHICLE_MAKE}                  xpath=//input[@placeholder="Enter the vehicle manufacturer (e.g. Volkswagen)"]
+${VEHICLE_MODEL}                 xpath=//input[@placeholder="Enter the vehicle model name (e.g. Golf)"]
+${VEHICLE_COLOUR}                xpath=//input[@placeholder="Enter the colour of the vehicle"]
+${VEHICLE_TYPE}                  xpath=//input[@value="other"]/ancestor::label
+${VEHICLE_OWNER}                 xpath=//input[@placeholder="Enter the name of the vehicle owner"]
+${VEHICLE_DESCRIPTION}           xpath=//textarea[contains(@placeholder,"Enter a description")]
+${VEHICLE_BROWSE_FILES}          xpath=//input[@type='file']
+${VEHICLE_UPLOAD_BUTTON}         xpath=//button[text()='Upload']
+${VEHICLE_FILE_NAME}             xpath=//input[@placeholder="File Name"]
+${VEHICLE_FILE_CLOSE}            xpath=//i[@class="mat-tooltip-trigger fal fa-times"]
+${VEHICLE_FILE_UPLOAD_PROGRESS_BAR}   xpath=//*[@role="progressbar"]
+${VEHICLE_FILE_UPLOAD_SUCCESS}   xpath=//h3[contains(text(),' File successfully added ')]
+${VEHICLE_FILE_UPLOAD_CLOSE}   xpath=//button/span/i[@class="fal fa-times ng-star-inserted"]
+${VEHICLE_SUBMIT_BUTTON}         xpath=//button/span[text()=' Submit ']
+${VEHICLE_CLOSE_BUTTON}          id=btn-slide-out-close
+${RESPONSE_FORM_ADDED_TOAST_MESSAGE}       Response Form Vehicle Form added successfully
+${VEHICLE_REG_NO_COLUMN}       xpath=//div[@col-id="vehicleRegNo"]/zs-ag-grid-response/span
+${VEHICLE_FULL_PARTIAL_REG_COLUMN}      xpath=//div[@col-id="isThisAFullOrPartialRegNo"]/zs-ag-grid-response/span
+${VEHICLE_MAKE_COLUMN}        xpath=//div[@col-id="test"]/zs-ag-grid-response/span
+${VEHICLE_MODEL_COLUMN}        xpath=//div[@col-id="model"]/zs-ag-grid-response/span
+${VEHICLE_COLOUR_COLUMN}       xpath=//div[@col-id="colour"]/zs-ag-grid-response/span
+${VEHICLE_TYPE_COLUMN}         xpath=//div[@col-id="vehicleType"]/zs-ag-grid-response/span
+${VEHICLE_OWNER_COLUMN}        xpath=//div[@col-id="vehicleOwnerIfKnow"]/zs-ag-grid-response/span
+${VEHICLE_DESCRIPTION_COLUMN}  xpath=//div[@col-id="description"]/zs-ag-grid-response/span
+${LIST_WIDGET_COLUMNS_OPTION}      xpath=//span[text()='Columns']
+${COLUMNS_REFERENCE_ID_CHECKBOX}   xpath=//span[text()='Reference ID']/preceding-sibling::div[@ref="cbSelect"]
+${COLUMNS_FORM_TYPES_CHECKBOX}   xpath=//span[text()='Form Types']/preceding-sibling::div[@ref="cbSelect"]
+${COLUMNS_SUBMITTED_DATE_TIME_CHECKBOX}   xpath=//span[text()='Submitted Date & Time']/preceding-sibling::div[@ref="cbSelect"]
+${COLUMNS_VEHICLE_REG_NO_CHECKBOX}   xpath=//span[text()='Vehicle Reg. No.']/preceding-sibling::div[@ref="cbSelect"]
+${COLUMNS_FULL_PARTIAL_CHECKBOX}   xpath=//span[text()='Is this a full or partial reg. no.?']/preceding-sibling::div[@ref="cbSelect"]
+${COLUMNS_MAKE_CHECKBOX}   xpath=//span[text()='Make']/preceding-sibling::div[@ref="cbSelect"]
+${COLUMNS_MODEL_CHECKBOX}   xpath=//span[text()='Model']/preceding-sibling::div[@ref="cbSelect"]
+${COLUMNS_COLOUR_CHECKBOX}   xpath=//span[text()='Colour']/preceding-sibling::div[@ref="cbSelect"]
+${COLUMNS_VEHICLE_TYPE_CHECKBOX}   xpath=//span[text()='Vehicle Type']/preceding-sibling::div[@ref="cbSelect"]
+${COLUMNS_VEHICLE_OWNER_CHECKBOX}   xpath=//span[text()='Vehicle Owner (if known)']/preceding-sibling::div[@ref="cbSelect"]
+
+${ADD_NEW_TASK}               id=add-new-widget-btn
+${ASSIGN_TASK_SLIDEOUT}       xpath=//h2/span[text()='Assign Task']
+${TASK_TITLE_HEADER}          xpath=//label[text()='Task Title']
+${TASK_TITLE_TEXTBOX}         xpath=//input[@id='task-title']
+${TASK_TYPE_HEADER}           xpath=//label[text()='Task Type']
+${TASK_TYPE_DROPDOWN}         id=task-type-id_dummy
+${TASK_TYPE_AUDIT_REVIEW_OPTION}  xpath=//div[@role='option' and text()='Audit / Review ']
+${TASK_TYPE_INCIDENT_RESPONSE_OPTION}  xpath=//div[@role='option' and text()='Incident Response ']
+${TASK_TYPE_OPERATIONAL_TASK_OPTION}   xpath=//div[@role='option' and text()='Operational Task']
+${TASK_TYPE_DISPATCH_OPTION}  xpath=//div[@role='option' and text()='Dispatch']
+${TASK_ASSIGNED_TO_LABEL}     xpath=//label[text()='Assigned To']
+${TASK_ASSIGNED_TO_FIELD}     id=share-with-idinput
+${TASK_ASSIGNED_TO_SEARCH_BOX}                xpath=//input[@placeholder="Search"]
+${TASK_ASSIGNED_TO_SEARCHED_RESULT}           xpath=//*[@class='zd-select-option']
+${TASK_DUE_DATE_TIME_LABEL}           xpath=//label[text()='Due Date & Time']
+${TASK_DUE_DATE_TIME}           id=task-due-date
+${TASK_INSTRUCTIONS_LABEL}           xpath=//label[text()='Instructions']
+${TASK_INSTRUCTIONS_TEXTBOX}           id=task-description
+${TASK_SLIDEOUT_CLOSE_BUTTON}     id=btn-slide-out-close
+${TASK_SLIDEOUT_SAVE_BUTTON}      id=btn-slide-out-confirm
+
+${TASK_TITLE_COLUMN}       xpath=//div[@col-id="task_title"]/zs-ag-grid-cell-render-value/div
+${TASK_TYPE_COLUMN}        xpath=//div[@col-id="task_type"]/zs-ag-grid-cell-render-value/div
+${TASK_ASSIGNED_TO_COLUMN}  xpath=//div[@col-id="assigned_to"]/zs-ag-grid-cell-render-value/div
+${TASK_CREATED_BY_COLUMN}   xpath=//div[@col-id="assigned_by"]/zs-ag-grid-cell-render-value/div
+${TASK_CREATED_DATE_COLUMN}   xpath=//div[@col-id="created_date"]/zs-ag-grid-cell-render-date/span
+${TASK_DUE_DATE_COLUMN}       xpath=//div[@col-id="dueDate"]/zs-ag-grid-cell-render-date/span
+${TASK_STATUS_COLUMN}         xpath=//div[@col-id="status"]/zs-ag-grid-cell-task-status/div
+${COLUMNS_TASK_TITLE_CHECKBOX}   xpath=//span[text()='Task Title']/preceding-sibling::div[@ref="cbSelect"]
+${COLUMNS_TASK_TYPE_CHECKBOX}    xpath=//span[text()='Task Type']/preceding-sibling::div[@ref="cbSelect"]
+${COLUMNS_ASSIGNED_TO_CHECKBOX}  xpath=//span[text()='Assigned To']/preceding-sibling::div[@ref="cbSelect"]
+${COLUMNS_CREATED_BY_CHECKBOX}   xpath=//span[text()='Created By']/preceding-sibling::div[@ref="cbSelect"]
+${COLUMNS_CREATED_DATE_TIME_CHECKBOX}   xpath=//span[text()='Created Date & Time']/preceding-sibling::div[@ref="cbSelect"]
+${COLUMNS_DUE_DATE_TIME_CHECKBOX}    xpath=//span[text()='Due Date & Time']/preceding-sibling::div[@ref="cbSelect"]
+${COLUMNS_TASK_STATUS_CHECKBOX}      xpath=//span[text()='Task Status']/preceding-sibling::div[@ref="cbSelect"]
+${COLUMNS_TASK_REFERENCE_CHECKBOX}   xpath=//div[@col-id="task_refernce"]/zs-ag-grid-cell-render-value/div
+
+${TASK_PREVIEW_PAGE_TITLE}           xpath=//h3[@class="right-panel-title"]/span
+${TASK_PREVIEW_PAGE_CLOSE_BUTTON}    xpath=//i[@class="fal fa-times"]
+${TASK_PREVIEW_PAGE_TASK_TAB}        xpath=//*[@id='task-tab' and text()=' Task ']
+${TASK_PREVIEW_PAGE_TASK_TYPE}       xpath=//span[text()=' Task Type ']/following-sibling::span
+${TASK_PREVIEW_PAGE_CREATED_BY}      xpath=//span[text()=' Created By ']/following-sibling::span
+${TASK_PREVIEW_PAGE_ASSIGNED_TO}       xpath=//span[text()=' Assigned To ']/following-sibling::span
+${TASK_PREVIEW_PAGE_TASK_STATUS}       xpath=//span[text()=' Task Status ']/following-sibling::span
+${TASK_PREVIEW_PAGE_CREATED_DATETIME}  xpath=//span[text()=' Created Date & Time ']/following-sibling::span
+${TASK_PREVIEW_PAGE_DUE_DATETIME}   xpath=//span[text()=' Due Date & Time ']/following-sibling::span
+${TASK_PREVIEW_PAGE_INSTRUCTION}    xpath=//span[text()=' Instruction ']/following-sibling::span
+${TASK_PREVIEW_PAGE_IMAGE_THUMBNAIL}      xpath=//div[@class="thumbnail thumbnail-preview"]/img
+${TASK_PREVIEW_PAGE_UPDATE_TASK_BUTTON}   xpath=//button[text()='Update Task']
+${TASK_PREVIEW_PAGE_ATTACHMENT_NAME}   xpath=//div[@class="mat-tooltip-trigger attachment-name"]
+${TASK_PREVIEW_PAGE_DOWNLOAD_ICON}   id=task-attachment-icon-0
+
 

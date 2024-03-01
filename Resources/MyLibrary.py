@@ -73,3 +73,9 @@ class MyLibrary:
         else:
             # No number found
             return None
+
+    def get_tommorow_date(self):
+        # today = datetime.date.today()
+        today = datetime.datetime.utcnow().date()
+        tmrwdate = today + datetime.timedelta(days=1)
+        return str(tmrwdate.strftime('%d %B %Y'))

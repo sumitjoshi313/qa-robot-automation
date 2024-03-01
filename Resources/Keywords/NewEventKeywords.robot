@@ -856,3 +856,166 @@ Get Assigned To User In Event Detail Page
     wait until element is visible  ${EVENT_ASSIGNED_TO_VALUE}  10
     ${assigned}  GET TEXT  ${EVENT_ASSIGNED_TO_VALUE}
     [Return]  ${assigned}
+
+Go To Responses Page
+    wait until element is visible  ${EVENT_RESPONSES_MODULE}  10  Responses page is not shown
+    click element  ${EVENT_RESPONSES_MODULE}
+
+Add Vehicle Response Form
+    ${Current_Time} =    Get Current Date   increment=00:00:00  result_format=%m-%d_%H-%M-%S
+    wait until element is visible  ${RESPONSES_PAGE_VEHICLES_TAB}  20  Vehicle tab is not shown
+    click element  ${RESPONSES_PAGE_VEHICLES_TAB}
+    wait until element is visible  ${RESPONSES_PAGE_VEHICLES_WIDGET}   10  Vehicle widget is not shown
+    wait until element is visible  ${ADD_NEW_VEHICLE_FORM}   10   Add new Vehicle form button is not shown
+    click element  ${ADD_NEW_VEHICLE_FORM}
+    wait until element is visible  ${ADD_NEW_SLIDEOUT}  10   Add new slideout is not shown
+    wait until element is visible  ${VEHICLE_FORM_TITLE}  10   Vehicle form title is not shown
+    wait until element is visible  ${VEHICLE_REG_NO_HINT_TEXT}  10   Vehicle Reg. No. hint text not shown
+    wait until element is visible  ${VEHICLE_REG_NO_PLACEHOLDER}  10   Vehicle Reg. No. placeholder not shown
+    input text   ${VEHICLE_REG_NO_PLACEHOLDER}   Auto1234
+    input text   ${VEHICLE_MAKE}   Automation Volkswagen ${Current_Time}
+    scroll element into view  ${VEHICLE_COLOUR}
+    sleep  1
+    input text   ${VEHICLE_MODEL}   Automation Golf ${Current_Time}
+    input text   ${VEHICLE_COLOUR}   Automation Red ${Current_Time}
+    scroll element into view  ${VEHICLE_DESCRIPTION}
+    sleep  1
+    click element  ${VEHICLE_TYPE}
+    input text   ${VEHICLE_OWNER}   Automation Owner ${Current_Time}
+    input text   ${VEHICLE_DESCRIPTION}   Automation Description ${Current_Time}
+    sleep  2
+    Browse File And Upload
+    wait until page contains element  ${VEHICLE_CLOSE_BUTTON}  10   Close button not in Response form
+    click element  ${VEHICLE_SUBMIT_BUTTON}
+    wait until page contains  ${RESPONSE_FORM_ADDED_TOAST_MESSAGE}   15  Failed to show "Response Form Vehicle Form added successfully"
+    capture page screenshot
+    wait until element is visible  ${VEHICLE_REG_NO_COLUMN}   30  Vehicle widget is not shown
+    click element  ${LIST_WIDGET_COLUMNS_OPTION}
+    sleep  1
+    click element  ${COLUMNS_REFERENCE_ID_CHECKBOX}
+    sleep  1
+    click element  ${COLUMNS_FORM_TYPES_CHECKBOX}
+    sleep  1
+    click element  ${COLUMNS_SUBMITTED_DATE_TIME_CHECKBOX}
+    sleep  1
+    run keyword and continue on failure     element attribute value should be  ${VEHICLE_REG_NO_COLUMN}  title   Auto1234
+    click element  ${COLUMNS_VEHICLE_REG_NO_CHECKBOX}
+    sleep  1
+    run keyword and continue on failure     element attribute value should be  ${VEHICLE_FULL_PARTIAL_REG_COLUMN}  title   full
+    click element  ${COLUMNS_FULL_PARTIAL_CHECKBOX}
+    sleep  1
+    run keyword and continue on failure     element attribute value should be  ${VEHICLE_MAKE_COLUMN}  title   Automation Volkswagen ${Current_Time}
+    click element  ${COLUMNS_MAKE_CHECKBOX}
+    sleep  1
+    run keyword and continue on failure     element attribute value should be  ${VEHICLE_MODEL_COLUMN}  title   Automation Golf ${Current_Time}
+    click element  ${COLUMNS_MODEL_CHECKBOX}
+    sleep  1
+    run keyword and continue on failure     element attribute value should be  ${VEHICLE_COLOUR_COLUMN}  title   Automation Red ${Current_Time}
+    click element  ${COLUMNS_COLOUR_CHECKBOX}
+    sleep  1
+    run keyword and continue on failure     element attribute value should be  ${VEHICLE_TYPE_COLUMN}  title   other
+    click element  ${COLUMNS_VEHICLE_TYPE_CHECKBOX}
+    sleep  1
+    run keyword and continue on failure     element attribute value should be  ${VEHICLE_OWNER_COLUMN}  title   Automation Owner ${Current_Time}
+    click element  ${COLUMNS_VEHICLE_OWNER_CHECKBOX}
+    sleep  1
+    run keyword and continue on failure     element attribute value should be  ${VEHICLE_DESCRIPTION_COLUMN}  title   Automation Description ${Current_Time}
+
+Go To Tasks Page
+    wait until element is visible  ${EVENT_TASKS_MODULE}  10  Tasks page is not shown
+    click element  ${EVENT_TASKS_MODULE}
+
+Add New Task
+    ${Current_Time} =    Get Current Date   increment=00:00:00  result_format=%m-%d_%H-%M-%S
+    wait until element is visible  ${TASKS_PAGE_ALL_TASKS_TAB}  20  All tasks tab is not shown
+    click element  ${TASKS_PAGE_ALL_TASKS_TAB}
+    wait until element is visible  ${TASKS_PAGE_ASSOCIATED_TASKS_WIDGET}   10  Associated tasks widget is not shown
+    wait until element is visible  ${ADD_NEW_TASK}   10   Add new task button (+) is not shown
+    click element  ${ADD_NEW_TASK}
+    wait until element is visible  ${ASSIGN_TASK_SLIDEOUT}   10  Assign task slideout is not shown
+    wait until element is visible  ${TASK_TITLE_HEADER}   10  Task title header is not shown
+    wait until element is visible  ${TASK_TITLE_TEXTBOX}   10  Task title text field is not shown
+    input text   ${TASK_TITLE_TEXTBOX}  Automated_Task_At_${Current_Time}
+    wait until element is visible   ${TASK_TYPE_HEADER}  10  Task type header is not shown
+    wait until element is visible   ${TASK_TYPE_DROPDOWN}  10  Task type drop down is not shown
+    click element  ${TASK_TYPE_DROPDOWN}
+    ${dropdown_options}  CREATE LIST  Audit / Review   Incident Response  Operational Task  Dispatch
+    ${tasktype_selected}=  Evaluate  random.choice($dropdown_options)
+    log to console  ${tasktype_selected}
+    wait until element is visible  //div[@role='option' and contains(text(),'${tasktype_selected}')]   10  Task type '${tasktype_selected}' is not shown
+    click element   //div[@role='option' and contains(text(),'${tasktype_selected}')]
+    wait until page contains element  ${TASK_ASSIGNED_TO_LABEL}  5  Assigned To label is not shown
+    wait until page contains element  ${TASK_ASSIGNED_TO_FIELD}  5  Assigned To label is not shown
+    click element  ${TASK_ASSIGNED_TO_FIELD}
+    input text  ${TASK_ASSIGNED_TO_SEARCH_BOX}  satish
+    wait until element is visible  ${TASK_ASSIGNED_TO_SEARCHED_RESULT}  5
+    click element  ${TASK_ASSIGNED_TO_SEARCHED_RESULT}
+    wait until page contains element  ${TASK_DUE_DATE_TIME_LABEL}  5
+    click element  ${TASK_DUE_DATE_TIME}
+    SLEEP  2
+    ${Tomorrow_Date} =    Get Current Date   increment=1 Day  result_format=%d/%m/%Y %H:%M
+    log to console  ${Tomorrow_Date}
+    Set_Date_And_Time  ${Tomorrow_Date}
+    sleep  1
+    ${Due_Date_Selected}   get element attribute  ${TASK_DUE_DATE_TIME}  value
+    wait until page contains element  ${TASK_INSTRUCTIONS_LABEL}  10  Instructions label is not shown
+    wait until page contains element  ${TASK_INSTRUCTIONS_TEXTBOX}  10   Instructions textbox is not shown
+    input text  ${TASK_INSTRUCTIONS_TEXTBOX}  This is automated instructions added at ${Current_Time}
+    browse file and upload
+    wait until page contains element  ${TASK_SLIDEOUT_CLOSE_BUTTON}  5  Close button not shown in Add task slideout
+    wait until page contains element  ${TASK_SLIDEOUT_SAVE_BUTTON}  5  Save button not shown in Add task slideout
+    click element  ${TASK_SLIDEOUT_SAVE_BUTTON}
+    wait until page contains  has been added successfully  15   Toast message is not shown
+    ${Created_date} =    Get Current Date    result_format=%d/%m/%Y %H:%M
+    CAPTURE PAGE SCREENSHOT
+    wait until element is visible  ${TASK_TITLE_COLUMN}   30  Vehicle widget is not shown
+    click element  ${LIST_WIDGET_COLUMNS_OPTION}
+    sleep  1
+    run keyword and continue on failure     element attribute value should be  ${TASK_TITLE_COLUMN}  title   Automated_Task_At_${Current_Time}
+    click element  ${COLUMNS_TASK_TITLE_CHECKBOX}
+    sleep  1
+    run keyword and continue on failure     element text should be  ${TASK_TYPE_COLUMN}    ${tasktype_selected}
+    click element  ${COLUMNS_TASK_TYPE_CHECKBOX}
+    sleep  1
+    run keyword and continue on failure     element attribute value should be  ${TASK_ASSIGNED_TO_COLUMN}  title   Satish Kumar
+    click element  ${COLUMNS_ASSIGNED_TO_CHECKBOX}
+    sleep  1
+    run keyword and continue on failure     element attribute value should be  ${TASK_CREATED_BY_COLUMN}  title   Satish Kumar
+    click element  ${COLUMNS_CREATED_BY_CHECKBOX}
+    sleep  1
+    run keyword and continue on failure     element text should be  ${TASK_CREATED_DATE_COLUMN}    ${Created_date}
+    click element  ${COLUMNS_CREATED_DATE_TIME_CHECKBOX}
+    sleep  1
+    run keyword and continue on failure     element text should be  ${TASK_DUE_DATE_COLUMN}    ${Due_Date_Selected}
+    click element  ${COLUMNS_DUE_DATE_TIME_CHECKBOX}
+    sleep  1
+    run keyword and continue on failure     element attribute value should be  ${TASK_STATUS_COLUMN}  title   Pending
+    click element  ${COLUMNS_DUE_DATE_TIME_CHECKBOX}
+    click element  ${COLUMNS_CREATED_DATE_TIME_CHECKBOX}
+    click element  ${COLUMNS_CREATED_BY_CHECKBOX}
+    click element  ${COLUMNS_ASSIGNED_TO_CHECKBOX}
+    click element  ${COLUMNS_TASK_TYPE_CHECKBOX}
+    click element  ${COLUMNS_TASK_TITLE_CHECKBOX}
+    sleep  1
+    click element  ${COLUMNS_TASK_REFERENCE_CHECKBOX}
+    run keyword and continue on failure  wait until page contains element  ${TASK_PREVIEW_PAGE_TITLE}  15  Failed to open the task preview slide
+    run keyword and continue on failure  wait until page contains element  ${TASK_PREVIEW_PAGE_CLOSE_BUTTON}  15  Close button not shown in task preview slide
+    run keyword and continue on failure  wait until page contains element  ${TASK_PREVIEW_PAGE_TASK_TAB}  15  Task tab not shown in task preview slide
+    run keyword and continue on failure  element text should be  ${TASK_PREVIEW_PAGE_TASK_TYPE}    ${tasktype_selected}
+    run keyword and continue on failure  element text should be  ${TASK_PREVIEW_PAGE_CREATED_BY}    Satish Kumar
+    run keyword and continue on failure  element text should be  ${TASK_PREVIEW_PAGE_ASSIGNED_TO}    Satish Kumar
+    run keyword and continue on failure  element text should be  ${TASK_PREVIEW_PAGE_TASK_STATUS}    Pending
+    ${Formatted_Created_Date_Selected}=   Convert Date	   ${Created_date}    result_format=%d/%m/%Y - %H:%M  date_format=%d/%m/%Y %H:%M
+    run keyword and continue on failure  element text should be  ${TASK_PREVIEW_PAGE_CREATED_DATETIME}    ${Formatted_Created_Date_Selected}
+    scroll element into view  ${TASK_PREVIEW_PAGE_DOWNLOAD_ICON}
+    sleep  1
+    ${Formatted_Due_Date_Selected}=   Convert Date	   ${Due_Date_Selected}    result_format=%d/%m/%Y - %H:%M  date_format=%d/%m/%Y %H:%M
+    run keyword and continue on failure  element text should be  ${TASK_PREVIEW_PAGE_DUE_DATETIME}    ${Formatted_Due_Date_Selected}
+#    run keyword and continue on failure  element text should be  ${TASK_PREVIEW_PAGE_INSTRUCTION}    This is automated instructions added at ${Current_Time}
+    ${actual_text}=    Get Text   ${TASK_PREVIEW_PAGE_INSTRUCTION}
+    run keyword and continue on failure  Should Be Equal As Strings    ${actual_text.strip()}    This is automated instructions added at ${Current_Time}
+    run keyword and continue on failure  wait until page contains element  ${TASK_PREVIEW_PAGE_IMAGE_THUMBNAIL}  5  Attachment thumbnail not shown in task preview slide
+    run keyword and continue on failure  wait until page contains element  ${TASK_PREVIEW_PAGE_UPDATE_TASK_BUTTON}  5  Update button not shown in task preview slide
+    run keyword and continue on failure  wait until page contains element  ${TASK_PREVIEW_PAGE_ATTACHMENT_NAME}  5  Attachment name not shown in task preview slide
+    run keyword and continue on failure  wait until page contains element  ${TASK_PREVIEW_PAGE_DOWNLOAD_ICON}  5  Download icon not shown in task preview slide
+    run keyword and continue on failure  click element  ${TASK_PREVIEW_PAGE_CLOSE_BUTTON}

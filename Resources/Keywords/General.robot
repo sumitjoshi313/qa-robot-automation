@@ -212,3 +212,19 @@ Set Minute
         Wait Until Keyword Succeeds    10s    1s    Run Keyword If    '${date_lesser}' == 'True'  Click Element    xpath=//div[@aria-label='Minutes']//div[@data-val="${selected_min-3}"]
         Sleep    3
     END
+
+Browse File And Upload
+    sleep  1
+    scroll element into view    xpath=//h3[text()=' No files uploaded ']
+    ${FILE_PATH}=    set variable    ${EXECDIR}/Resources/1234.jpeg
+    Choose File  ${VEHICLE_BROWSE_FILES}  ${FILE_PATH}
+    scroll element into view    ${VEHICLE_UPLOAD_BUTTON}
+    wait until element is visible  ${VEHICLE_FILE_NAME}  10   File name is not shown after browse file
+    wait until element is visible  ${VEHICLE_FILE_CLOSE}  10   File close button is not shown after browse file
+    scroll element into view    ${VEHICLE_UPLOAD_BUTTON}
+    sleep  1
+    click element  ${VEHICLE_UPLOAD_BUTTON}
+    sleep  20
+    wait until page does not contain element  ${VEHICLE_FILE_UPLOAD_PROGRESS_BAR}   40  File is still uploading after
+    run keyword and continue on failure  wait until element is visible  ${VEHICLE_FILE_UPLOAD_SUCCESS}  10   File upload success message not shown not shown
+    click element  ${VEHICLE_FILE_UPLOAD_CLOSE}
