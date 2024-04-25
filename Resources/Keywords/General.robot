@@ -29,7 +29,7 @@ Set Dummy Geolocation  # This keyword is used to add geolocation manually to run
 Go To Home Page
     set selenium implicit wait  1
     press keys    None     ESC
-    go to     ${DASHBOARD_PAGE_URL}
+    go to     ${DASHBOARD_PAGE_URL.${env}}
     ${status}=    run keyword and return status    element should be visible   ${DASHBOARD_CLOSE_BUTTON}
     run keyword if    '${status}'=='True'       Execute JavaScript    document.evaluate("//*[@id='btn-slide-out-close']", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.click()
     ${dstatus}=    run keyword and return status    element should be visible    ${DISCARD_BUTTON}
@@ -46,7 +46,6 @@ Go To Home Page
 #    run keyword if    '${status}'=='True'       click element    ${DASHBOARD_CLOSE_BUTTON}
 #    ${status}=    run keyword and return status    element should be visible     ${HOME_BUTTON}
 #    run keyword if    '${status}'=='True'       click element    ${HOME_BUTTON}
-#    run keyword if    '${status}'=='False'      go to     ${DASHBOARD_PAGE_URL}
 #    ${dstatus}=    run keyword and return status    element should be visible    ${DISCARD_BUTTON}
 #    run keyword if    '${dstatus}'=='True'       click element    ${DISCARD_BUTTON}
 ##    run keyword if    '${dstatus}'=='False'      go to     ${DASHBOARD_PAGE_URL}
@@ -57,11 +56,12 @@ Verify_Elements_In_Page                 #Can pass any list as argument or multip
     [Arguments]    @{All_Locators}
     FOR  ${locators}  IN  @{All_Locators}
         log to console   Verifying "${locators}" is present or not
+        run keyword and ignore error  scroll element into view  ${locators}
         run keyword and continue on failure     Wait Until Page Contains Element   ${locators}   8    ${locators} is not shown
     END
 
 Open Browser And Login To Analyst App
-     Open Browser And Navigate To Analyst Login Page  ${LOGIN_PAGE_URL}
+     Open Browser And Navigate To Analyst Login Page  ${LOGIN_PAGE_URL.${env}}
      Login With Valid Credentials
      Verify Login Successful
 

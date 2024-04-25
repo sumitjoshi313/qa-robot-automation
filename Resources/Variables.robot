@@ -1,7 +1,9 @@
 *** Variables ***
 # Credentials
-${VALID_USERNAME}         satish.kumar+694@zinc.systems
-${VALID_PASSWORD}         584TuDqvDB&P$y
+${env}                    uat
+&{VALID_USERNAME}         uat=satish.kumar+694@zinc.systems     production=matt.loveday+ssanalyst@zinc.systems
+&{VALID_PASSWORD}         uat=584TuDqvDB&P$y                    production=v*9&h8qSvBM%0J
+&{LOGGED_IN_USERNAME}     uat=Satish Kumar                      production=Matt Loveday
 #${VALID_USERNAME}         satish.kumar+658@zinc.systems
 #${VALID_PASSWORD}         &4Z4UjUB8M!
 ${INVALID_USERNAME}       satish.kumar+658@zinc.syst
@@ -10,8 +12,8 @@ ${BROWSER}                chrome
 ${HEADLESS}               False
 
 # URLs
-${LOGIN_PAGE_URL}       https://analystuat.staging.zinc.systems/#/auth/login
-${DASHBOARD_PAGE_URL}   https://analystuat.staging.zinc.systems/#/analyst/dashboard
+&{LOGIN_PAGE_URL}       uat=https://analystuat.staging.zinc.systems/#/auth/login            production=https://analyst.zinc.systems/#/auth/login
+&{DASHBOARD_PAGE_URL}   uat=https://analystuat.staging.zinc.systems/#/analyst/dashboard     production=https://analyst.zinc.systems/#/analyst/dashboard
 #${LOGIN_PAGE_URL}       https://analyst.staging.zinc.systems/#/auth/login
 #${DASHBOARD_PAGE_URL}   https://analyst.staging.zinc.systems/#/analyst/dashboard
 
@@ -457,9 +459,73 @@ ${TASK_PREVIEW_PAGE_TASK_STATUS}       xpath=//span[text()=' Task Status ']/foll
 ${TASK_PREVIEW_PAGE_CREATED_DATETIME}  xpath=//span[text()=' Created Date & Time ']/following-sibling::span
 ${TASK_PREVIEW_PAGE_DUE_DATETIME}   xpath=//span[text()=' Due Date & Time ']/following-sibling::span
 ${TASK_PREVIEW_PAGE_INSTRUCTION}    xpath=//span[text()=' Instruction ']/following-sibling::span
+${TASK_PREVIEW_PAGE_LINKED_EVENTS}    xpath=//span[text()=' Linked Events ']/parent::div/div/div[contains(text(),'SEC')]
 ${TASK_PREVIEW_PAGE_IMAGE_THUMBNAIL}      xpath=//div[@class="thumbnail thumbnail-preview"]/img
 ${TASK_PREVIEW_PAGE_UPDATE_TASK_BUTTON}   xpath=//button[text()='Update Task']
 ${TASK_PREVIEW_PAGE_ATTACHMENT_NAME}   xpath=//div[@class="mat-tooltip-trigger attachment-name"]
 ${TASK_PREVIEW_PAGE_DOWNLOAD_ICON}   id=task-attachment-icon-0
+
+
+${TASK_LINK_EVENTS}  id=link-incident_dummy
+${TASK_SEARCH_LINK_EVENTS}  xpath=//*[@placeholder="Type to filter"]
+${TASK_SEARCHED_LINK_EVENT}  xpath=//div[@role="option" and contains(text(),'SEC')]
+${TASK_HEADER}  xpath=//h3[text()=' Tasks ']
+${TASK_ADD_PAGE_BUTTON}  xpath=//button[@id='btn-add-page']
+${TASK_FILTER_LIST}  id=left-panel-search-box
+${TASKS_PAGE}        xpath=//div[text()='Tasks' and contains(@id,'left-panel-dynamic-page-title')]
+${TASKS_PAGE_TITLE}        xpath=//div/h1[text()=' Tasks ']
+
+${TASKS_UPDATE_TASKS_SLIDEOUT_HEADER}        xpath=//h2/span[text()='Update Task']
+
+${CHANGE_STATUS_SLIDEOUT_HEADER}          xpath=//h2/span[text()='Status']
+${CHANGE_STATUS_SLIDEOUT_TITLE}           xpath=//h3[text()=' Status ']/span[text()='Change']
+${SELECT_THE_STATUS_BELOW_QUESTION}       xpath=//label[text()='Select the Status below']
+${CHANGE_STATUS_DROPDOWN}                 id=incident-details-updation_dummy
+${CHANGE_STATUS_SEARCH_BOX}               xpath=//input[@placeholder="Type to filter"]
+${CHANGE_STATUS_SLIDEOUT_CLOSE_BUTTON}     id=btn-slide-out-close
+${CHANGE_STATUS_SLIDEOUT_SAVE_BUTTON}      id=btn-slide-out-confirm
+${CHANGE_STATUS_SUCCESS_TOAST_MESSAGE}     has been successfully updated to
+${CHANGE_STATUS_ERROR_TOAST_MESSAGE}       Please select another status
+${UNSELECTED_STATUS_IN_DROPDOWN}           xpath=//div[@role="option" and contains(@class,'mbsc-btn-e') and @aria-selected="false"]
+
+${CHANGE_SEVERITY_SLIDEOUT_HEADER}          xpath=//h2/span[text()='Severity']
+${CHANGE_SEVERITY_SLIDEOUT_TITLE}           xpath=//h3[text()=' Severity ']/span[text()='Change']
+${SELECT_THE_SEVERITY_BELOW_QUESTION}       xpath=//label[text()='Select the Severity below']
+${CHANGE_SEVERITY_DROPDOWN}                 id=incident-details-updation_dummy
+${CHANGE_SEVERITY_SEARCH_BOX}               xpath=//input[@placeholder="Type to filter"]
+${CHANGE_SEVERITY_SLIDEOUT_CLOSE_BUTTON}     id=btn-slide-out-close
+${CHANGE_SEVERITY_SLIDEOUT_SAVE_BUTTON}      id=btn-slide-out-confirm
+${CHANGE_SEVERITY_SUCCESS_TOAST_MESSAGE}     Severity Updated
+${CHANGE_SEVERITY_ERROR_TOAST_MESSAGE}       Please select another severity
+${UNSELECTED_SEVERITY_IN_DROPDOWN}           xpath=//div[@role="option" and contains(@class,'mbsc-btn-e') and @aria-selected="false"]
+
+${CHANGE_PRIORITY_SLIDEOUT_HEADER}          xpath=//h2/span[text()='Priority']
+${CHANGE_PRIORITY_SLIDEOUT_TITLE}           xpath=//h3[text()=' Priority ']/span[text()='Change']
+${SELECT_THE_PRIORITY_BELOW_QUESTION}       xpath=//label[text()='Select the Priority below']
+${CHANGE_PRIORITY_DROPDOWN}                 id=incident-details-updation_dummy
+${CHANGE_PRIORITY_SEARCH_BOX}               xpath=//input[@placeholder="Type to filter"]
+${CHANGE_PRIORITY_SLIDEOUT_CLOSE_BUTTON}     id=btn-slide-out-close
+${CHANGE_PRIORITY_SLIDEOUT_SAVE_BUTTON}      id=btn-slide-out-confirm
+${CHANGE_PRIORITY_SUCCESS_TOAST_MESSAGE}     Priority Updated
+${CHANGE_PRIORITY_ERROR_TOAST_MESSAGE}       Please select another priority
+${UNSELECTED_PRIORITY_IN_DROPDOWN}           xpath=//div[@role="option" and contains(@class,'mbsc-btn-e') and @aria-selected="false"]
+
+${EVENT_TIMELINE_ICON}              id=btn-rightbar-timeline
+${EVENT_TIMELINE_HEADER}            xpath=//h3/span[text()=' Event Timeline']
+${EVENT_TIMELINE_CLOSE_BUTTON}      id=btn-right-panel-close
+${EVENT_TIMELINE_DATE_COLOUMN}      xpath=//div[text()=' Date ']
+${EVENT_TIMELINE_EVENTS_COLOUMN}    xpath=//div[text()=' Events ']
+${EVENT_TIMELINE_EVENTS}            xpath=//*[contains(@id,"div-audit-trail-list")]
+${EVENT_TIMELINE_TIME}              xpath=//div[@class="audit-trail-list audit-entry ng-star-inserted"]/span
+${EVENT_TIMELINE_DATE}              xpath=//div/span[@class="audit-date"]
+${EVENT_TIMELINE_MONTH_YEAR}        xpath=//div/span[@class="audit-date2"]
+
+
+${EVENT_ALL_RECORDS_PAGE}           xpath=//div[text()='All Records' and contains(@id,"left-panel-dynamic-page-title")]
+${EVENT_REFERENCE_FILTER_INPUT}     xpath=//input[@aria-label="Reference Filter Input"]
+${EVENT_REFERENCE_NUMBERS}          xpath=//div[@col-id="reference"]//a/b
+${EVENT_BREADCRUMBS}          xpath=//p[@class='page-breadcrumbs disabled-page-breadcrumbs ng-star-inserted']
+${DASHBOARD_EVENTS_PAGE}     xpath=//div[text()='Events' and contains(@id,"left-panel-dynamic-page-title")]
+${INCIDENT_REFERENCE_OPTION}     xpath=//*[@class="zd-select-option" and text()='Incident Reference ']
 
 

@@ -4,7 +4,7 @@ Resource    ../Resources/Keywords/General.robot
 Resource    ../Resources/Keywords/LoginKeywords.robot
 
 
-Test Setup    Open Browser And Navigate To Analyst Login Page  ${LOGIN_PAGE_URL}
+Test Setup    Open Browser And Navigate To Analyst Login Page  ${LOGIN_PAGE_URL.${env}}
 Test Teardown    Close Browser
 
 *** Test Cases ***

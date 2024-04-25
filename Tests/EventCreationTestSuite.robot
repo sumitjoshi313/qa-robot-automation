@@ -3,7 +3,8 @@ Resource    ../Resources/Variables.robot
 Resource    ../Resources/Keywords/General.robot
 Resource    ../Resources/Keywords/NewEventKeywords.robot
 Resource    ../Resources/Keywords/SearchKeywords.robot
-
+Resource    ../Resources/Keywords/TasksKeywords.robot
+Resource    ../Resources/Keywords/DashboardKeywords.robot
 
 Suite Setup      Open Browser And Login To Analyst App
 Test Setup       Go To Home Page
@@ -11,7 +12,7 @@ Suite Teardown   Close Browser
 
 *** Test Cases ***
 Verify Elements In Add New Event Page
-    [Documentation]    Test the Dashboard page elements
+    [Documentation]    Test the New Event page elements
     [Tags]  Add-Event
     Navigate To New Event Page
     Verify New Event Page Elements
@@ -300,7 +301,7 @@ Verify Event Cost Added While Adding Event Remains Same During Editing the Event
 
 Verify Event Cost Added While Adding Event Remains Same In Event Overview Page
     [Documentation]    Test to Verify Event Cost Added While Adding A New Event Is Same While Editing the Event
-    [Tags]  Add-Event2
+    [Tags]  Add-Event
     Navigate To New Event Page
     Select Event Category  Security & Crime
     Select Event Outcome  Violence
@@ -495,7 +496,7 @@ Verify Event Cost In Search Event Edit Workflow
     Verify Event Edited Successfully
 
 Editing An Event By Updating Date Of Event And Adding Event Cost
-    [Documentation]    Test to Verify Event Editing By Updating date and time of eventr and adding event costs
+    [Documentation]    Test to Verify Event Editing By Updating date and time of event and adding event costs
     [Tags]  Add-Event
     Navigate To New Event Page
     Select Event Category  Security & Crime
@@ -599,14 +600,132 @@ Add A Response Form With Attachments within the Event Detail Page And Validate D
     Go To Responses Page
     Add Vehicle Response Form
 
-Add A Task To An Event With Attachments And Validate Data in Tasks list and task preview page
+Add A Task To An Searched Event With Attachments And Validate Data in Tasks list and task preview page
     [Documentation]    Test to Verify from within the Event ‘view' page, being able to submit a new entry/record of a  task.
-    [Tags]  Add-Event3
+    [Tags]  Add-Event
     Navigate To Search Page
     Search For Event  sec
     Verify Search Page Elements
     View The Searched Event
     sleep  15
-    Go To Tasks Page
+    Go To Tasks Page In Event Detail Page
+    Add New Task  yes
+
+Add A Task From Event Detail Page After EVent Creation And Validate Data in Tasks list and Task preview page
+    [Documentation]    Test to Verify from within the Event ‘view' page, being able to submit a new entry/record of a  task.
+    [Tags]  Add-Event
+    Navigate To New Event Page
+    Select Event Category  Security & Crime
+    Select Event Outcome  Violence
+    Select Event Type   Verbal Abuse
+    ${Date_Time_Of_Event_Selected1}  Get Selected Date And Time Of Event
+    Verify Reporter Step Is Completed
+    Click On Next Button
+    Select Locate Me Option In Map
+    Verify Location Step Is Completed
+    Click On Next Button
+    Verify Detail Step Is Completed
+    Click On Next Button
+    Verify Assessment Step Title Is Shown
+    Go To Invoved Entities Step
+    Go To Add People To Incident And Select No Option
+    Go To Add Cost Question And Select No Option
+    Click On Submit Button
+    Verify Confirmation Popup And Select Proceed Option
+    ${ID}   Verify Event Created Successfully
+    Go To Tasks Page In Task Module
     Add New Task
+
+Add A Task From Tasks Module And Validate Data in Tasks list and Task preview page
+    [Documentation]    Test to Verify from within the Event ‘view' page, being able to submit a new entry/record of a  task.
+    [Tags]  Add-Event
+    Navigate To Tasks Module
+    Go To Tasks Page In Task Module
+    Add New Task
+
+Update A Task From Tasks Module And Validate Data in Tasks list and Task preview page
+    [Documentation]    Test to Verify from within the Event ‘view' page, being able to submit a new entry/record of a  task.
+    [Tags]  Add-Event
+    Navigate To Tasks Module
+    Go To Tasks Page In Task Module
+    Add New Task
+    Click On Update Task Button
+
+Changing Event Status
+    [Documentation]    Test to Verify user is able to change the status and verify audit in event timeline
+    [Tags]  Add-Event
+    Navigate To Search Page
+    Search For Event  sec
+    Verify Search Page Elements
+    View The Searched Event
+    ${first_status}   Get Current Event Status In Event Detail Page
+    log to console  First Event Status=${first_status}
+    ${selected_status}  Change The Event Status
+    ${second_status}   Get Current Event Status In Event Detail Page
+    log to console  Second Event Status=${second_status}
+    should be equal  ${selected_status}  ${second_status}
+    should not be equal  ${first_status}  ${second_status}
+    Validate Event TimeLine For Status Change  ${second_status}
+
+Changing Event Severity
+    [Documentation]    Test to Verify user is able to change the severity and verify audit in event timeline
+    [Tags]  Add-Event
+    Navigate To Search Page
+    Search For Event  sec
+    Verify Search Page Elements
+    View The Searched Event
+    ${first_severity}   Get Current Event Severity In Event Detail Page
+    log to console  First Event Severity=${first_severity}
+    ${selected_severity}  Change The Event Severity
+    ${second_severity}   Get Current Event Severity In Event Detail Page
+    log to console  Second Event Severity=${second_severity}
+    should be equal  ${selected_severity}  ${second_severity}
+    should not be equal  ${first_severity}  ${second_severity}
+    Validate Event TimeLine For Severity Change  ${second_severity}
+
+Changing Event Priority
+    [Documentation]    Test to Verify user is able to change the Priority and verify audit in event timeline
+    [Tags]  Add-Event
+    Navigate To Search Page
+    Search For Event  sec
+    Verify Search Page Elements
+    View The Searched Event
+    ${first_priority}   Get Current Event Priority In Event Detail Page
+    log to console  First Event Priority=${first_priority}
+    ${selected_priority}  Change The Event Priority
+    ${second_priority}   Get Current Event Priority In Event Detail Page
+    log to console  Second Event Priority=${second_priority}
+    should be equal  ${selected_priority}  ${second_priority}
+    should not be equal  ${first_priority}  ${second_priority}
+    Validate Event TimeLine For Priority Change  ${second_priority}
+
+Search Event in Ag-grid List Filter
+    [Documentation]    Test to Verify user is able to search for the event from ag-grid list filter
+    [Tags]  Add-Event
+    Navigate To Event Page
+    Select All Records Page
+    ${reference}   Get Random Event ID From The List Widget
+    Search And Open Any Event Reference From List  ${reference}
+    Validate Event Detail Page is opened  ${reference}
+
+Search Event From Search Module
+    [Documentation]    Test to Verify user is able to search for the event from search module
+    [Tags]  Add-Event
+    Navigate To Event Page
+    Select All Records Page
+    ${reference}   Get Random Event ID From The List Widget
+    Navigate To Search Page
+    Search For Event  ${reference}
+    View The Searched Event
+    Validate Event Detail Page is opened  ${reference}
+
+Search Event From Event List query builder
+    [Documentation]   Test to Verify user is able to search for the event from list widget query builder
+    [Tags]  Add-Event
+    Navigate To DashBoard Page
+    Select Events Page
+    ${reference}   Get Random Event ID From The List Widget
+    Add A Query Builder To Filter Event Reference  ${reference}
+    Click On Event Reference in List Widget To Open The Event
+    Validate Event Detail Page is opened  ${reference}
 

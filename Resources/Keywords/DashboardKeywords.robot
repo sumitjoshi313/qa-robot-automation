@@ -191,3 +191,44 @@ Verify Added Filter In Query Builder
     capture page screenshot
     press keys    None     ESC
     click element  ${DASHBOARD_CLOSE_BUTTON}
+
+Select Events Page
+    wait until element is visible  ${DASHBOARD_EVENTS_PAGE}  5  All Records page is not shown
+    click element   ${DASHBOARD_EVENTS_PAGE}
+
+Add A Query Builder To Filter Event Reference
+    [Arguments]  ${reference}
+    ${Current_Time}    Get Current Date   increment=00:00:00  result_format=%m-%d_%H-%M-%S
+    ${Name}  set variable    Run_Filter${Current_Time}
+    ${status}  run keyword and return status  element should be visible  id=add-query
+    run keyword if    '${status}'=='False'       Reload Page And Allow Location Access
+    wait until element is visible  id=add-query  20  Query Builder option not shown after waiting for 20 secs
+    click element     id=add-query
+    element should contain   xpath=//*[@class="slide-out-form-title"]/h2/span    Query Builder
+    wait until element is visible  id=query-name  5
+    Input Text    id=query-name    ${Name}
+    wait until element is visible   xpath=//input[@placeholder="Please select"]
+    click element     xpath=//input[@placeholder="Please select"]
+    click element     xpath=//*[@class="zd-select-option" and contains(text(),'Or')]
+    click element     xpath=//*[text()=' + Group ']
+    click element     xpath=//li/query-builder//button[text()=' + Filter ']
+    scroll element into view  xpath=//*[@name="queryBuilderValueField"]//input[@placeholder="Select saved filter"]
+    click element     xpath=//*[@name="queryBuilderValueField"]//input[@placeholder="Select saved filter"]
+    click element     xpath=//input[@placeholder="Search"]
+    input text  xpath=//input[@placeholder="Search"]  Incident Reference
+    sleep  2
+    wait until element is visible     xpath=//*[@class="zd-select-option"]  5
+    click element     xpath=//*[@class="zd-select-option"]
+    scroll element into view  xpath=//*[@name="queryBuilderValueTextbox"]//input[@placeholder="Please Enter"]
+    click element     xpath=//*[@name="queryBuilderValueTextbox"]//input[@placeholder="Please Enter"]
+    input text  xpath=//*[@name="queryBuilderValueTextbox"]//input[@placeholder="Please Enter"]  ${reference}
+    capture page screenshot
+    Wait Until Element Is Visible    id=btn-slide-out-close
+    Wait Until Element Is Visible    id=btn-slide-out-run-confirm
+    Wait Until Element Is Visible    xpath=//label[@id='id']/span
+    capture page screenshot
+    click element  id=btn-slide-out-run-confirm
+    wait until page does not contain element  //div[@class='ag-loading']  30
+    wait until element is visible  //*[@id="portletBody"]//mat-chip/span[@class="ng-star-inserted"]  15
+    element should contain  //*[@id="portletBody"]//mat-chip/span[@class="ng-star-inserted"]  ${reference}
+    capture page screenshot

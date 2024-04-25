@@ -597,7 +597,7 @@ Validate Edit Cost Slideout Is Shown
     wait until element is visible  ${EDIT_COST_SLIDEOUT_TITLE}   15  Add Cost slideout is not shown
 
 Go To Add Cost Slideout From Event Overview Page
-    Wait Until Element Is Visible    ${EVENT_LOCATION_WIDGET}  50   Event header is not shown in Add new event Page
+    Wait Until Element Is Visible    ${EVENT_LOCATION_WIDGET}  50   LOcation widget is not shown in Add new event Page
 #    Click On App Logo Button
 #    sleep  5
 #    go back
@@ -840,8 +840,8 @@ Assign User To The Event
     click element  ${CHANGE_OWNER_SLIDEOUT_SAVE_BUTTON}
     wait until page contains  ${CHANGE_OWNER_ERROR_TOAST_MESSAGE}  5  Failed to show "Please select another staff member"
     click element  ${CHANGE_OWNER_PLEASE_SELECT_DROPDOWN}
-    Run Keyword If    '${assigned}' == 'Satish Kumar'    input text  ${CHANGE_OWNER_SEARCH_BOX}  Vaishakh
-    ...    ELSE    input text  ${CHANGE_OWNER_SEARCH_BOX}  satish
+    Run Keyword If    '${assigned}' == '${LOGGED_IN_USERNAME.${env}}'    input text  ${CHANGE_OWNER_SEARCH_BOX}  Vaishakh
+    ...    ELSE    input text  ${CHANGE_OWNER_SEARCH_BOX}  ${LOGGED_IN_USERNAME.${env}}
     sleep  3
     wait until element is visible  ${CHANGE_OWNER_SEARCHED_RESULT}  5
     click element  ${CHANGE_OWNER_SEARCHED_RESULT}
@@ -921,15 +921,17 @@ Add Vehicle Response Form
     sleep  1
     run keyword and continue on failure     element attribute value should be  ${VEHICLE_DESCRIPTION_COLUMN}  title   Automation Description ${Current_Time}
 
-Go To Tasks Page
+Go To Tasks Page In Event Detail Page
     wait until element is visible  ${EVENT_TASKS_MODULE}  10  Tasks page is not shown
     click element  ${EVENT_TASKS_MODULE}
-
-Add New Task
-    ${Current_Time} =    Get Current Date   increment=00:00:00  result_format=%m-%d_%H-%M-%S
     wait until element is visible  ${TASKS_PAGE_ALL_TASKS_TAB}  20  All tasks tab is not shown
     click element  ${TASKS_PAGE_ALL_TASKS_TAB}
     wait until element is visible  ${TASKS_PAGE_ASSOCIATED_TASKS_WIDGET}   10  Associated tasks widget is not shown
+
+
+Add New Task
+    [Arguments]  ${add_attachment}=no
+    ${Current_Time} =    Get Current Date   increment=00:00:00  result_format=%m-%d_%H-%M-%S
     wait until element is visible  ${ADD_NEW_TASK}   10   Add new task button (+) is not shown
     click element  ${ADD_NEW_TASK}
     wait until element is visible  ${ASSIGN_TASK_SLIDEOUT}   10  Assign task slideout is not shown
@@ -947,7 +949,7 @@ Add New Task
     wait until page contains element  ${TASK_ASSIGNED_TO_LABEL}  5  Assigned To label is not shown
     wait until page contains element  ${TASK_ASSIGNED_TO_FIELD}  5  Assigned To label is not shown
     click element  ${TASK_ASSIGNED_TO_FIELD}
-    input text  ${TASK_ASSIGNED_TO_SEARCH_BOX}  satish
+    input text  ${TASK_ASSIGNED_TO_SEARCH_BOX}  ${LOGGED_IN_USERNAME.${env}}
     wait until element is visible  ${TASK_ASSIGNED_TO_SEARCHED_RESULT}  5
     click element  ${TASK_ASSIGNED_TO_SEARCHED_RESULT}
     wait until page contains element  ${TASK_DUE_DATE_TIME_LABEL}  5
@@ -961,7 +963,8 @@ Add New Task
     wait until page contains element  ${TASK_INSTRUCTIONS_LABEL}  10  Instructions label is not shown
     wait until page contains element  ${TASK_INSTRUCTIONS_TEXTBOX}  10   Instructions textbox is not shown
     input text  ${TASK_INSTRUCTIONS_TEXTBOX}  This is automated instructions added at ${Current_Time}
-    browse file and upload
+    run keyword and ignore error   Link Event To Task
+    run keyword if   '${add_attachment}'=='yes'  browse file and upload
     wait until page contains element  ${TASK_SLIDEOUT_CLOSE_BUTTON}  5  Close button not shown in Add task slideout
     wait until page contains element  ${TASK_SLIDEOUT_SAVE_BUTTON}  5  Save button not shown in Add task slideout
     click element  ${TASK_SLIDEOUT_SAVE_BUTTON}
@@ -970,17 +973,17 @@ Add New Task
     CAPTURE PAGE SCREENSHOT
     wait until element is visible  ${TASK_TITLE_COLUMN}   30  Vehicle widget is not shown
     click element  ${LIST_WIDGET_COLUMNS_OPTION}
-    sleep  1
+    sleep  2
     run keyword and continue on failure     element attribute value should be  ${TASK_TITLE_COLUMN}  title   Automated_Task_At_${Current_Time}
     click element  ${COLUMNS_TASK_TITLE_CHECKBOX}
     sleep  1
     run keyword and continue on failure     element text should be  ${TASK_TYPE_COLUMN}    ${tasktype_selected}
     click element  ${COLUMNS_TASK_TYPE_CHECKBOX}
     sleep  1
-    run keyword and continue on failure     element attribute value should be  ${TASK_ASSIGNED_TO_COLUMN}  title   Satish Kumar
+    run keyword and continue on failure     element attribute value should be  ${TASK_ASSIGNED_TO_COLUMN}  title   ${LOGGED_IN_USERNAME.${env}}
     click element  ${COLUMNS_ASSIGNED_TO_CHECKBOX}
     sleep  1
-    run keyword and continue on failure     element attribute value should be  ${TASK_CREATED_BY_COLUMN}  title   Satish Kumar
+    run keyword and continue on failure     element attribute value should be  ${TASK_CREATED_BY_COLUMN}  title   ${LOGGED_IN_USERNAME.${env}}
     click element  ${COLUMNS_CREATED_BY_CHECKBOX}
     sleep  1
     run keyword and continue on failure     element text should be  ${TASK_CREATED_DATE_COLUMN}    ${Created_date}
@@ -1002,20 +1005,268 @@ Add New Task
     run keyword and continue on failure  wait until page contains element  ${TASK_PREVIEW_PAGE_CLOSE_BUTTON}  15  Close button not shown in task preview slide
     run keyword and continue on failure  wait until page contains element  ${TASK_PREVIEW_PAGE_TASK_TAB}  15  Task tab not shown in task preview slide
     run keyword and continue on failure  element text should be  ${TASK_PREVIEW_PAGE_TASK_TYPE}    ${tasktype_selected}
-    run keyword and continue on failure  element text should be  ${TASK_PREVIEW_PAGE_CREATED_BY}    Satish Kumar
-    run keyword and continue on failure  element text should be  ${TASK_PREVIEW_PAGE_ASSIGNED_TO}    Satish Kumar
+    run keyword and continue on failure  element text should be  ${TASK_PREVIEW_PAGE_CREATED_BY}    ${LOGGED_IN_USERNAME.${env}}
+    run keyword and continue on failure  element text should be  ${TASK_PREVIEW_PAGE_ASSIGNED_TO}    ${LOGGED_IN_USERNAME.${env}}
     run keyword and continue on failure  element text should be  ${TASK_PREVIEW_PAGE_TASK_STATUS}    Pending
     ${Formatted_Created_Date_Selected}=   Convert Date	   ${Created_date}    result_format=%d/%m/%Y - %H:%M  date_format=%d/%m/%Y %H:%M
     run keyword and continue on failure  element text should be  ${TASK_PREVIEW_PAGE_CREATED_DATETIME}    ${Formatted_Created_Date_Selected}
-    scroll element into view  ${TASK_PREVIEW_PAGE_DOWNLOAD_ICON}
+    run keyword if   '${add_attachment}'=='yes'  wait until page contains element  ${TASK_PREVIEW_PAGE_DOWNLOAD_ICON}  10  Attachment download icon not present in page
+    run keyword if   '${add_attachment}'=='yes'  scroll element into view  ${TASK_PREVIEW_PAGE_DOWNLOAD_ICON}
+    run keyword if   '${add_attachment}'=='no'  scroll element into view  ${TASK_PREVIEW_PAGE_LINKED_EVENTS}
     sleep  1
     ${Formatted_Due_Date_Selected}=   Convert Date	   ${Due_Date_Selected}    result_format=%d/%m/%Y - %H:%M  date_format=%d/%m/%Y %H:%M
     run keyword and continue on failure  element text should be  ${TASK_PREVIEW_PAGE_DUE_DATETIME}    ${Formatted_Due_Date_Selected}
-#    run keyword and continue on failure  element text should be  ${TASK_PREVIEW_PAGE_INSTRUCTION}    This is automated instructions added at ${Current_Time}
     ${actual_text}=    Get Text   ${TASK_PREVIEW_PAGE_INSTRUCTION}
     run keyword and continue on failure  Should Be Equal As Strings    ${actual_text.strip()}    This is automated instructions added at ${Current_Time}
-    run keyword and continue on failure  wait until page contains element  ${TASK_PREVIEW_PAGE_IMAGE_THUMBNAIL}  5  Attachment thumbnail not shown in task preview slide
+    run keyword and continue on failure  wait until page contains element  ${TASK_PREVIEW_PAGE_LINKED_EVENTS}  5  Linked event not shown in task preview slide
+    run keyword if   '${add_attachment}'=='yes'  run keyword and continue on failure  wait until page contains element  ${TASK_PREVIEW_PAGE_IMAGE_THUMBNAIL}  5  Attachment thumbnail not shown in task preview slide
     run keyword and continue on failure  wait until page contains element  ${TASK_PREVIEW_PAGE_UPDATE_TASK_BUTTON}  5  Update button not shown in task preview slide
-    run keyword and continue on failure  wait until page contains element  ${TASK_PREVIEW_PAGE_ATTACHMENT_NAME}  5  Attachment name not shown in task preview slide
-    run keyword and continue on failure  wait until page contains element  ${TASK_PREVIEW_PAGE_DOWNLOAD_ICON}  5  Download icon not shown in task preview slide
+    run keyword if   '${add_attachment}'=='yes'  run keyword and continue on failure  wait until page contains element  ${TASK_PREVIEW_PAGE_ATTACHMENT_NAME}  5  Attachment name not shown in task preview slide
+    run keyword if   '${add_attachment}'=='yes'  run keyword and continue on failure  wait until page contains element  ${TASK_PREVIEW_PAGE_DOWNLOAD_ICON}  5  Download icon not shown in task preview slide
     run keyword and continue on failure  click element  ${TASK_PREVIEW_PAGE_CLOSE_BUTTON}
+
+Link Event To Task
+    scroll element into view  ${TASK_LINK_EVENTS}
+    click element  ${TASK_LINK_EVENTS}
+    wait until element is visible   ${TASK_SEARCH_LINK_EVENTS}  5
+    input text  ${TASK_SEARCH_LINK_EVENTS}  SEC
+    sleep  2
+    click element  ${TASK_SEARCHED_LINK_EVENT}
+    sleep  1
+    press keys    None     ESC
+    press keys    None     ESC
+    capture page screenshot
+
+Click On Update Task Button
+    wait until element is visible   ${COLUMNS_TASK_REFERENCE_CHECKBOX}  5  Task reference is not shown
+    click element  ${COLUMNS_TASK_REFERENCE_CHECKBOX}
+    wait until element is visible   ${TASK_PREVIEW_PAGE_UPDATE_TASK_BUTTON}  5  Update Task button is not shown
+    click element  ${TASK_PREVIEW_PAGE_UPDATE_TASK_BUTTON}
+    wait until element is visible   id=task-type-status_dummy  5  Update Task button is not shown
+    click element  id=task-type-status_dummy
+    wait until element is visible   xpath=//div[@role="option" and text()='Complete']   5   Update Task button is not shown
+    click element  xpath=//div[@role="option" and text()='Complete']
+    wait until page contains element  ${TASK_SLIDEOUT_SAVE_BUTTON}  5  Save button not shown in Add task slideout
+    capture page screenshot
+    click element  ${TASK_SLIDEOUT_SAVE_BUTTON}
+    sleep  1
+    wait until element is visible   ${TASK_PREVIEW_PAGE_CLOSE_BUTTON}  5
+    click element  ${TASK_PREVIEW_PAGE_CLOSE_BUTTON}
+    sleep  5
+    run keyword and continue on failure     element attribute value should be  ${TASK_STATUS_COLUMN}  title   Complete
+    wait until element is visible   ${COLUMNS_TASK_REFERENCE_CHECKBOX}  5  Task reference is not shown
+    click element  ${COLUMNS_TASK_REFERENCE_CHECKBOX}
+    run keyword and continue on failure  wait until page contains element  ${TASK_PREVIEW_PAGE_TITLE}  15  Failed to open the task preview slide
+    run keyword and continue on failure  element text should be  ${TASK_PREVIEW_PAGE_TASK_STATUS}    Complete
+
+Get Current Event Status In Event Detail Page
+    wait until element is visible  ${EVENT_STATUS_VALUE}  10
+    ${status}  GET TEXT  ${EVENT_STATUS_VALUE}
+    capture page screenshot
+    [Return]  ${status}
+
+Get Current Event Severity In Event Detail Page
+    wait until element is visible  ${EVENT_SEVERITY_VALUE}  10
+    ${severity}  GET TEXT  ${EVENT_SEVERITY_VALUE}
+    capture page screenshot
+    [Return]  ${severity}
+
+Get Current Event Priority In Event Detail Page
+    wait until element is visible  ${EVENT_PRIORITY_VALUE}  10
+    ${priority}  GET TEXT  ${EVENT_PRIORITY_VALUE}
+    capture page screenshot
+    [Return]  ${priority}
+
+Change The Event Status
+    wait until element is visible  ${EVENT_STATUS_VALUE}
+    ${current}  GET TEXT  ${EVENT_STATUS_VALUE}
+    click element  ${EVENT_STATUS_FIELD}
+    wait until element is visible  ${CHANGE_STATUS_SLIDEOUT_HEADER}  10  Change owner slideout not shown
+    General.Verify_Elements_In_Page  ${CHANGE_STATUS_SLIDEOUT_TITLE}    ${SELECT_THE_STATUS_BELOW_QUESTION}  ${CHANGE_STATUS_SLIDEOUT_CLOSE_BUTTON}    ${CHANGE_STATUS_SLIDEOUT_SAVE_BUTTON}
+    click element  ${CHANGE_STATUS_SLIDEOUT_SAVE_BUTTON}
+    wait until page contains  ${CHANGE_STATUS_ERROR_TOAST_MESSAGE}  5  Failed to show "Please select another staff member"
+    click element  ${CHANGE_STATUS_DROPDOWN}
+    ${status}   Select_Any_Status_Except_Current
+    input text  ${CHANGE_STATUS_SEARCH_BOX}  ${status}
+    sleep  3
+    wait until element is visible  ${UNSELECTED_STATUS_IN_DROPDOWN}  5
+    click element  ${UNSELECTED_STATUS_IN_DROPDOWN}
+    wait until element is visible  ${CHANGE_STATUS_SLIDEOUT_SAVE_BUTTON}  5  Save button not shown
+    ${selected_status}  GET VALUE  ${CHANGE_STATUS_DROPDOWN}
+    click element  ${CHANGE_STATUS_SLIDEOUT_SAVE_BUTTON}
+    wait until page contains  ${CHANGE_STATUS_SUCCESS_TOAST_MESSAGE}   15  Failed to show "Assigned Incident Successfully"
+    sleep  2
+    [Return]  ${selected_status}
+
+Select_Any_Status_Except_Current
+     Wait Until Page Contains Element    ${UNSELECTED_STATUS_IN_DROPDOWN}  10  Stasus dropdown is not shown
+     @{results}    Get Webelements    ${UNSELECTED_STATUS_IN_DROPDOWN}
+     ${value}=  Evaluate  random.choice($results)  random
+     ${status}  get text   ${value}
+     [Return]  ${status}
+
+Change The Event Severity
+    wait until element is visible  ${EVENT_SEVERITY_VALUE}
+    ${current}  GET TEXT  ${EVENT_SEVERITY_VALUE}
+    click element  ${EVENT_SEVERITY_FIELD}
+    wait until element is visible  ${CHANGE_SEVERITY_SLIDEOUT_HEADER}  10  Change severity slideout not shown
+    General.Verify_Elements_In_Page  ${CHANGE_SEVERITY_SLIDEOUT_TITLE}    ${SELECT_THE_SEVERITY_BELOW_QUESTION}  ${CHANGE_SEVERITY_SLIDEOUT_CLOSE_BUTTON}    ${CHANGE_SEVERITY_SLIDEOUT_SAVE_BUTTON}
+    click element  ${CHANGE_SEVERITY_SLIDEOUT_SAVE_BUTTON}
+    wait until page contains  ${CHANGE_SEVERITY_ERROR_TOAST_MESSAGE}  5  Failed to show "Please select another staff member"
+    click element  ${CHANGE_SEVERITY_DROPDOWN}
+    ${severity}   Select_Any_Severity_Except_Current
+    input text  ${CHANGE_SEVERITY_SEARCH_BOX}  ${severity}
+    sleep  3
+    wait until element is visible  ${UNSELECTED_SEVERITY_IN_DROPDOWN}  5
+    click element  ${UNSELECTED_SEVERITY_IN_DROPDOWN}
+    wait until element is visible  ${CHANGE_SEVERITY_SLIDEOUT_SAVE_BUTTON}  5  Save button not shown
+    ${selected_severity}  GET VALUE  ${CHANGE_SEVERITY_DROPDOWN}
+    click element  ${CHANGE_SEVERITY_SLIDEOUT_SAVE_BUTTON}
+    wait until page contains  ${CHANGE_SEVERITY_SUCCESS_TOAST_MESSAGE}   15  Failed to show "Assigned Incident Successfully"
+    sleep  2
+    [Return]  ${selected_severity}
+
+Select_Any_Severity_Except_Current
+     Wait Until Page Contains Element    ${UNSELECTED_SEVERITY_IN_DROPDOWN}  10  Stasus dropdown is not shown
+     @{results}    Get Webelements    ${UNSELECTED_SEVERITY_IN_DROPDOWN}
+     ${value}=  Evaluate  random.choice($results)  random
+     ${severity}  get text   ${value}
+     [Return]  ${severity}
+
+Change The Event Priority
+    wait until element is visible  ${EVENT_PRIORITY_VALUE}
+    ${current}  GET TEXT  ${EVENT_PRIORITY_VALUE}
+    click element  ${EVENT_PRIORITY_FIELD}
+    wait until element is visible  ${CHANGE_PRIORITY_SLIDEOUT_HEADER}  10  Change priority slideout not shown
+    General.Verify_Elements_In_Page  ${CHANGE_PRIORITY_SLIDEOUT_TITLE}    ${SELECT_THE_PRIORITY_BELOW_QUESTION}  ${CHANGE_PRIORITY_SLIDEOUT_CLOSE_BUTTON}    ${CHANGE_PRIORITY_SLIDEOUT_SAVE_BUTTON}
+    click element  ${CHANGE_PRIORITY_SLIDEOUT_SAVE_BUTTON}
+    wait until page contains  ${CHANGE_PRIORITY_ERROR_TOAST_MESSAGE}  5  Failed to show "Please select another staff member"
+    click element  ${CHANGE_PRIORITY_DROPDOWN}
+    ${priority}   Select_Any_Priority_Except_Current
+    input text  ${CHANGE_PRIORITY_SEARCH_BOX}  ${priority}
+    sleep  3
+    wait until element is visible  ${UNSELECTED_PRIORITY_IN_DROPDOWN}  5
+    click element  ${UNSELECTED_PRIORITY_IN_DROPDOWN}
+    wait until element is visible  ${CHANGE_PRIORITY_SLIDEOUT_SAVE_BUTTON}  5  Save button not shown
+    ${selected_priority}  GET VALUE  ${CHANGE_PRIORITY_DROPDOWN}
+    click element  ${CHANGE_PRIORITY_SLIDEOUT_SAVE_BUTTON}
+    wait until page contains  ${CHANGE_PRIORITY_SUCCESS_TOAST_MESSAGE}   15  Failed to show "Assigned Incident Successfully"
+    sleep  2
+    [Return]  ${selected_priority}
+
+Select_Any_Priority_Except_Current
+     Wait Until Page Contains Element    ${UNSELECTED_PRIORITY_IN_DROPDOWN}  10  Stasus dropdown is not shown
+     @{results}    Get Webelements    ${UNSELECTED_PRIORITY_IN_DROPDOWN}
+     ${value}=  Evaluate  random.choice($results)  random
+     ${severity}  get text   ${value}
+     [Return]  ${severity}
+
+Validate Time with Tolerance   # +-1 min tolerance is present
+    [Arguments]  ${time_to_validate}
+    ${current_time} =  Get Current Date    time_zone=local   exclude_millis=yes    result_format=%H:%M
+    ${time_to_validate_converted} =  Convert Time  ${time_to_validate}
+    ${current_time_converted} =  Convert Time  ${current_time}
+    ${duration} =  Subtract Time From Time  ${current_time_converted}  ${time_to_validate_converted}
+    ${result}    Evaluate    ${duration} == 0 or ${duration} == 1 or ${duration} == -1
+    run keyword if  '${result}'=='False'  fail  Time shown is '${time_to_validate}' but time should be '${current_time}'
+
+Validate Event TimeLine For Status Change
+    [Arguments]  ${status}
+    wait until element is visible  ${EVENT_TIMELINE_ICON}  5  Event Timeline Icon is not shown
+    click element   ${EVENT_TIMELINE_ICON}
+    wait until element is visible  ${EVENT_TIMELINE_HEADER}  15  Event Timeline Header is not shown
+    General.Verify_Elements_In_Page  ${EVENT_TIMELINE_CLOSE_BUTTON}    ${EVENT_TIMELINE_DATE_COLOUMN}  ${EVENT_TIMELINE_EVENTS_COLOUMN}
+    sleep  2
+    ${Events}  GET TEXT  ${EVENT_TIMELINE_EVENTS}
+    run keyword and continue on failure  should contain  ${Events}  Status was changed to '${status}' By - ${LOGGED_IN_USERNAME.${env}}
+    ${time}  GET TEXT  ${EVENT_TIMELINE_TIME}
+    Validate Time with Tolerance  ${time}
+    ${date}  GET TEXT  ${EVENT_TIMELINE_DATE}
+    ${current_utc_date}    Get Current Date   time_zone=UTC   result_format=%d
+    log to console   Comparing date: ${date} with current UTC date: ${current_utc_date}
+    run keyword and continue on failure  Run Keyword If    '${date}' != '${current_utc_date}'    FAIL   date: ${date} with current UTC date: ${current_utc_date} is not matching
+    ${monthyear}  GET TEXT  ${EVENT_TIMELINE_MONTH_YEAR}
+    ${current_utc_monthyear}    Get Current Date   time_zone=UTC   result_format=%b %y
+    log to console    Comparing date: ${monthyear} with current UTC date: ${current_utc_monthyear}
+    run keyword and continue on failure  should be equal as strings  ${monthyear}  ${current_utc_monthyear}  ignore_case=True  msg=Month and year is shown are not correct
+    capture page screenshot
+
+Validate Event TimeLine For Severity Change
+    [Arguments]  ${severity}
+    wait until element is visible  ${EVENT_TIMELINE_ICON}  5  Event Timeline Icon is not shown
+    click element   ${EVENT_TIMELINE_ICON}
+    wait until element is visible  ${EVENT_TIMELINE_HEADER}  15  Event Timeline Header is not shown
+    General.Verify_Elements_In_Page  ${EVENT_TIMELINE_CLOSE_BUTTON}    ${EVENT_TIMELINE_DATE_COLOUMN}  ${EVENT_TIMELINE_EVENTS_COLOUMN}
+    sleep  2
+    ${Events}  GET TEXT  ${EVENT_TIMELINE_EVENTS}
+    run keyword and continue on failure  should contain  ${Events}  Severity was changed to '${severity}' By - ${LOGGED_IN_USERNAME.${env}}
+    ${time}  GET TEXT  ${EVENT_TIMELINE_TIME}
+    Validate Time with Tolerance  ${time}
+    ${date}  GET TEXT  ${EVENT_TIMELINE_DATE}
+    ${current_utc_date}    Get Current Date   time_zone=UTC   result_format=%d
+    log to console   Comparing date: ${date} with current UTC date: ${current_utc_date}
+    run keyword and continue on failure  Run Keyword If    '${date}' != '${current_utc_date}'    FAIL   date: ${date} with current UTC date: ${current_utc_date} is not matching
+    ${monthyear}  GET TEXT  ${EVENT_TIMELINE_MONTH_YEAR}
+    ${current_utc_monthyear}    Get Current Date   time_zone=UTC   result_format=%b %y
+    log to console    Comparing date: ${monthyear} with current UTC date: ${current_utc_monthyear}
+    run keyword and continue on failure  should be equal as strings  ${monthyear}  ${current_utc_monthyear}  ignore_case=True  msg=Month and year is shown are not correct
+    capture page screenshot
+
+Validate Event TimeLine For Priority Change
+    [Arguments]  ${priority}
+    wait until element is visible  ${EVENT_TIMELINE_ICON}  5  Event Timeline Icon is not shown
+    click element   ${EVENT_TIMELINE_ICON}
+    wait until element is visible  ${EVENT_TIMELINE_HEADER}  15  Event Timeline Header is not shown
+    General.Verify_Elements_In_Page  ${EVENT_TIMELINE_CLOSE_BUTTON}    ${EVENT_TIMELINE_DATE_COLOUMN}  ${EVENT_TIMELINE_EVENTS_COLOUMN}
+    sleep  2
+    ${Events}  GET TEXT  ${EVENT_TIMELINE_EVENTS}
+    run keyword and continue on failure  should contain  ${Events}  Priority was changed to '${priority}' By - ${LOGGED_IN_USERNAME.${env}}
+    ${time}  GET TEXT  ${EVENT_TIMELINE_TIME}
+    Validate Time with Tolerance  ${time}
+    ${date}  GET TEXT  ${EVENT_TIMELINE_DATE}
+    ${current_utc_date}    Get Current Date   time_zone=UTC   result_format=%d
+    log to console   Comparing date: ${date} with current UTC date: ${current_utc_date}
+    run keyword and continue on failure  Run Keyword If    '${date}' != '${current_utc_date}'    FAIL   date: ${date} with current UTC date: ${current_utc_date} is not matching
+    ${monthyear}  GET TEXT  ${EVENT_TIMELINE_MONTH_YEAR}
+    ${current_utc_monthyear}    Get Current Date   time_zone=UTC   result_format=%b %y
+    log to console    Comparing date: ${monthyear} with current UTC date: ${current_utc_monthyear}
+    run keyword and continue on failure  should be equal as strings  ${monthyear}  ${current_utc_monthyear}  ignore_case=True  msg=Month and year is shown are not correct
+    capture page screenshot
+
+Navigate To Event Page
+    wait until element is visible  ${EVENTS_MODULE}  5  Search mobule is not shown
+    click element   ${EVENTS_MODULE}
+
+Select All Records Page
+    wait until element is visible  ${EVENT_ALL_RECORDS_PAGE}  5  All Records page is not shown
+    click element   ${EVENT_ALL_RECORDS_PAGE}
+
+Get Random Event ID From The List Widget
+     Wait Until Page Contains Element    ${EVENT_REFERENCE_NUMBERS}  30  Event reference numbers is not shown
+     @{results}    Get Webelements    ${EVENT_REFERENCE_NUMBERS}
+     ${value}=  Evaluate  random.choice($results)  random
+     ${reference}  get text   ${value}
+     [Return]  ${reference}
+
+Search And Open Any Event Reference From List
+    [Arguments]  ${reference}
+     wait until element is visible   ${EVENT_REFERENCE_FILTER_INPUT}  10  Reference filter search field is not found
+     input text   ${EVENT_REFERENCE_FILTER_INPUT}  ${reference}
+     sleep  2
+     Click On Event Reference in List Widget To Open The Event
+
+Click On Event Reference in List Widget To Open The Event
+     wait until element is visible  ${EVENT_REFERENCE_NUMBERS}   10  Failed to show the searched event reference number in list filter
+     click element  ${EVENT_REFERENCE_NUMBERS}
+
+Validate Event Detail Page is opened
+    [Arguments]  ${reference}
+    wait until element is visible      ${EVENT_ID}   30   Failed to see incident id, hence failed to create new event
+    ${left_panel_header} =   get text   ${EVENT_ID}
+    should contain  ${left_panel_header}  ${reference}
+    wait until element is visible      ${EVENT_NUMBER}   30   Failed to see incident id, hence failed to create new event
+    ${incident_outer_title} =   get text   ${EVENT_NUMBER}
+    should contain  ${incident_outer_title}  ${reference}
+    wait until element is visible      ${EVENT_BREADCRUMBS}   30   Failed to see incident id, hence failed to create new event
+    ${breadcrumb} =   get text   ${EVENT_BREADCRUMBS}
+    should contain  ${breadcrumb}  ${reference}

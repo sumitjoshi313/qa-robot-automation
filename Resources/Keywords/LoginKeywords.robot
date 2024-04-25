@@ -16,8 +16,8 @@ Verify Login Page Elements
 
 Login With Valid Credentials
     [Documentation]    Logs in with valid username and password.
-    Input Text    ${USERNAME_FIELD}    ${VALID_USERNAME}
-    Input Password    ${PASSWORD_FIELD}    ${VALID_PASSWORD}
+    Input Text    ${USERNAME_FIELD}    ${VALID_USERNAME.${env}}
+    Input Password    ${PASSWORD_FIELD}    ${VALID_PASSWORD.${env}}
     sleep  1
     wait until element is visible  ${LOGIN_BUTTON}  5
     click element   ${LOGIN_BUTTON}
