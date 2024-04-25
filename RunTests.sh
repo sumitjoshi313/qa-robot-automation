@@ -4,10 +4,10 @@
 #TestToRun="Tests/LoginTestSuite.robot"
 
 #***To run Full suite***
-#TestToRun="Tests"
+TestToRun="Tests"
 
 #***To run suite based on tags***
-TestToRun="-i login Tests"
+#TestToRun="-i Add-Event Tests"
 
 #***To run suite headless***
 #TestToRun="-i Add-Event -v HEADLESS:True Tests"
@@ -17,11 +17,13 @@ TIMESTAMP=$(date +"%Y_%m_%d_%H_%M_%S")
 OUTPUT_DIR="Test_Reports"
 EXECDIR=$(dirname "$0")
 
-if [[ "$1" == "uat" || "$1" == "production" ]]; then
-  ENVIRONMENT="$1"
+# Check if an argument is provided for the environment
+if [ "$1" = "uat" ] || [ "$1" = "production" ]; then
+    ENVIRONMENT="$1"
+    echo "Taking environment as $1"
 else
-  echo "Taking environment as uat, to run on production stope the execution and run 'sh ./RunTests.sh production' "
-  ENVIRONMENT="uat"
+    echo "Taking environment as uat, to run on production stops the execution and run 'sh ./RunTests.sh production' "
+    ENVIRONMENT="uat"
 fi
 
 #Uncomment below command to remove Test_Reports folder before test execution
