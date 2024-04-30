@@ -12,6 +12,9 @@ Resource   General.robot
 Navigate To New Event Page
     wait until element is visible  ${ADD_EVENT_BUTTON}  5  Add button is not shown
     click element   ${ADD_EVENT_BUTTON}
+    sleep  1
+    run keyword and ignore error  wait until element is visible  ${ADD_NEW_EVENT_OPTION}   3
+    run keyword and ignore error  click element  ${ADD_NEW_EVENT_OPTION}
     Validate New Event Page Is Shown
 
 Validate New Event Page Is Shown
@@ -840,7 +843,7 @@ Assign User To The Event
     click element  ${CHANGE_OWNER_SLIDEOUT_SAVE_BUTTON}
     wait until page contains  ${CHANGE_OWNER_ERROR_TOAST_MESSAGE}  5  Failed to show "Please select another staff member"
     click element  ${CHANGE_OWNER_PLEASE_SELECT_DROPDOWN}
-    Run Keyword If    '${assigned}' == '${LOGGED_IN_USERNAME.${env}}'    input text  ${CHANGE_OWNER_SEARCH_BOX}  Vaishakh
+    Run Keyword If    '${assigned}' == '${LOGGED_IN_USERNAME.${env}}'    input text  ${CHANGE_OWNER_SEARCH_BOX}  ${NEW_ASSIGNE.${env}}
     ...    ELSE    input text  ${CHANGE_OWNER_SEARCH_BOX}  ${LOGGED_IN_USERNAME.${env}}
     sleep  3
     wait until element is visible  ${CHANGE_OWNER_SEARCHED_RESULT}  5
@@ -1044,8 +1047,10 @@ Click On Update Task Button
     click element  ${TASK_PREVIEW_PAGE_UPDATE_TASK_BUTTON}
     wait until element is visible   id=task-type-status_dummy  5  Update Task button is not shown
     click element  id=task-type-status_dummy
+    sleep  2
     wait until element is visible   xpath=//div[@role="option" and text()='Complete']   5   Update Task button is not shown
     click element  xpath=//div[@role="option" and text()='Complete']
+    sleep  1
     wait until page contains element  ${TASK_SLIDEOUT_SAVE_BUTTON}  5  Save button not shown in Add task slideout
     capture page screenshot
     click element  ${TASK_SLIDEOUT_SAVE_BUTTON}

@@ -4,6 +4,7 @@ ${env}                    uat
 &{VALID_USERNAME}         uat=satish.kumar+694@zinc.systems     production=matt.loveday+ssanalyst@zinc.systems
 &{VALID_PASSWORD}         uat=584TuDqvDB&P$y                    production=v*9&h8qSvBM%0J
 &{LOGGED_IN_USERNAME}     uat=Satish Kumar                      production=Matt Loveday
+&{NEW_ASSIGNE}            uat=Vaishakh                          production=Chris
 #${VALID_USERNAME}         satish.kumar+658@zinc.systems
 #${VALID_PASSWORD}         &4Z4UjUB8M!
 ${INVALID_USERNAME}       satish.kumar+658@zinc.syst
@@ -66,7 +67,7 @@ ${DASHBOARD_ICON_SEARCH_BOX}      id=txt-add-page-icon-search-box
 ${DASHBOARD_ICON_RESULT_ITEM}      id=icon-collection-item-1
 ${DASHBOARD_CLOSE_BUTTON}      id=btn-slide-out-close
 ${DASHBOARD_SAVE_BUTTON}      id=btn-slide-out-confirm
-${DASHBOARD_PAGE1_NAME}      id=left-panel-dynamic-page-title1
+${DASHBOARD_PAGE1_NAME}      xpath=//div[@class='cdk-drag left-panel-list-item ng-star-inserted left-panel-list-item-selected']/div
 ${DASHBOARD_TAB1_NAME}      xpath=//mat-chip[@id='dashboard-tab-item1']/span
 ${DASHBOARD_EDIT_PAGE_OPTION}      id=dashboard-collection-item-menu-edit
 ${DASHBOARD_DELETE_PAGE_OPTION}      id=dashboard-collection-item-menu-delete
@@ -330,11 +331,11 @@ ${LOCATIONS_PAGE_LOCATION_TAB}      xpath=//span[text()='Location']
 ${LOCATIONS_PAGE_LOCATION_WIDGET}      xpath=//h3[text()=' Incident Location ']
 ${LOCATIONS_PAGE_LOCATION_DETAILS_WIDGET}      xpath=//h3[text()=' Location Details ']
 ${INVOLVED_ENTITIES_PAGE_SUSPECTS_TAB}      xpath=//span[text()='Suspects']
-${INVOLVED_ENTITIES_PAGE_SUSPECTS_WIDGET}      xpath=//h3[text()=' Suspects ']
+${INVOLVED_ENTITIES_PAGE_SUSPECTS_WIDGET}      xpath=//h3[contains(text(),'Suspect')]
 ${INVOLVED_ENTITIES_PAGE_IMPACTED_PERSONS_TAB}      xpath=//span[text()='Impacted Persons']
-${INVOLVED_ENTITIES_PAGE_VICTIMS_WIDGET}      xpath=//h3[text()=' Victims linked ']
+${INVOLVED_ENTITIES_PAGE_VICTIMS_WIDGET}      xpath=//h3[contains(text(),'Victims')]
 ${INVOLVED_ENTITIES_PAGE_WITNESSES_TAB}      xpath=//span[text()='Witnesses']
-${INVOLVED_ENTITIES_PAGE_WITNESS_WIDGET}      xpath=//h3[text()=' Witnesses Linked ']
+${INVOLVED_ENTITIES_PAGE_WITNESS_WIDGET}      xpath=//h3[contains(text(),'Witness')]
 ${INVOLVED_ENTITIES_PAGE_VEHICLES_TAB}      xpath=//span[text()='Vehicles']
 ${INVOLVED_ENTITIES_PAGE_VEHICLES_WIDGET}      xpath=//h3[text()=' Vehicles ']
 ${FILES_PAGE_UPLOADED_ITEMS_TAB}      xpath=//span[text()='Uploaded Items']

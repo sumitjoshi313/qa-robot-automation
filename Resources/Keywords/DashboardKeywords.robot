@@ -40,6 +40,9 @@ Add And Verify New Dashboard Page
     click element  ${DASHBOARD_ICON_RESULT_ITEM}
     run keyword and continue on failure  Wait Until Element Is Visible  ${DASHBOARD_CLOSE_BUTTON}  2  Close button is not shown
     click element  ${DASHBOARD_SAVE_BUTTON}
+    sleep  2
+    wait until page contains element   ${DASHBOARD_PAGE1_NAME}   15
+    scroll element into view  ${DASHBOARD_PAGE1_NAME}
     run keyword and continue on failure  wait until element contains   ${DASHBOARD_PAGE1_NAME}   ${Name}   15
     run keyword and continue on failure  wait until element contains   ${SELECTED_DASHBOARD_TITLE}   ${Name}   3
     run keyword and continue on failure  wait until element contains   ${SELECTED_DASHBOARD_DESCRIPTION}   ${Description}   3
@@ -65,7 +68,7 @@ Delete Dashboard Page
     click element  ${DASHBOARD_DELETE_CONFIRM}
     wait until page contains  Deleted  10  'Deleted' toast message is not shown
     sleep  2
-    run keyword and continue on failure  wait until element does not contain  ${DASHBOARD_PAGE1_NAME}   ${Created_DashboardPage_Name}   15
+    run keyword and continue on failure  wait until page does not contain  ${Created_DashboardPage_Name}   15
     run keyword and continue on failure  wait until element does not contain   ${SELECTED_DASHBOARD_TITLE}   ${Created_DashboardPage_Name}   3
     log to console  Deleted Dashboard page with title "${Created_DashboardPage_Name}"
 
@@ -121,6 +124,8 @@ Update Dashboard Page Name And Title
     Wait Until Element Is Visible  ${DASHBOARD_DESCRIPTION_FIELD}  5  Description field is not shown in slideout
     Input Text    ${DASHBOARD_DESCRIPTION_FIELD}    ${Description}
     click element  ${DASHBOARD_SAVE_BUTTON}
+    sleep  2
+    scroll element into view    ${DASHBOARD_PAGE1_NAME}
     run keyword and continue on failure  wait until element contains   ${DASHBOARD_PAGE1_NAME}   ${Name}   15
     run keyword and continue on failure  wait until element contains   ${SELECTED_DASHBOARD_TITLE}   ${Name}   3
     run keyword and continue on failure  wait until element contains   ${SELECTED_DASHBOARD_DESCRIPTION}   ${Description}   3

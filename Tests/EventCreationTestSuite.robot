@@ -723,7 +723,10 @@ Search Event From Event List query builder
     [Documentation]   Test to Verify user is able to search for the event from list widget query builder
     [Tags]  Add-Event
     Navigate To DashBoard Page
-    Select Events Page
+    ${event_page_present}  run keyword and return status  Select Events Page
+    run keyword if  '${event_page_present}'=='False'  run keywords  Add And Verify New Dashboard Page
+                                ...     Edit Added Dashboard Page
+                                ...     Add Incidents List Widget In DashBoard Page
     ${reference}   Get Random Event ID From The List Widget
     Add A Query Builder To Filter Event Reference  ${reference}
     Click On Event Reference in List Widget To Open The Event
