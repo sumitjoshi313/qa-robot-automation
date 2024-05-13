@@ -139,7 +139,7 @@ Add Event WorkFlow With Event Cost
 
 Add Event WorkFlow With Event Cost Copying
     [Documentation]    Test to Verify copying a event cost while adding a new event
-    [Tags]  Add-Event
+    [Tags]  Add-Event3
     Navigate To New Event Page
     Select Event Category  Security & Crime
     Select Event Outcome  Violence
@@ -609,7 +609,9 @@ Add A Task To An Searched Event With Attachments And Validate Data in Tasks list
     View The Searched Event
     sleep  15
     Go To Tasks Page In Event Detail Page
-    Add New Task  yes
+    ${fileuploaded}  Add New Task  yes
+    Run Keyword If    '${fileuploaded}' == 'False'    Fail    File upload failed or timed out but added task successfully
+
 
 Add A Task From Event Detail Page After EVent Creation And Validate Data in Tasks list and Task preview page
     [Documentation]    Test to Verify from within the Event ‘view' page, being able to submit a new entry/record of a  task.
@@ -645,11 +647,11 @@ Add A Task From Tasks Module And Validate Data in Tasks list and Task preview pa
 
 Update A Task From Tasks Module And Validate Data in Tasks list and Task preview page
     [Documentation]    Test to Verify from within the Event ‘view' page, being able to submit a new entry/record of a  task.
-    [Tags]  Add-Event
+    [Tags]  Add-Event3
     Navigate To Tasks Module
     Go To Tasks Page In Task Module
     Add New Task
-    Click On Update Task Button
+    Update Task And Verify Data
 
 Changing Event Status
     [Documentation]    Test to Verify user is able to change the status and verify audit in event timeline
