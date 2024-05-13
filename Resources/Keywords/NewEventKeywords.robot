@@ -68,23 +68,24 @@ Select Event Outcome
     [Arguments]  ${outcome}=Activated Alarms
     Wait Until Element Is Visible    ${SUBCATEGORY_DROPDOWN}  30   Category dropdown is not shown in Add new event Page
     click element  ${SUBCATEGORY_DROPDOWN}
-    sleep  0.5
-    scroll element into view  //div[@role='option' and contains(text(),'${outcome}')]
-    wait until element is visible  //div[@role='option' and contains(text(),'${outcome}')]
-    click element  //div[@role='option' and contains(text(),'${outcome}')]
+    sleep  2
+    scroll element into view  //div[@class='zd-select-option' and contains(text(),'${outcome}')]
+    wait until page contains element  //div[@class='zd-select-option' and contains(text(),'${outcome}')]  5
+    ${clicked}=      run keyword and return status    click element    //div[@class='zd-select-option' and contains(text(),'${outcome}')]
+    run keyword if    '${clicked}'=='False'     Execute JavaScript    document.evaluate("//div[@class='zd-select-option' and contains(text(),'${outcome}')]", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.click()
 
 Select Event Type
     [Arguments]  ${type}=Alarm Not Set
-    wait until element is visible    //span[text()='${type}']  5
     scroll element into view   ${DATETIME_GROUP_TITLE}
+    wait until element is visible    //span[text()='${type}']  5
     sleep  1
     click element  //span[text()='${type}']//parent::p/input
 
 Verify Alarm Outcome Types
     Wait Until Element Is Visible    ${SUBCATEGORY_DROPDOWN}  30   Category dropdown is not shown in Add new event Page
     click element  ${SUBCATEGORY_DROPDOWN}
-    wait until element is visible  //div[@role='option' and contains(text(),'Alarm')]
-    ${elements}    Get WebElements     //div[@role='option' and contains(text(),'Alarm')]
+    wait until element is visible  //div[@class='zd-select-option' and contains(text(),'Alarm')]
+    ${elements}    Get WebElements     //div[@class='zd-select-option' and contains(text(),'Alarm')]
     ${actual_options}=    Create List
     FOR    ${element}    IN    @{elements}
          ${option}=    Get Text    ${element}
@@ -144,7 +145,8 @@ Verify Involved Entities Step Title Is Shown
     wait until element is visible  ${INVOLVED_ENTITIES_TITLE}
 
 Go To Invoved Entities Step
-    wait until element is visible  ${INVOLVED_ENTITIES_TITLE}
+    wait until element is visible  ${INVOLVED_ENTITIES_TITLE}  10
+    scroll element into view    ${INVOLVED_ENTITIES_TITLE}
     click element  ${INVOLVED_ENTITIES_TITLE}
 
 Verify Assessment Step Title Is Shown
@@ -203,6 +205,19 @@ Select Locate Me Option In Map
     Wait Until Element Is Visible    ${GOOGLE_LOGO}  30  Google logo is not shown in Location Page
     scroll element into view  ${GOOGLE_LOGO}
     scroll element into view  ${GOOGLE_LOGO}
+    ${locate_me}  run keyword and return status  wait until element is visible  ${LOCATE_ME_OPTION}  5
+    Run Keyword If    ${locate_me} == True   Select Locate Me Option
+    ${locate_me}  run keyword and return status  wait until element is visible   ${SEARCH_LOCATION}  5
+    Run Keyword If    ${locate_me} == True   Search Location
+
+Search Location
+    click element  ${SEARCH_LOCATION}
+    input text  ${SEARCH_LOCATION}  Automated
+    wait until element is visible  ${PREVIOUSLY_REPORTED_LOCATIONS}  5  No previously reported locations with 'Automated' name
+    click element  ${PREVIOUSLY_REPORTED_LOCATIONS}
+    capture page screenshot
+
+Select Locate Me Option
     ${locate_me}  run keyword and return status  CLICK ELEMENT  ${LOCATE_ME_OPTION}
     Run Keyword If    ${locate_me} == True   WAIT UNTIL ELEMENT IS VISIBLE  ${MY_LOCATION_CHIP}   10  My Location chip is not shown after clicking on Locate Me option for Lacation
     Run Keyword If    ${locate_me} == False  CLICK ELEMENT  ${MY_CURRENT_LOCATION_OPTION}
@@ -232,15 +247,19 @@ Select Locate Me Option And Verify Map Elements
                          ...      ${EXPORT_ICON}  ${FULL_SCREEN_ICON}  ${CHOOSE_LOCATION_OPTION}  ${LOCATE_ME_OPTION}  ${NEW_LOCATION_OPTION}
                          ...      ${PLEASE_SELECT_LOCATION_DROPDOWN}  ${MAPS_COLLAPSE_ICON}   ${MY_LOCATION_CHIP}  ${LOCATION_CLEAR_ICON}
 #                         ...      ${DASHBOARD_REFRESH_BUTTON}  ${DASHBOARD_SHARE_BUTTON}  ${DASHBOARD_3DOTS_BUTTON}   #651 site has refresh and share options
-    @{My_Current_Location_Locators} =     Create List    ${ADDRESS_LINE1}    ${ADDRESS_LINE2}   ${ADDRESS_LINE3}   ${CITY}  ${POSTCODE}
+    @{My_Current_Location_Locators_UAT} =     Create List    ${ADDRESS_LINE1}    ${ADDRESS_LINE2}   ${ADDRESS_LINE3}   ${CITY}  ${POSTCODE}
                          ...      ${COUNTRY}   ${REGION}   ${LATITUDE}    ${LONGITUDE}  ${MAP_BUTTON}  ${SATELLITE_BUTTON}
+                         ...      ${EXPORT_ICON}  ${FULL_SCREEN_ICON}  ${CLEAR_MY_CURRENT_LOCATION}
+    @{My_Current_Location_Locators_PROD} =     Create List    ${ADDRESS_LINE1}    ${ADDRESS_LINE2}   ${ADDRESS_LINE3}   ${CITY}  ${POSTCODE}
+                         ...      ${AREA}   ${LATITUDE}    ${LONGITUDE}  ${MAP_BUTTON}  ${SATELLITE_BUTTON}
                          ...      ${EXPORT_ICON}  ${FULL_SCREEN_ICON}  ${CLEAR_MY_CURRENT_LOCATION}
     Run Keyword If    ${locate_me} == True   WAIT UNTIL ELEMENT IS VISIBLE  ${MY_LOCATION_CHIP}
     Run Keyword If    ${locate_me} == True   General.Verify_Elements_In_Page  @{Locate_Me_Locators}
     Run Keyword If    ${locate_me} == False   INPUT TEXT  ${MY_CURRENT_LOCATION_NAME}  ${Location_Name}
     sleep  1
     capture page screenshot
-    Run Keyword If    ${locate_me} == False   General.Verify_Elements_In_Page  @{My_Current_Location_Locators}
+    Run Keyword If    ${locate_me} == False and '${env}' == 'uat'  General.Verify_Elements_In_Page  @{My_Current_Location_Locators_UAT}
+    Run Keyword If    ${locate_me} == False and '${env}' == 'production'  General.Verify_Elements_In_Page  @{My_Current_Location_Locators_PROD}
 
 Verify Cost Slideout And Its Elements
     [Documentation]    Verifies elements on the cost slideout.
@@ -768,6 +787,7 @@ Add Date And Time Of Event
     [Return]   ${Date of Entry}
 
 Get Selected Date And Time Of Event
+    scroll element into view    ${DATETIME_OF_EVENT_LABEL}
     wait until element is visible  ${DATETIME_OF_EVENT_DROPDOWN}
     ${Date_Time}  GET VALUE  ${DATETIME_OF_EVENT_LABEL}
     LOG TO CONSOLE  Selected Date and Time Of Event =${Date_Time}
@@ -887,7 +907,9 @@ Add Vehicle Response Form
     input text   ${VEHICLE_OWNER}   Automation Owner ${Current_Time}
     input text   ${VEHICLE_DESCRIPTION}   Automation Description ${Current_Time}
     sleep  2
-    Browse File And Upload
+    ${fileuploaded}     run keyword and return status  Browse File And Upload
+#    Run Keyword If    ${fileuploaded} == False   click element  ${VEHICLE_CLOSE_BUTTON}
+#    Run Keyword If    ${fileuploaded} == False   FAIL   File upload failed in vehicle response form hence failing this testcase
     wait until page contains element  ${VEHICLE_CLOSE_BUTTON}  10   Close button not in Response form
     click element  ${VEHICLE_SUBMIT_BUTTON}
     wait until page contains  ${RESPONSE_FORM_ADDED_TOAST_MESSAGE}   15  Failed to show "Response Form Vehicle Form added successfully"
@@ -923,6 +945,7 @@ Add Vehicle Response Form
     click element  ${COLUMNS_VEHICLE_OWNER_CHECKBOX}
     sleep  1
     run keyword and continue on failure     element attribute value should be  ${VEHICLE_DESCRIPTION_COLUMN}  title   Automation Description ${Current_Time}
+    Run Keyword If    '${fileuploaded}' == 'False'    Fail    File upload failed or timed out but vehicle response added successfully
 
 Go To Tasks Page In Event Detail Page
     wait until element is visible  ${EVENT_TASKS_MODULE}  10  Tasks page is not shown
@@ -967,7 +990,10 @@ Add New Task
     wait until page contains element  ${TASK_INSTRUCTIONS_TEXTBOX}  10   Instructions textbox is not shown
     input text  ${TASK_INSTRUCTIONS_TEXTBOX}  This is automated instructions added at ${Current_Time}
     run keyword and ignore error   Link Event To Task
-    run keyword if   '${add_attachment}'=='yes'  browse file and upload
+#    run keyword if   '${add_attachment}'=='yes'  browse file and upload
+    ${fileuploaded}     run keyword if   '${add_attachment}'=='yes'  browse file and upload
+#    Run Keyword If    ${fileuploaded} == False   click element  ${VEHICLE_CLOSE_BUTTON}
+#    Run Keyword If    ${fileuploaded} == False   FAIL   File upload failed in vehicle response form hence failing this testcase
     wait until page contains element  ${TASK_SLIDEOUT_CLOSE_BUTTON}  5  Close button not shown in Add task slideout
     wait until page contains element  ${TASK_SLIDEOUT_SAVE_BUTTON}  5  Save button not shown in Add task slideout
     click element  ${TASK_SLIDEOUT_SAVE_BUTTON}
@@ -1013,20 +1039,21 @@ Add New Task
     run keyword and continue on failure  element text should be  ${TASK_PREVIEW_PAGE_TASK_STATUS}    Pending
     ${Formatted_Created_Date_Selected}=   Convert Date	   ${Created_date}    result_format=%d/%m/%Y - %H:%M  date_format=%d/%m/%Y %H:%M
     run keyword and continue on failure  element text should be  ${TASK_PREVIEW_PAGE_CREATED_DATETIME}    ${Formatted_Created_Date_Selected}
-    run keyword if   '${add_attachment}'=='yes'  wait until page contains element  ${TASK_PREVIEW_PAGE_DOWNLOAD_ICON}  10  Attachment download icon not present in page
-    run keyword if   '${add_attachment}'=='yes'  scroll element into view  ${TASK_PREVIEW_PAGE_DOWNLOAD_ICON}
-    run keyword if   '${add_attachment}'=='no'  scroll element into view  ${TASK_PREVIEW_PAGE_LINKED_EVENTS}
+    run keyword if   '${add_attachment}'=='yes' and '${fileuploaded}'=='True'  wait until page contains element  ${TASK_PREVIEW_PAGE_DOWNLOAD_ICON}  10  Attachment download icon not present in page
+    run keyword if   '${add_attachment}'=='yes' and '${fileuploaded}'=='True'  scroll element into view  ${TASK_PREVIEW_PAGE_DOWNLOAD_ICON}
+    scroll element into view  ${TASK_PREVIEW_PAGE_LINKED_EVENTS}
     sleep  1
     ${Formatted_Due_Date_Selected}=   Convert Date	   ${Due_Date_Selected}    result_format=%d/%m/%Y - %H:%M  date_format=%d/%m/%Y %H:%M
     run keyword and continue on failure  element text should be  ${TASK_PREVIEW_PAGE_DUE_DATETIME}    ${Formatted_Due_Date_Selected}
     ${actual_text}=    Get Text   ${TASK_PREVIEW_PAGE_INSTRUCTION}
     run keyword and continue on failure  Should Be Equal As Strings    ${actual_text.strip()}    This is automated instructions added at ${Current_Time}
     run keyword and continue on failure  wait until page contains element  ${TASK_PREVIEW_PAGE_LINKED_EVENTS}  5  Linked event not shown in task preview slide
-    run keyword if   '${add_attachment}'=='yes'  run keyword and continue on failure  wait until page contains element  ${TASK_PREVIEW_PAGE_IMAGE_THUMBNAIL}  5  Attachment thumbnail not shown in task preview slide
+    run keyword if   '${add_attachment}'=='yes' and '${fileuploaded}'=='True'   run keyword and continue on failure  wait until page contains element  ${TASK_PREVIEW_PAGE_IMAGE_THUMBNAIL}  5  Attachment thumbnail not shown in task preview slide
     run keyword and continue on failure  wait until page contains element  ${TASK_PREVIEW_PAGE_UPDATE_TASK_BUTTON}  5  Update button not shown in task preview slide
-    run keyword if   '${add_attachment}'=='yes'  run keyword and continue on failure  wait until page contains element  ${TASK_PREVIEW_PAGE_ATTACHMENT_NAME}  5  Attachment name not shown in task preview slide
-    run keyword if   '${add_attachment}'=='yes'  run keyword and continue on failure  wait until page contains element  ${TASK_PREVIEW_PAGE_DOWNLOAD_ICON}  5  Download icon not shown in task preview slide
+    run keyword if   '${add_attachment}'=='yes' and '${fileuploaded}'=='True'   run keyword and continue on failure  wait until page contains element  ${TASK_PREVIEW_PAGE_ATTACHMENT_NAME}  5  Attachment name not shown in task preview slide
+    run keyword if   '${add_attachment}'=='yes' and '${fileuploaded}'=='True'   run keyword and continue on failure  wait until page contains element  ${TASK_PREVIEW_PAGE_DOWNLOAD_ICON}  5  Download icon not shown in task preview slide
     run keyword and continue on failure  click element  ${TASK_PREVIEW_PAGE_CLOSE_BUTTON}
+    [Return]  ${fileuploaded}
 
 Link Event To Task
     scroll element into view  ${TASK_LINK_EVENTS}

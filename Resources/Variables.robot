@@ -111,13 +111,13 @@ ${LOCATION_STEP_TITLE}        xpath=//button[@class="workflow-step-title" and te
 ${LOCATION_STEP_COUNT}        xpath=//span[@class="workflow-stage-mandatory" and text()='0 of 1']
 ${CATEGORISATION_GROUP_TITLE}  xpath=//h2[@class="question-group-title" and text()='Categorisation']
 ${CATEGORY_LABEL}     xpath=//label[text()='Category']
-${CATEGORY_DROPDOWN}  xpath=//input[@id='qincident-category_0_3f4ae840-97a1-4126-9038-9fdecc7789f2_dummy']
+${CATEGORY_DROPDOWN}  xpath=//input[contains(@id,'qincident-category')]
 ${SUBCATEGORY_LABEL}     xpath=//label[text()='Sub-Category']
-${SUBCATEGORY_DROPDOWN}  xpath=//input[@id='qincident-outcome_0_e27f3f64-3e56-4a2b-9c06-48b80590c8d7_dummy']
+${SUBCATEGORY_DROPDOWN}  xpath=//input[contains(@id,'qincident-outcome')]
 ${TYPE_LABEL}     xpath=//label[text()='Type']
 ${DATETIME_GROUP_TITLE}  xpath=//h2[@class="question-group-title" and text()='Date / Time']
 ${DATETIME_OF_EVENT_LABEL}     xpath=//*[@label="Date and time of the event"]//input
-${DATETIME_OF_EVENT_DROPDOWN}     xpath=//input[@id='qtime-incident_0_bc9efe3f-3500-43c9-86d8-ac905e69d8d5']
+${DATETIME_OF_EVENT_DROPDOWN}     xpath=//input[contains(@id,'qtime-incident')]
 ${REPORTED_BY_TITLE}  xpath=//h2[@class="question-group-title" and text()='Reported By']
 ${LOGGED_BY_LABEL}     xpath=//label[text()='Logged by']
 ${WHO_IS_REPORTER_LABEL}     xpath=//label[text()='Who is the reporter?']
@@ -148,6 +148,8 @@ ${FULL_SCREEN_ICON}  xpath=//zd-toolbar-button[@title='Full Screen']
 ${CHOOSE_LOCATION_OPTION}  xpath=//li[text()='Choose location']
 ${LOCATE_ME_OPTION}  xpath=//li[text()='Locate Me']
 ${MY_CURRENT_LOCATION_OPTION}  xpath=//*[text()='My Current Location']
+${SEARCH_LOCATION}  id=txt-location-search
+${PREVIOUSLY_REPORTED_LOCATIONS}  xpath=//ul[@id="existing-places-results"]/li
 ${MY_CURRENT_LOCATION_NAME}  id=txt-new-location-name
 ${CLEAR_MY_CURRENT_LOCATION}  id=location-search-clear
 ${ADDRESS_LINE1}  id=txt-new-location-address-line-1
@@ -157,6 +159,7 @@ ${CITY}  id=txt-new-location-city
 ${POSTCODE}  id=txt-new-location-postcode
 ${COUNTRY}  xpath=//span[text()='Country']
 ${REGION}  xpath=//span[text()='Region']
+${AREA}  xpath=//span[text()='Area']
 ${LATITUDE}  id=txt-new-location-latitude
 ${LONGITUDE}  id=txt-new-location-longitude
 ${NEW_LOCATION_OPTION}  xpath=//li[text()='New location']
@@ -388,6 +391,7 @@ ${VEHICLE_UPLOAD_BUTTON}         xpath=//button[text()='Upload']
 ${VEHICLE_FILE_NAME}             xpath=//input[@placeholder="File Name"]
 ${VEHICLE_FILE_CLOSE}            xpath=//i[@class="mat-tooltip-trigger fal fa-times"]
 ${VEHICLE_FILE_UPLOAD_PROGRESS_BAR}   xpath=//*[@role="progressbar"]
+${VEHICLE_FILE_UPLOAD_CANCEL}   id=file-upload-canel-btn
 ${VEHICLE_FILE_UPLOAD_SUCCESS}   xpath=//h3[contains(text(),' File successfully added ')]
 ${VEHICLE_FILE_UPLOAD_CLOSE}   xpath=//button/span/i[@class="fal fa-times ng-star-inserted"]
 ${VEHICLE_SUBMIT_BUTTON}         xpath=//button/span[text()=' Submit ']

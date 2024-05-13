@@ -225,6 +225,19 @@ Browse File And Upload
     sleep  1
     click element  ${VEHICLE_UPLOAD_BUTTON}
     sleep  20
-    wait until page does not contain element  ${VEHICLE_FILE_UPLOAD_PROGRESS_BAR}   40  File is still uploading after
-    run keyword and continue on failure  wait until element is visible  ${VEHICLE_FILE_UPLOAD_SUCCESS}  10   File upload success message not shown not shown
+   ${wait_result}   run keyword and return status   wait until page does not contain element  ${VEHICLE_FILE_UPLOAD_PROGRESS_BAR}   60  File is still uploading after 80 seconds
+    run keyword and continue on failure   wait until page does not contain element  ${VEHICLE_FILE_UPLOAD_PROGRESS_BAR}   2  File is still uploading after 80 seconds
+    Run Keyword If    '${wait_result}' == 'False'    Cancel Uploading Media
+    Run Keyword If    '${wait_result}' == 'True'   Verify File Upload Toast Message
+    [Return]   ${wait_result}
+
+Verify File Upload Toast Message
+    run keyword and continue on failure  wait until element is visible  ${VEHICLE_FILE_UPLOAD_SUCCESS}  15  File upload success message not shown not shown
     click element  ${VEHICLE_FILE_UPLOAD_CLOSE}
+
+Cancel Uploading Media
+     Wait Until Page Contains Element    ${VEHICLE_FILE_UPLOAD_CANCEL}  5  Upload cancel button is not shown
+     @{results}    Get Webelements    ${VEHICLE_FILE_UPLOAD_CANCEL}
+     ${last_element}    Set Variable    ${results[-1]}    # Get the last element
+     Click Element    ${last_element}
+     click element  ${VEHICLE_FILE_UPLOAD_CLOSE}
