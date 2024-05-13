@@ -59,8 +59,8 @@ Edit Added Dashboard Page
     element should contain  ${DASHBOARD_SLIDEOUT_TITLE}  ${Created_DashboardPage_Name}
 
 Delete Dashboard Page
-    ${status}  run keyword and return status  wait until element is visible  //*[text()='${Created_DashboardPage_Name}']/parent::div/span/button  5
-    run keyword if    '${status}'=='False'       Reload Page And Allow Location Access
+    ${status}  run keyword and return status  wait until element is visible  ${DASHBOARD_CLOSE_BUTTON}  1
+    run keyword if    '${status}'=='True'       click element  ${DASHBOARD_CLOSE_BUTTON}
     wait until element is visible  //*[text()='${Created_DashboardPage_Name}']/parent::div/span/button  5  Dashboard doesnot conatian page with name '${Created_DashboardPage_Name}'
     click element  //*[text()='${Created_DashboardPage_Name}']/parent::div/span/button
     wait until element is visible  ${DASHBOARD_DELETE_PAGE_OPTION}  5  Delete option is not shown

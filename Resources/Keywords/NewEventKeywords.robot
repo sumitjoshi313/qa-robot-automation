@@ -83,7 +83,10 @@ Select Event Type
 
 Verify Alarm Outcome Types
     Wait Until Element Is Visible    ${SUBCATEGORY_DROPDOWN}  30   Category dropdown is not shown in Add new event Page
+    capture page screenshot
     click element  ${SUBCATEGORY_DROPDOWN}
+    sleep  2
+    capture page screenshot
     wait until element is visible  //div[@class='zd-select-option' and contains(text(),'Alarm')]
     ${elements}    Get WebElements     //div[@class='zd-select-option' and contains(text(),'Alarm')]
     ${actual_options}=    Create List
@@ -1053,6 +1056,7 @@ Add New Task
     run keyword if   '${add_attachment}'=='yes' and '${fileuploaded}'=='True'   run keyword and continue on failure  wait until page contains element  ${TASK_PREVIEW_PAGE_ATTACHMENT_NAME}  5  Attachment name not shown in task preview slide
     run keyword if   '${add_attachment}'=='yes' and '${fileuploaded}'=='True'   run keyword and continue on failure  wait until page contains element  ${TASK_PREVIEW_PAGE_DOWNLOAD_ICON}  5  Download icon not shown in task preview slide
     run keyword and continue on failure  click element  ${TASK_PREVIEW_PAGE_CLOSE_BUTTON}
+    capture page screenshot
     [Return]  ${fileuploaded}
 
 Link Event To Task
@@ -1067,7 +1071,7 @@ Link Event To Task
     press keys    None     ESC
     capture page screenshot
 
-Click On Update Task Button
+Update Task And Verify Data
     wait until element is visible   ${COLUMNS_TASK_REFERENCE_CHECKBOX}  5  Task reference is not shown
     click element  ${COLUMNS_TASK_REFERENCE_CHECKBOX}
     wait until element is visible   ${TASK_PREVIEW_PAGE_UPDATE_TASK_BUTTON}  5  Update Task button is not shown
@@ -1085,6 +1089,14 @@ Click On Update Task Button
     wait until element is visible   ${TASK_PREVIEW_PAGE_CLOSE_BUTTON}  5
     click element  ${TASK_PREVIEW_PAGE_CLOSE_BUTTON}
     sleep  5
+    click element  ${COLUMNS_TASK_TITLE_CHECKBOX}
+    sleep  0.5
+    click element  ${COLUMNS_TASK_TYPE_CHECKBOX}
+    sleep  0.5
+    click element  ${COLUMNS_ASSIGNED_TO_CHECKBOX}
+    sleep  0.5
+    click element  ${COLUMNS_CREATED_BY_CHECKBOX}
+    sleep  0.5
     run keyword and continue on failure     element attribute value should be  ${TASK_STATUS_COLUMN}  title   Complete
     wait until element is visible   ${COLUMNS_TASK_REFERENCE_CHECKBOX}  5  Task reference is not shown
     click element  ${COLUMNS_TASK_REFERENCE_CHECKBOX}
