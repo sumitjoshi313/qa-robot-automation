@@ -199,10 +199,8 @@ Verify Confirmation Popup And Select Proceed Option
 Verify Toast Message for Event Created Successfull
     sleep  3
     run keyword and continue on failure  wait until page contains  has been submitted   20   Toast message not shown after submitting event creation
-    capture page screenshot
 
 Verify Toast Message for Event Cost Linked Successfull
-    sleep  3
     run keyword and continue on failure  wait until page contains  Event cost linked successfully  20   Toast message not shown after linking event cost
     capture page screenshot
 
