@@ -147,6 +147,7 @@ Add A Global Incident Filter In Dashboard Page
     run keyword if    '${status}'=='False'       Reload Page And Allow Location Access
     wait until element is visible  id=add-query  20  Query Builder option not shown after waiting for 20 secs
     click element     id=add-query
+    wait until element is visible  id=query-name  15  Failed to load query builder form in 15 secs
     element should contain   xpath=//*[@class="slide-out-form-title"]/h2/span    Query Builder
     wait until element is visible  id=query-name  15
     Input Text    id=query-name    ${Name}
@@ -187,6 +188,7 @@ Verify Added Filter In Query Builder
     run keyword if    '${status}'=='False'       Reload Page And Allow Location Access
     wait until element is visible  id=add-query  20  Query Builder option not shown after waiting for 20 secs
     click element     id=add-query
+    wait until element is visible  id=query-name  15  Failed to load query builder form in 15 secs
     element should contain   xpath=//*[@class="slide-out-form-title"]/h2/span    Query Builder
     wait until element is visible  id=query-name  5
     click element  //input[@placeholder="Select saved filter"]
@@ -218,6 +220,7 @@ Add A Query Builder To Filter Event Reference
     run keyword if    '${status}'=='False'       Reload Page And Allow Location Access
     wait until element is visible  id=add-query  20  Query Builder option not shown after waiting for 20 secs
     click element     id=add-query
+    wait until element is visible  id=query-name  15  Failed to load query builder form in 15 secs
     element should contain   xpath=//*[@class="slide-out-form-title"]/h2/span    Query Builder
     wait until element is visible  id=query-name  5
     Input Text    id=query-name    ${Name}
