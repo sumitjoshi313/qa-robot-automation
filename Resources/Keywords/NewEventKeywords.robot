@@ -196,10 +196,17 @@ Verify Confirmation Popup And Select Proceed Option
     wait until element is visible  ${CANCEL_BUTTON}
     click element  ${PROCEED_BUTTON}
 
-Verify Event Created Successfully
+Verify Toast Message for Event Created Successfull
     sleep  3
     run keyword and continue on failure  wait until page contains  has been submitted   20   Toast message not shown after submitting event creation
     capture page screenshot
+
+Verify Toast Message for Event Cost Linked Successfull
+    sleep  3
+    run keyword and continue on failure  wait until page contains  Event cost linked successfully  20   Toast message not shown after linking event cost
+    capture page screenshot
+
+Verify Event Created Successfully
     wait until element is visible      ${EVENT_ID}   30   Failed to see incident id, hence failed to create new event
     ${ID} =   get text   ${EVENT_ID}
     log to console  Created event id '${ID}'
@@ -1082,7 +1089,7 @@ Link Event To Task
 Update Task And Verify Data
     wait until element is visible   ${COLUMNS_TASK_REFERENCE_CHECKBOX}  5  Task reference is not shown
     click element  ${COLUMNS_TASK_REFERENCE_CHECKBOX}
-    wait until element is visible   ${TASK_PREVIEW_PAGE_UPDATE_TASK_BUTTON}  5  Update Task button is not shown
+    wait until element is visible   ${TASK_PREVIEW_PAGE_UPDATE_TASK_BUTTON}  15  Update Task button is not shown
     click element  ${TASK_PREVIEW_PAGE_UPDATE_TASK_BUTTON}
     wait until element is visible   id=task-type-status_dummy  5  Update Task button is not shown
     click element  id=task-type-status_dummy

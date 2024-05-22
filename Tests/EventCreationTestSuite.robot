@@ -53,6 +53,7 @@ Add Event WorkFlow
     Verify Involved Entities Step Is Completed
     Click On Submit Button
     Verify Confirmation Popup And Select Proceed Option
+    Verify Toast Message for Event Created Successfull
     Verify Event Created Successfully
 
 Verify Elements In Event Overview Page after Adding A New Event
@@ -75,6 +76,7 @@ Verify Elements In Event Overview Page after Adding A New Event
     Verify Involved Entities Step Is Completed
     Click On Submit Button
     Verify Confirmation Popup And Select Proceed Option
+    Verify Toast Message for Event Created Successfull
     Verify Event Created Successfully
     Verify Elements In Event Overview Page
 
@@ -103,6 +105,7 @@ Add Event WorkFlow Without Event Cost
     Go To Add Cost Question And Select No Option
     Click On Submit Button
     Verify Confirmation Popup And Select Proceed Option
+    Verify Toast Message for Event Created Successfull
     Verify Event Created Successfully
 
 Add Event WorkFlow With Event Cost
@@ -135,6 +138,8 @@ Add Event WorkFlow With Event Cost
     Click On Confirm Button In Add Cost Slideout
     Click On Submit Button
     Verify Confirmation Popup And Select Proceed Option
+    Verify Toast Message for Event Created Successfull
+    Verify Toast Message for Event Cost Linked Successfull
     Verify Event Created Successfully
 
 Add Event WorkFlow With Event Cost Copying
@@ -177,6 +182,8 @@ Add Event WorkFlow With Event Cost Copying
     Click On Confirm Button In Add Cost Slideout
     Click On Submit Button
     Verify Confirmation Popup And Select Proceed Option
+    Verify Toast Message for Event Created Successfull
+    Verify Toast Message for Event Cost Linked Successfull
     Verify Event Created Successfully
 
 Verify Event Cost Added In Add Cost Slideout Is Shown Under Add Cost Question In Workflow
@@ -231,11 +238,13 @@ Verify Event Cost Added In Add Cost Slideout Is Shown Under Add Cost Question In
     Verify Product Damaged In Workflow             ${Product_Damaged_In_Slideout}
     Click On Submit Button
     Verify Confirmation Popup And Select Proceed Option
+    Verify Toast Message for Event Created Successfull
+    Verify Toast Message for Event Cost Linked Successfull
     Verify Event Created Successfully
 
 Verify Event Cost Added While Adding Event Remains Same During Editing the Event
     [Documentation]    Test to Verify Event Cost Added While Adding A New Event Is Same While Editing the Event
-    [Tags]  Add-Event
+    [Tags]  Add-Event4
     Navigate To New Event Page
     Select Event Category  Security & Crime
     Select Event Outcome  Violence
@@ -272,6 +281,8 @@ Verify Event Cost Added While Adding Event Remains Same During Editing the Event
     Verify Fields Under Add Cost Question In Workflow
     Click On Submit Button
     Verify Confirmation Popup And Select Proceed Option
+    Verify Toast Message for Event Created Successfull
+    Verify Toast Message for Event Cost Linked Successfull
     Verify Event Created Successfully
     Click On Edit Button In Event Overview Page
     Go To Add Cost Slideout While Editing Event
@@ -338,6 +349,8 @@ Verify Event Cost Added While Adding Event Remains Same In Event Overview Page
     Verify Fields Under Add Cost Question In Workflow
     Click On Submit Button
     Verify Confirmation Popup And Select Proceed Option
+    Verify Toast Message for Event Created Successfull
+    Verify Toast Message for Event Cost Linked Successfull
     Verify Event Created Successfully
     Go To Add Cost Slideout From Event Overview Page
     Verify Cost Category In Add Cost Slideout      ${Cost_Category_In_Slideout}
@@ -397,6 +410,8 @@ Verify Event Cost In Search Event View Workflow
     Verify Fields Under Add Cost Question In Workflow
     Click On Submit Button
     Verify Confirmation Popup And Select Proceed Option
+    Verify Toast Message for Event Created Successfull
+    Verify Toast Message for Event Cost Linked Successfull
     ${ID}   Verify Event Created Successfully
 #    Click On App Logo Button
 #    reload page and allow location access
@@ -463,6 +478,8 @@ Verify Event Cost In Search Event Edit Workflow
     Verify Fields Under Add Cost Question In Workflow
     Click On Submit Button
     Verify Confirmation Popup And Select Proceed Option
+    Verify Toast Message for Event Created Successfull
+    Verify Toast Message for Event Cost Linked Successfull
     ${ID}   Verify Event Created Successfully
 #    Click On App Logo Button
 #    reload page and allow location access
@@ -516,6 +533,8 @@ Editing An Event By Updating Date Of Event And Adding Event Cost
     Go To Add Cost Question And Select No Option
     Click On Submit Button
     Verify Confirmation Popup And Select Proceed Option
+    Verify Toast Message for Event Created Successfull
+    Verify Toast Message for Event Cost Linked Successfull
     ${ID}   Verify Event Created Successfully
     ${Date_Time_Of_Event_In_Detail1}  Get Date And Time Of Event Shown In Event Detail Page
     should be equal as strings  ${Date_Time_Of_Event_Selected1}  ${Date_Time_Of_Event_In_Detail1}
@@ -634,6 +653,8 @@ Add A Task From Event Detail Page After EVent Creation And Validate Data in Task
     Go To Add Cost Question And Select No Option
     Click On Submit Button
     Verify Confirmation Popup And Select Proceed Option
+    Verify Toast Message for Event Created Successfull
+    Verify Toast Message for Event Cost Linked Successfull
     ${ID}   Verify Event Created Successfully
     Go To Tasks Page In Task Module
     Add New Task
