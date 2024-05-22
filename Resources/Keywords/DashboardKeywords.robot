@@ -148,13 +148,20 @@ Add A Global Incident Filter In Dashboard Page
     wait until element is visible  id=add-query  20  Query Builder option not shown after waiting for 20 secs
     click element     id=add-query
     element should contain   xpath=//*[@class="slide-out-form-title"]/h2/span    Query Builder
-    wait until element is visible  id=query-name  5
+    wait until element is visible  id=query-name  15
     Input Text    id=query-name    ${Name}
     wait until element is visible   xpath=//input[@placeholder="Please select"]
     click element     xpath=//input[@placeholder="Please select"]
     click element     xpath=//*[@class="zd-select-option" and contains(text(),'Or')]
     click element     xpath=//*[text()=' + Group ']
     click element     xpath=//li/query-builder//button[text()=' + Filter ']
+    scroll element into view  xpath=//*[@name="queryBuilderValueField"]//input[@placeholder="Please select"]
+    click element     xpath=//*[@name="queryBuilderValueField"]//input[@placeholder="Please select"]
+    click element     xpath=//input[@placeholder="Search"]
+    ${value}  get text   xpath=//*[@class="zd-select-option"]
+    input text  xpath=//input[@placeholder="Search"]  ${value}
+    wait until element is visible     xpath=//*[@class="zd-select-option"]  5
+    click element     xpath=//*[@class="zd-select-option"]
     scroll element into view  xpath=//*[@name="queryBuilderValueDropdown"]//input[@placeholder="Please select"]
     click element     xpath=//*[@name="queryBuilderValueDropdown"]//input[@placeholder="Please select"]
     click element     xpath=//input[@placeholder="Search"]
@@ -219,8 +226,8 @@ Add A Query Builder To Filter Event Reference
     click element     xpath=//*[@class="zd-select-option" and contains(text(),'Or')]
     click element     xpath=//*[text()=' + Group ']
     click element     xpath=//li/query-builder//button[text()=' + Filter ']
-    scroll element into view  xpath=//*[@name="queryBuilderValueField"]//input[@placeholder="Select saved filter"]
-    click element     xpath=//*[@name="queryBuilderValueField"]//input[@placeholder="Select saved filter"]
+    scroll element into view  xpath=//*[@name="queryBuilderValueField"]//input[@placeholder="Please select"]
+    click element     xpath=//*[@name="queryBuilderValueField"]//input[@placeholder="Please select"]
     click element     xpath=//input[@placeholder="Search"]
     input text  xpath=//input[@placeholder="Search"]  Incident Reference
     sleep  2

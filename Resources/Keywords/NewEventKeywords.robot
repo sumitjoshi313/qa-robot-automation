@@ -221,7 +221,10 @@ Search Location
     capture page screenshot
 
 Select Locate Me Option
+    CLICK ELEMENT  ${LOCATE_ME_OPTION}
+    sleep  1
     ${locate_me}  run keyword and return status  CLICK ELEMENT  ${LOCATE_ME_OPTION}
+    sleep  2
     Run Keyword If    ${locate_me} == True   WAIT UNTIL ELEMENT IS VISIBLE  ${MY_LOCATION_CHIP}   10  My Location chip is not shown after clicking on Locate Me option for Lacation
     Run Keyword If    ${locate_me} == False  CLICK ELEMENT  ${MY_CURRENT_LOCATION_OPTION}
     ${Current_Time} =    Get Current Date   increment=00:00:00  result_format=%d_%H-%M-%S

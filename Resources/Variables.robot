@@ -1,10 +1,13 @@
 *** Variables ***
 # Credentials
 ${env}                    uat
-&{VALID_USERNAME}         uat=satish.kumar+694@zinc.systems     production=matt.loveday+ssanalyst@zinc.systems
-&{VALID_PASSWORD}         uat=584TuDqvDB&P$y                    production=v*9&h8qSvBM%0J
-&{LOGGED_IN_USERNAME}     uat=Satish Kumar                      production=Matt Loveday
-&{NEW_ASSIGNE}            uat=Vaishakh                          production=Chris
+#&{VALID_USERNAME}         uat=satish.kumar+694@zinc.systems     production=matt.loveday+ssanalyst@zinc.systems
+&{VALID_USERNAME}         uat=satish.kumar+694@zinc.systems     production=satish.kumar+702@zinc.systems
+&{VALID_PASSWORD}         uat=584TuDqvDB&P$y                    production=x4$F+FA+r3R4b7
+#&{VALID_PASSWORD}         uat=584TuDqvDB&P$y                    production=v*9&h8qSvBM%0J
+&{LOGGED_IN_USERNAME}     uat=Satish Kumar                      production=Satish Kumar
+#&{LOGGED_IN_USERNAME}     uat=Satish Kumar                      production=Matt Loveday
+&{NEW_ASSIGNE}            uat=Vaishakh                          production=Vaishakh
 #${VALID_USERNAME}         satish.kumar+658@zinc.systems
 #${VALID_PASSWORD}         &4Z4UjUB8M!
 ${INVALID_USERNAME}       satish.kumar+658@zinc.syst
