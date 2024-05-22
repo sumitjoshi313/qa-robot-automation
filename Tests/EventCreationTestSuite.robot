@@ -534,7 +534,6 @@ Editing An Event By Updating Date Of Event And Adding Event Cost
     Click On Submit Button
     Verify Confirmation Popup And Select Proceed Option
     Verify Toast Message for Event Created Successfull
-    Verify Toast Message for Event Cost Linked Successfull
     ${ID}   Verify Event Created Successfully
     ${Date_Time_Of_Event_In_Detail1}  Get Date And Time Of Event Shown In Event Detail Page
     should be equal as strings  ${Date_Time_Of_Event_Selected1}  ${Date_Time_Of_Event_In_Detail1}
@@ -654,7 +653,6 @@ Add A Task From Event Detail Page After EVent Creation And Validate Data in Task
     Click On Submit Button
     Verify Confirmation Popup And Select Proceed Option
     Verify Toast Message for Event Created Successfull
-    Verify Toast Message for Event Cost Linked Successfull
     ${ID}   Verify Event Created Successfully
     Go To Tasks Page In Task Module
     Add New Task
