@@ -111,6 +111,7 @@ Verify Save Button is shown
     wait until element is visible  ${SAVE_BUTTON}  5  Save button not visible after selecting the event type
 
 Verify Reporter Step Is Completed
+    scroll element into view  ${EVENT_HEADER}
     scroll element into view  ${REPORTER_STEP_TICKMARK}
     wait until element is visible  ${REPORTER_STEP_TICKMARK}
 
@@ -134,10 +135,12 @@ Go To Describe Specific Location And Answer
     input text  ${DESCRIBE_SPECIFIC_LOCATION_TEXTBOX}  ${Specified_Location}
 
 Verify Location Step Is Completed
+    scroll element into view  ${EVENT_HEADER}
     scroll element into view  ${LOCATION_STEP_TICKMARK}
     wait until element is visible  ${LOCATION_STEP_TICKMARK}
 
 Verify Detail Step Is Completed
+    scroll element into view  ${EVENT_HEADER}
     scroll element into view  ${DETAILS_STEP_TICKMARK}
     wait until element is visible  ${DETAILS_STEP_TICKMARK}
 
@@ -149,6 +152,7 @@ Verify Involved Entities Step Title Is Shown
 
 Go To Invoved Entities Step
     wait until element is visible  ${INVOLVED_ENTITIES_TITLE}  10
+    scroll element into view    ${EVENT_HEADER}
     scroll element into view    ${INVOLVED_ENTITIES_TITLE}
     click element  ${INVOLVED_ENTITIES_TITLE}
 
@@ -178,6 +182,7 @@ Go To Add Cost Question And Select No Option
     click element  ${COST_NO_OPTION}
 
 Verify Involved Entities Step Is Completed
+    scroll element into view  ${EVENT_HEADER}
     scroll element into view  ${INVOLVED_ENTITIES_STEP_TICKMARK}
     wait until element is visible  ${INVOLVED_ENTITIES_STEP_TICKMARK}
 
