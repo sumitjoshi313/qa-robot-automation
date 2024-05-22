@@ -29,7 +29,7 @@ Search For Event
         ${shown}  run keyword and return status   element should be visible   ${SEARCHED_RESULT}
         run keyword if    '${shown}'=='False'    press keys    None     ENTER
         run keyword if    '${i}'=='8'    reload page and allow location access
-        run keyword if    '${i}'=='8'    ${SEARCHED_ITEMS}
+        run keyword if    '${i}'=='8'    click element  ${SEARCHED_ITEMS}
         run keyword if    '${shown}'=='True'    exit for loop
         run keyword if    '${i}'=='9'    fail  Failed to display the searched item even after retrying multiple times
         sleep  2

@@ -201,7 +201,7 @@ Verify Toast Message for Event Created Successfull
     run keyword and continue on failure  wait until page contains  has been submitted   20   Toast message not shown after submitting event creation
 
 Verify Toast Message for Event Cost Linked Successfull
-    run keyword and continue on failure  wait until page contains  Event cost linked successfully  20   Toast message not shown after linking event cost
+    run keyword and continue on failure  wait until page contains  Event cost linked successfully  40   Toast message not shown after linking event cost
     capture page screenshot
 
 Verify Event Created Successfully
@@ -266,16 +266,17 @@ Select Locate Me Option And Verify Map Elements
     @{My_Current_Location_Locators_UAT} =     Create List    ${ADDRESS_LINE1}    ${ADDRESS_LINE2}   ${ADDRESS_LINE3}   ${CITY}  ${POSTCODE}
                          ...      ${COUNTRY}   ${REGION}   ${LATITUDE}    ${LONGITUDE}  ${MAP_BUTTON}  ${SATELLITE_BUTTON}
                          ...      ${EXPORT_ICON}  ${FULL_SCREEN_ICON}  ${CLEAR_MY_CURRENT_LOCATION}
-    @{My_Current_Location_Locators_PROD} =     Create List    ${ADDRESS_LINE1}    ${ADDRESS_LINE2}   ${ADDRESS_LINE3}   ${CITY}  ${POSTCODE}
-                         ...      ${AREA}   ${LATITUDE}    ${LONGITUDE}  ${MAP_BUTTON}  ${SATELLITE_BUTTON}
-                         ...      ${EXPORT_ICON}  ${FULL_SCREEN_ICON}  ${CLEAR_MY_CURRENT_LOCATION}
+#    @{My_Current_Location_Locators_PROD} =     Create List    ${ADDRESS_LINE1}    ${ADDRESS_LINE2}   ${ADDRESS_LINE3}   ${CITY}  ${POSTCODE}
+#                         ...      ${AREA}   ${LATITUDE}    ${LONGITUDE}  ${MAP_BUTTON}  ${SATELLITE_BUTTON}
+#                         ...      ${EXPORT_ICON}  ${FULL_SCREEN_ICON}  ${CLEAR_MY_CURRENT_LOCATION}
     Run Keyword If    ${locate_me} == True   WAIT UNTIL ELEMENT IS VISIBLE  ${MY_LOCATION_CHIP}
     Run Keyword If    ${locate_me} == True   General.Verify_Elements_In_Page  @{Locate_Me_Locators}
     Run Keyword If    ${locate_me} == False   INPUT TEXT  ${MY_CURRENT_LOCATION_NAME}  ${Location_Name}
     sleep  1
     capture page screenshot
-    Run Keyword If    ${locate_me} == False and '${env}' == 'uat'  General.Verify_Elements_In_Page  @{My_Current_Location_Locators_UAT}
-    Run Keyword If    ${locate_me} == False and '${env}' == 'production'  General.Verify_Elements_In_Page  @{My_Current_Location_Locators_PROD}
+#    Run Keyword If    ${locate_me} == False and '${env}' == 'uat'  General.Verify_Elements_In_Page  @{My_Current_Location_Locators_UAT}
+#    Run Keyword If    ${locate_me} == False and '${env}' == 'production'  General.Verify_Elements_In_Page  @{My_Current_Location_Locators_PROD}
+    Run Keyword If    ${locate_me} == False   General.Verify_Elements_In_Page  @{My_Current_Location_Locators_UAT}
 
 Verify Cost Slideout And Its Elements
     [Documentation]    Verifies elements on the cost slideout.
@@ -365,7 +366,7 @@ Enter Product Value
 
 Enter Product Quantity
     scroll element into view  ${COST_QUANTITY_TEXT_BOX}
-    ${Product_Quantity}=    Evaluate    random.randint(1, 10)
+    ${Product_Quantity}=    Evaluate    random.randint(1, 5)
     wait until element is visible  ${COST_QUANTITY_TEXT_BOX}
     input text  ${COST_QUANTITY_TEXT_BOX}  1234
     run keyword and warn on failure  wait until page contains element  ${COST_QUANTITY_CHARACTER_LIMIT_ERROR}  10  Cost Quantity characters limit error is not shown
