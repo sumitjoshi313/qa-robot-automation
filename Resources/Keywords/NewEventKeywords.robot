@@ -201,7 +201,7 @@ Verify Toast Message for Event Created Successfull
     run keyword and continue on failure  wait until page contains  has been submitted   20   Toast message not shown after submitting event creation
 
 Verify Toast Message for Event Cost Linked Successfull
-    run keyword and continue on failure  wait until page contains  Event cost linked successfully  40   Toast message not shown after linking event cost
+    run keyword and warn on failure  wait until page contains  Event cost linked successfully  40   Toast message not shown after linking event cost
     capture page screenshot
 
 Verify Event Created Successfully

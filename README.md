@@ -17,7 +17,7 @@ Clone this repository:
 
 Navigate to the project directory
 
-cd Analyst_FE_Automation
+[//]: # (cd Analyst_FE_Automation)
 
 chmod +x RunTests.sh
 sh ./RunTests.sh
