@@ -225,6 +225,7 @@ Select Locate Me Option In Map
 
 Search Location
     click element  ${SEARCH_LOCATION}
+    wait until element is visible  ${SEARCH_LOCATION}   5
     input text  ${SEARCH_LOCATION}  Automated
     wait until element is visible  ${PREVIOUSLY_REPORTED_LOCATIONS}  5  No previously reported locations with 'Automated' name
     click element  ${PREVIOUSLY_REPORTED_LOCATIONS}
@@ -880,6 +881,7 @@ Assign User To The Event
     click element  ${CHANGE_OWNER_SLIDEOUT_SAVE_BUTTON}
     wait until page contains  ${CHANGE_OWNER_ERROR_TOAST_MESSAGE}  5  Failed to show "Please select another staff member"
     click element  ${CHANGE_OWNER_PLEASE_SELECT_DROPDOWN}
+    wait until element is visible  ${CHANGE_OWNER_SEARCH_BOX}  5
     Run Keyword If    '${assigned}' == '${LOGGED_IN_USERNAME.${env}}'    input text  ${CHANGE_OWNER_SEARCH_BOX}  ${NEW_ASSIGNE.${env}}
     ...    ELSE    input text  ${CHANGE_OWNER_SEARCH_BOX}  ${LOGGED_IN_USERNAME.${env}}
     sleep  3
@@ -992,6 +994,7 @@ Add New Task
     wait until page contains element  ${TASK_ASSIGNED_TO_LABEL}  5  Assigned To label is not shown
     wait until page contains element  ${TASK_ASSIGNED_TO_FIELD}  5  Assigned To label is not shown
     click element  ${TASK_ASSIGNED_TO_FIELD}
+    wait until element is visible  ${TASK_ASSIGNED_TO_SEARCH_BOX}  5  Search box is not shown
     input text  ${TASK_ASSIGNED_TO_SEARCH_BOX}  ${LOGGED_IN_USERNAME.${env}}
     wait until element is visible  ${TASK_ASSIGNED_TO_SEARCHED_RESULT}  5
     click element  ${TASK_ASSIGNED_TO_SEARCHED_RESULT}
@@ -1006,7 +1009,11 @@ Add New Task
     wait until page contains element  ${TASK_INSTRUCTIONS_LABEL}  10  Instructions label is not shown
     wait until page contains element  ${TASK_INSTRUCTIONS_TEXTBOX}  10   Instructions textbox is not shown
     input text  ${TASK_INSTRUCTIONS_TEXTBOX}  This is automated instructions added at ${Current_Time}
-    run keyword and ignore error   Link Event To Task
+    run keyword and continue on failure  Link Event To Task
+    sleep  1
+    press keys    None     ESC
+    press keys    None     ESC
+    capture page screenshot
 #    run keyword if   '${add_attachment}'=='yes'  browse file and upload
     ${fileuploaded}     run keyword if   '${add_attachment}'=='yes'  browse file and upload
 #    Run Keyword If    ${fileuploaded} == False   click element  ${VEHICLE_CLOSE_BUTTON}
@@ -1017,6 +1024,7 @@ Add New Task
     wait until page contains  has been added successfully  15   Toast message is not shown
     ${Created_date} =    Get Current Date    result_format=%d/%m/%Y %H:%M
     CAPTURE PAGE SCREENSHOT
+    run keyword and ignore error  reload page and allow location access
     wait until element is visible  ${TASK_TITLE_COLUMN}   30  Vehicle widget is not shown
     click element  ${LIST_WIDGET_COLUMNS_OPTION}
     sleep  2
@@ -1058,7 +1066,9 @@ Add New Task
     run keyword and continue on failure  element text should be  ${TASK_PREVIEW_PAGE_CREATED_DATETIME}    ${Formatted_Created_Date_Selected}
     run keyword if   '${add_attachment}'=='yes' and '${fileuploaded}'=='True'  wait until page contains element  ${TASK_PREVIEW_PAGE_DOWNLOAD_ICON}  10  Attachment download icon not present in page
     run keyword if   '${add_attachment}'=='yes' and '${fileuploaded}'=='True'  scroll element into view  ${TASK_PREVIEW_PAGE_DOWNLOAD_ICON}
-    scroll element into view  ${TASK_PREVIEW_PAGE_LINKED_EVENTS}
+    run keyword and ignore error  scroll element into view  ${TASK_PREVIEW_PAGE_INSTRUCTION}
+    run keyword and ignore error  scroll element into view  ${TASK_PREVIEW_PAGE_LINKED_EVENTS}
+    run keyword and ignore error  scroll element into view  ${TASK_PREVIEW_PAGE_DOWNLOAD_ICON}
     sleep  1
     ${Formatted_Due_Date_Selected}=   Convert Date	   ${Due_Date_Selected}    result_format=%d/%m/%Y - %H:%M  date_format=%d/%m/%Y %H:%M
     run keyword and continue on failure  element text should be  ${TASK_PREVIEW_PAGE_DUE_DATETIME}    ${Formatted_Due_Date_Selected}
@@ -1080,10 +1090,7 @@ Link Event To Task
     input text  ${TASK_SEARCH_LINK_EVENTS}  SEC
     sleep  2
     click element  ${TASK_SEARCHED_LINK_EVENT}
-    sleep  1
-    press keys    None     ESC
-    press keys    None     ESC
-    capture page screenshot
+
 
 Update Task And Verify Data
     wait until element is visible   ${COLUMNS_TASK_REFERENCE_CHECKBOX}  5  Task reference is not shown
@@ -1145,6 +1152,7 @@ Change The Event Status
     wait until page contains  ${CHANGE_STATUS_ERROR_TOAST_MESSAGE}  5  Failed to show "Please select another staff member"
     click element  ${CHANGE_STATUS_DROPDOWN}
     ${status}   Select_Any_Status_Except_Current
+    wait until element is visible   ${CHANGE_STATUS_SEARCH_BOX}   5
     input text  ${CHANGE_STATUS_SEARCH_BOX}  ${status}
     sleep  3
     wait until element is visible  ${UNSELECTED_STATUS_IN_DROPDOWN}  5
@@ -1173,6 +1181,7 @@ Change The Event Severity
     wait until page contains  ${CHANGE_SEVERITY_ERROR_TOAST_MESSAGE}  5  Failed to show "Please select another staff member"
     click element  ${CHANGE_SEVERITY_DROPDOWN}
     ${severity}   Select_Any_Severity_Except_Current
+    wait until element is visible  ${CHANGE_SEVERITY_SEARCH_BOX}  5
     input text  ${CHANGE_SEVERITY_SEARCH_BOX}  ${severity}
     sleep  3
     wait until element is visible  ${UNSELECTED_SEVERITY_IN_DROPDOWN}  5
@@ -1201,6 +1210,7 @@ Change The Event Priority
     wait until page contains  ${CHANGE_PRIORITY_ERROR_TOAST_MESSAGE}  5  Failed to show "Please select another staff member"
     click element  ${CHANGE_PRIORITY_DROPDOWN}
     ${priority}   Select_Any_Priority_Except_Current
+    wait until element is visible  ${CHANGE_PRIORITY_SEARCH_BOX}   5
     input text  ${CHANGE_PRIORITY_SEARCH_BOX}  ${priority}
     sleep  3
     wait until element is visible  ${UNSELECTED_PRIORITY_IN_DROPDOWN}  5
