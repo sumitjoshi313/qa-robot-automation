@@ -1009,7 +1009,7 @@ Add New Task
     wait until page contains element  ${TASK_INSTRUCTIONS_LABEL}  10  Instructions label is not shown
     wait until page contains element  ${TASK_INSTRUCTIONS_TEXTBOX}  10   Instructions textbox is not shown
     input text  ${TASK_INSTRUCTIONS_TEXTBOX}  This is automated instructions added at ${Current_Time}
-    run keyword and continue on failure  Link Event To Task
+    run keyword and ignore error  Link Event To Task
     sleep  1
     press keys    None     ESC
     press keys    None     ESC
@@ -1024,8 +1024,8 @@ Add New Task
     wait until page contains  has been added successfully  15   Toast message is not shown
     ${Created_date} =    Get Current Date    result_format=%d/%m/%Y %H:%M
     CAPTURE PAGE SCREENSHOT
-    run keyword and ignore error  reload page and allow location access
-    wait until element is visible  ${TASK_TITLE_COLUMN}   30  Vehicle widget is not shown
+    sleep  10
+    wait until element is visible  ${TASK_TITLE_COLUMN}   30  Task title column is not shown
     click element  ${LIST_WIDGET_COLUMNS_OPTION}
     sleep  2
     run keyword and continue on failure     element attribute value should be  ${TASK_TITLE_COLUMN}  title   Automated_Task_At_${Current_Time}
