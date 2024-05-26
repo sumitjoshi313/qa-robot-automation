@@ -14,7 +14,7 @@ ${INVALID_USERNAME}       satish.kumar+658@zinc.syst
 ${INVALID_PASSWORD}       fsfbD#zn@vP1C9Gl
 ${BROWSER}                chrome
 ${HEADLESS}               False
-
+${USE_PYGTK}              False      # used to import ScreenCapLibrary for recording testcases based on local run or jenkins run
 # URLs
 &{LOGIN_PAGE_URL}       uat=https://analystuat.staging.zinc.systems/#/auth/login            production=https://analyst.zinc.systems/#/auth/login
 &{DASHBOARD_PAGE_URL}   uat=https://analystuat.staging.zinc.systems/#/analyst/dashboard     production=https://analyst.zinc.systems/#/analyst/dashboard

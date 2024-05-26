@@ -8,7 +8,9 @@ Library           random
 Library  ../MyLibrary.py
 #Library  ../ScreenRecorder.py
 Library    Process
-Library    ScreenCapLibrary   screenshot_module=PyGTK
+Library    BuiltIn
+#Library    ScreenCapLibrary
+#Library    ScreenCapLibrary   screenshot_module=PyGTK    # PtGTK is used for jenkins as display is virtual
 Resource   ../Variables.robot
 Resource   LoginKeywords.robot
 
@@ -18,7 +20,7 @@ Open Browser And Navigate To Analyst Login Page
     ${option}=     run keyword    chrome_open  headless=${HEADLESS}
     ${path}=       run keyword    get_chromedriver_path
 #   ${path}  set variable  ${EXECDIR}/Resources/Driver/chromedriver
-    log to console  "====${path}"
+#    log to console  "====${path}"
     open browser    ${url}    ${BROWSER}  options=${option}  executable_path=${path}
     run keyword if    '${HEADLESS}'=='True'  Set Dummy Geolocation
     maximize browser window
@@ -249,6 +251,8 @@ Cancel Uploading Media
 
 
 Start Test Case Recording
+    Run Keyword If    '${USE_PYGTK}'=='True'    Import Library    ScreenCapLibrary    screenshot_module=PyGTK
+    ...    ELSE    Import Library    ScreenCapLibrary
     ${Current_Time} =    Get Current Date    result_format=%m_%d_%H_%M_%S
     ${recording_file} =    Set Variable    ${TEST NAME}_${Current_Time}
     run keyword and ignore error  start video recording   alias=None  name=${recording_file}  fps=None  size_percentage=0.8  embed=True  embed_width='800px'  monitor=0
