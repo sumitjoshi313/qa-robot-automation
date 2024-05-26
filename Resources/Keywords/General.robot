@@ -8,7 +8,7 @@ Library           random
 Library  ../MyLibrary.py
 #Library  ../ScreenRecorder.py
 Library    Process
-Library    ScreenCapLibrary   PyGTK
+Library    ScreenCapLibrary   screenshot_module=PyGTK
 Resource   ../Variables.robot
 Resource   LoginKeywords.robot
 
