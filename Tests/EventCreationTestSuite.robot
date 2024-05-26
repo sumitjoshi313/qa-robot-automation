@@ -8,6 +8,7 @@ Resource    ../Resources/Keywords/DashboardKeywords.robot
 
 Suite Setup      Open Browser And Login To Analyst App
 Test Setup       Go To Home Page
+Test Teardown    Stop Test Case Recording
 Suite Teardown   Close Browser
 
 *** Test Cases ***

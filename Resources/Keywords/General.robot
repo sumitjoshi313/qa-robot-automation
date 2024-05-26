@@ -6,6 +6,9 @@ Library  Selenium2Library
 Library  DateTime
 Library           random
 Library  ../MyLibrary.py
+#Library  ../ScreenRecorder.py
+Library    Process
+Library    ScreenCapLibrary
 Resource   ../Variables.robot
 Resource   LoginKeywords.robot
 
@@ -29,6 +32,7 @@ Set Dummy Geolocation  # This keyword is used to add geolocation manually to run
 Go To Home Page
     set selenium implicit wait  1
     press keys    None     ESC
+    Start Test Case Recording
     go to     ${DASHBOARD_PAGE_URL.${env}}
     ${status}=    run keyword and return status    element should be visible   ${DASHBOARD_CLOSE_BUTTON}
     run keyword if    '${status}'=='True'       Execute JavaScript    document.evaluate("//*[@id='btn-slide-out-close']", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.click()
@@ -38,6 +42,7 @@ Go To Home Page
     run keyword if    '${dstatus}'=='True'        Execute JavaScript    document.evaluate("//button[text()='Yes, Leave']", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.click()
     WAIT UNTIL ELEMENT IS VISIBLE  ${DASHBOARD_HEADER}  30  Failed to go to dashboard page after 30 secs
     set selenium implicit wait  5
+    capture page screenshot
 
 #Go To Home Page
 #    set selenium implicit wait  1
@@ -241,3 +246,19 @@ Cancel Uploading Media
      ${last_element}    Set Variable    ${results[-1]}    # Get the last element
      Click Element    ${last_element}
      click element  ${VEHICLE_FILE_UPLOAD_CLOSE}
+
+
+Start Test Case Recording
+    ${Current_Time} =    Get Current Date    result_format=%m_%d_%H_%M_%S
+    ${recording_file} =    Set Variable    ${TEST NAME}_${Current_Time}
+    run keyword and ignore error  start video recording   alias=None  name=${recording_file}  fps=None  size_percentage=0.8  embed=True  embed_width='800px'  monitor=0
+    ${recording_file}     set test variable     ${recording_file}
+
+Stop Test Case Recording
+    Sleep    2
+    run keyword and ignore error    Stop Video Recording
+    ${original_file} =    Set Variable    ${recording_file}
+    ${new_file} =    Set Variable    ${recording_file}_${test_status}
+    Move File    ${original_file}_1.webm    ./Test_Recordings/${new_file}.webm
+
+

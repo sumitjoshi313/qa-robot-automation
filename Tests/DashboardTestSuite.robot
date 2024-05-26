@@ -6,6 +6,7 @@ Resource    ../Resources/Keywords/DashboardKeywords.robot
 
 Suite Setup      Open Browser And Login To Analyst App
 Test Setup       Go To Home Page
+Test Teardown    Stop Test Case Recording
 Suite Teardown   Close Browser
 
 *** Test Cases ***
@@ -20,7 +21,7 @@ Validate Adding New Dashboard Page
     [Tags]  Dashboard
     Navigate To DashBoard Page
     Add And Verify New Dashboard Page
-    [Teardown]  Delete Dashboard Page
+    [Teardown]  run keywords    Stop Test Case Recording  AND  Delete Dashboard Page
 
 Validate Editing A Dashboard Page
     [Documentation]    Test the adding of new dashboard and verify
@@ -29,7 +30,7 @@ Validate Editing A Dashboard Page
     Add And Verify New Dashboard Page
     Edit Added Dashboard Page
     Update Dashboard Page Name And Title
-    [Teardown]  Delete Dashboard Page
+    [Teardown]  run keywords  Stop Test Case Recording  AND  Delete Dashboard Page
 
 
 Validate Adding Incidents List Widget Without Filters
@@ -39,7 +40,7 @@ Validate Adding Incidents List Widget Without Filters
     Add And Verify New Dashboard Page
     Edit Added Dashboard Page
     Add Incidents List Widget In DashBoard Page
-    [Teardown]  Delete Dashboard Page
+    [Teardown]  run keywords  Stop Test Case Recording  AND  Delete Dashboard Page
 
 ##
 #Validate Adding Multiple Incidents List Widgets
@@ -64,7 +65,7 @@ Validate Adding Global Incident Filter In Dashboard Page
     Add A Global Incident Filter In Dashboard Page
 #    Edit Added Dashboard Page
     Verify Added Filter In Query Builder  ${Created_Global_Incident_Filter_Name}  ${Selected_Global_Incident_Filter_Value}
-    [Teardown]  Delete Dashboard Page
+    [Teardown]  run keywords  Stop Test Case Recording  AND  Delete Dashboard Page
 
 
 Validate Deleting Dashboard Page
