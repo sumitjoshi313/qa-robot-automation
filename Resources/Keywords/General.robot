@@ -8,7 +8,7 @@ Library           random
 Library  ../MyLibrary.py
 #Library  ../ScreenRecorder.py
 Library    Process
-Library    ScreenCapLibrary
+Library    ScreenCapLibrary   PyGTK
 Resource   ../Variables.robot
 Resource   LoginKeywords.robot
 
@@ -259,6 +259,6 @@ Stop Test Case Recording
     run keyword and ignore error    Stop Video Recording
     ${original_file} =    Set Variable    ${recording_file}
     ${new_file} =    Set Variable    ${recording_file}_${test_status}
-    Move File    ${original_file}_1.webm    ./Test_Recordings/${new_file}.webm
+    run keyword and ignore error  Move File    ${original_file}_1.webm    ./Test_Recordings/${new_file}.webm
 
 
