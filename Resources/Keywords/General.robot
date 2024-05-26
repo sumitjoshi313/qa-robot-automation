@@ -251,8 +251,8 @@ Cancel Uploading Media
 
 
 Start Test Case Recording
-    Run Keyword If    '${USE_PYGTK}'=='True'    Import Library    ScreenCapLibrary    screenshot_module=PyGTK
-    ...    ELSE    Import Library    ScreenCapLibrary
+    Run Keyword If    '${USE_PYGTK}'=='True'    run keyword and ignore error  Import Library    ScreenCapLibrary    screenshot_module=PyGTK
+    ...    ELSE    run keyword and ignore error  Import Library    ScreenCapLibrary
     ${Current_Time} =    Get Current Date    result_format=%m_%d_%H_%M_%S
     ${recording_file} =    Set Variable    ${TEST NAME}_${Current_Time}
     run keyword and ignore error  start video recording   alias=None  name=${recording_file}  fps=None  size_percentage=0.8  embed=True  embed_width='800px'  monitor=0
