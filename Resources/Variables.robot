@@ -455,7 +455,8 @@ ${COLUMNS_CREATED_BY_CHECKBOX}   xpath=//span[text()='Created By']/preceding-sib
 ${COLUMNS_CREATED_DATE_TIME_CHECKBOX}   xpath=//span[text()='Created Date & Time']/preceding-sibling::div[@ref="cbSelect"]
 ${COLUMNS_DUE_DATE_TIME_CHECKBOX}    xpath=//span[text()='Due Date & Time']/preceding-sibling::div[@ref="cbSelect"]
 ${COLUMNS_TASK_STATUS_CHECKBOX}      xpath=//span[text()='Task Status']/preceding-sibling::div[@ref="cbSelect"]
-${COLUMNS_TASK_REFERENCE_CHECKBOX}   xpath=//div[@col-id="task_refernce"]/zs-ag-grid-cell-render-value/div
+${COLUMNS_TASK_REFERENCE}   xpath=//div[@col-id="task_refernce"]/zs-ag-grid-cell-render-value/div
+${COLUMNS_TASK_REFERENCE_CHECKBOX}   xpath=//span[text()='Task Reference']/preceding-sibling::div[@ref="cbSelect"]
 
 ${TASK_PREVIEW_PAGE_TITLE}           xpath=//h3[@class="right-panel-title"]/span
 ${TASK_PREVIEW_PAGE_CLOSE_BUTTON}    xpath=//i[@class="fal fa-times"]

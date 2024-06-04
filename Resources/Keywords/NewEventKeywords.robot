@@ -197,8 +197,7 @@ Verify Confirmation Popup And Select Proceed Option
     click element  ${PROCEED_BUTTON}
 
 Verify Toast Message for Event Created Successfull
-    sleep  3
-    run keyword and continue on failure  wait until page contains  has been submitted   20   Toast message not shown after submitting event creation
+    run keyword and continue on failure  wait until page contains  has been submitted   30   Toast message not shown after submitting event creation
 
 Verify Toast Message for Event Cost Linked Successfull
     run keyword and warn on failure  wait until page contains  Event cost linked successfully  40   Toast message not shown after linking event cost
@@ -780,8 +779,7 @@ Verify Total Damaged of Product In Add Cost Slideout
     log to console  Displayed Total Damaged in Add Cost slideout is same as Total damaged in Add Cost slideout '${Actual_Cost}'='${Cost_In_Slideout}'
 
 Verify Event Edited Successfully
-    sleep  3
-    run keyword and continue on failure  wait until page contains  successfully been edited   20   Toast message not shown after submitting event creation
+    run keyword and continue on failure  wait until page contains  successfully been edited   30   Toast message not shown after submitting event creation
     capture page screenshot
     wait until element is visible      ${EVENT_ID}   30   Failed to see incident id, hence failed to create new event
     ${ID} =   get text   ${EVENT_ID}
@@ -978,6 +976,7 @@ Add New Task
     [Arguments]  ${add_attachment}=no
     ${Current_Time} =    Get Current Date   increment=00:00:00  result_format=%m-%d_%H-%M-%S
     wait until element is visible  ${ADD_NEW_TASK}   10   Add new task button (+) is not shown
+    sleep  1
     click element  ${ADD_NEW_TASK}
     wait until element is visible  ${ASSIGN_TASK_SLIDEOUT}   10  Assign task slideout is not shown
     wait until element is visible  ${TASK_TITLE_HEADER}   10  Task title header is not shown
@@ -1054,7 +1053,7 @@ Add New Task
     click element  ${COLUMNS_TASK_TYPE_CHECKBOX}
     click element  ${COLUMNS_TASK_TITLE_CHECKBOX}
     sleep  1
-    click element  ${COLUMNS_TASK_REFERENCE_CHECKBOX}
+    click element  ${COLUMNS_TASK_REFERENCE}
     run keyword and continue on failure  wait until page contains element  ${TASK_PREVIEW_PAGE_TITLE}  15  Failed to open the task preview slide
     run keyword and continue on failure  wait until page contains element  ${TASK_PREVIEW_PAGE_CLOSE_BUTTON}  15  Close button not shown in task preview slide
     run keyword and continue on failure  wait until page contains element  ${TASK_PREVIEW_PAGE_TASK_TAB}  15  Task tab not shown in task preview slide
@@ -1093,8 +1092,8 @@ Link Event To Task
 
 
 Update Task And Verify Data
-    wait until element is visible   ${COLUMNS_TASK_REFERENCE_CHECKBOX}  5  Task reference is not shown
-    click element  ${COLUMNS_TASK_REFERENCE_CHECKBOX}
+    wait until element is visible   ${COLUMNS_TASK_REFERENCE}  5  Task reference is not shown
+    click element  ${COLUMNS_TASK_REFERENCE}
     wait until element is visible   ${TASK_PREVIEW_PAGE_UPDATE_TASK_BUTTON}  15  Update Task button is not shown
     click element  ${TASK_PREVIEW_PAGE_UPDATE_TASK_BUTTON}
     wait until element is visible   id=task-type-status_dummy  5  Update Task button is not shown
@@ -1118,9 +1117,17 @@ Update Task And Verify Data
     sleep  0.5
     click element  ${COLUMNS_CREATED_BY_CHECKBOX}
     sleep  0.5
-    run keyword and continue on failure     element attribute value should be  ${TASK_STATUS_COLUMN}  title   Complete
-    wait until element is visible   ${COLUMNS_TASK_REFERENCE_CHECKBOX}  5  Task reference is not shown
+    click element  ${COLUMNS_CREATED_DATE_TIME_CHECKBOX}
+    sleep  0.5
+    click element  ${COLUMNS_DUE_DATE_TIME_CHECKBOX}
+    sleep  0.5
     click element  ${COLUMNS_TASK_REFERENCE_CHECKBOX}
+    sleep  0.5
+    run keyword and continue on failure     element attribute value should be  ${TASK_STATUS_COLUMN}  title   Complete
+    wait until element is visible  ${COLUMNS_TASK_REFERENCE_CHECKBOX}  5
+    click element  ${COLUMNS_TASK_REFERENCE_CHECKBOX}
+    wait until element is visible   ${COLUMNS_TASK_REFERENCE}  5  Task reference is not shown
+    click element  ${COLUMNS_TASK_REFERENCE}
     run keyword and continue on failure  wait until page contains element  ${TASK_PREVIEW_PAGE_TITLE}  15  Failed to open the task preview slide
     run keyword and continue on failure  element text should be  ${TASK_PREVIEW_PAGE_TASK_STATUS}    Complete
 
