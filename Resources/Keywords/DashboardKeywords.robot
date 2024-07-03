@@ -108,7 +108,7 @@ Add Incidents List Widget In DashBoard Page
     wait until element is visible    ${DASHBOARD_SAVE_BUTTON}
     click element    ${DASHBOARD_SAVE_BUTTON}
     sleep  5
-    ${status}  run keyword and return status  element should be visible  xpath=//h3[@class="m-portlet__head-text" and contains(text(),'${Name}')]
+    ${status}  run keyword and return status  wait until element is visible  xpath=//h3[@class="m-portlet__head-text" and contains(text(),'${Name}')]   15
     run keyword if    '${status}'=='False'       Reload Page And Allow Location Access
     wait until page contains element  xpath=//h3[@class="m-portlet__head-text" and contains(text(),'${Name}')]   20
     scroll element into view   xpath=//h3[@class="m-portlet__head-text" and contains(text(),'${Name}')]

@@ -30,7 +30,8 @@ class MyLibrary:
             print(f"Error: {e}")
             return None
 
-    def chrome_open(self, headless=True):
+
+    def chrome_open(self,DOWNLOAD_PATH, headless=True):
         chrome_options = webdriver.ChromeOptions();
 
         # Exclude automation switch
@@ -39,6 +40,7 @@ class MyLibrary:
         # Set geolocation permission to allow (1: allow, 2: deny)
         merged_prefs = {
             "profile.default_content_setting_values.geolocation": 1,
+            'download.default_directory': DOWNLOAD_PATH,
             'credentials_enable_service': False,
             'profile': {
                 'password_manager_enabled': False

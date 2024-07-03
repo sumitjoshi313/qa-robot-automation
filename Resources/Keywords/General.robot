@@ -17,7 +17,7 @@ Resource   LoginKeywords.robot
 *** Keywords ***
 Open Browser And Navigate To Analyst Login Page
     [Arguments]    ${url}
-    ${option}=     run keyword    chrome_open  headless=${HEADLESS}
+    ${option}=     run keyword    chrome_open  ${DOWNLOAD_PATH}  headless=${HEADLESS}
     ${path}=       run keyword    get_chromedriver_path
 #   ${path}  set variable  ${EXECDIR}/Resources/Driver/chromedriver
 #    log to console  "====${path}"

@@ -15,6 +15,11 @@ ${INVALID_PASSWORD}       fsfbD#zn@vP1C9Gl
 ${BROWSER}                chrome
 ${HEADLESS}               False
 ${USE_PYGTK}              False      # used to import ScreenCapLibrary for recording testcases based on local run or jenkins run
+${DOWNLOAD_PATH}          ${EXECDIR}${/}Downloads
+${GENERATE_WAIT_TIME}     300
+${CHECK_INTERVAL}         5
+${DOWNLOAD_WAIT_TIME}     60
+
 # URLs
 &{LOGIN_PAGE_URL}       uat=https://analystuat.staging.zinc.systems/#/auth/login            production=https://analyst.zinc.systems/#/auth/login
 &{DASHBOARD_PAGE_URL}   uat=https://analystuat.staging.zinc.systems/#/analyst/dashboard     production=https://analyst.zinc.systems/#/analyst/dashboard
@@ -537,4 +542,10 @@ ${EVENT_BREADCRUMBS}          xpath=//p[@class='page-breadcrumbs disabled-page-b
 ${DASHBOARD_EVENTS_PAGE}     xpath=//div[text()='Events' and contains(@id,"left-panel-dynamic-page-title")]
 ${INCIDENT_REFERENCE_OPTION}     xpath=//*[@class="zd-select-option" and text()='Incident Reference ']
 
-
+#Data Export Module
+${DATA_MODULE}            id=navbar-Data
+${GENERATE_REPORT_BUTTON}        id=btn-report-generate
+${DATA_ON_ITS_WAY_MESSAGE}       Your data is on its way, You will be notified when it has been generated. Please do not close application.
+${DATA_GENERATED_MESSAGE}        Your data has been generated.
+${VIEW_BUTTON_IN_MESSAGE}        xpath=//span[@class="mat-button-wrapper" and text()="View"]
+${EXPORT_CSV_BUTTON}             id=btn-export-csv
