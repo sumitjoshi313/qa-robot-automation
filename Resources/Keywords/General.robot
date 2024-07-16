@@ -36,11 +36,12 @@ Go To Home Page
     press keys    None     ESC
     Start Test Case Recording
     go to     ${DASHBOARD_PAGE_URL.${env}}
-    ${status}=    run keyword and return status    element should be visible   ${DASHBOARD_CLOSE_BUTTON}
+    ${status}=    run keyword and return status    page should contain element   ${DASHBOARD_CLOSE_BUTTON}
     run keyword if    '${status}'=='True'       Execute JavaScript    document.evaluate("//*[@id='btn-slide-out-close']", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.click()
-    ${dstatus}=    run keyword and return status    element should be visible    ${DISCARD_BUTTON}
+    run keyword if    '${status}'=='True'       run keyword and ignore error  Execute JavaScript    document.evaluate("(//*[@id='btn-slide-out-close'])[2]", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.click()
+    ${dstatus}=    run keyword and return status    page should contain element     ${DISCARD_BUTTON}
     run keyword if    '${dstatus}'=='True'        Execute JavaScript    document.evaluate("//button[normalize-space()='Discard']", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.click()
-    ${dstatus}=    run keyword and return status    element should be visible    ${YES_LEAVE_OPTION}
+    ${dstatus}=    run keyword and return status    page should contain element     ${YES_LEAVE_OPTION}
     run keyword if    '${dstatus}'=='True'        Execute JavaScript    document.evaluate("//button[text()='Yes, Leave']", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.click()
     WAIT UNTIL ELEMENT IS VISIBLE  ${DASHBOARD_HEADER}  30  Failed to go to dashboard page after 30 secs
     set selenium implicit wait  5

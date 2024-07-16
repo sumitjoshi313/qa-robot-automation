@@ -98,7 +98,7 @@ Add Incidents List Widget In DashBoard Page
     scroll element into view  ${DASHBOARD_FIRST_NEXT_BUTTON}
     wait until element is visible    ${DASHBOARD_FIRST_NEXT_BUTTON}
     click element    ${DASHBOARD_FIRST_NEXT_BUTTON}
-    wait until element is visible   ${DASHBOARD_QUERY_BUILDER_TOGGLE}
+    wait until element is visible   ${DASHBOARD_QUERY_BUILDER_TOGGLE}  15
     click element    ${DASHBOARD_QUERY_BUILDER_TOGGLE}
     scroll element into view  ${DASHBOARD_SECOND_NEXT_BUTTON}
     wait until element is visible    ${DASHBOARD_SECOND_NEXT_BUTTON}
@@ -143,67 +143,67 @@ Edit
 Add A Global Incident Filter In Dashboard Page
     ${Current_Time}    Get Current Date   increment=00:00:00  result_format=%m-%d_%H-%M-%S
     ${Name}  set variable    Automated_Filter${Current_Time}
-    ${status}  run keyword and return status  element should be visible  id=add-query
+    ${status}  run keyword and return status  element should be visible  ${ADD_FILTER_BUTTON}
     run keyword if    '${status}'=='False'       Reload Page And Allow Location Access
-    wait until element is visible  id=add-query  20  Query Builder option not shown after waiting for 20 secs
-    click element     id=add-query
-    wait until element is visible  id=query-name  15  Failed to load query builder form in 15 secs
-    element should contain   xpath=//*[@class="slide-out-form-title"]/h2/span    Query Builder
-    wait until element is visible  id=query-name  15
-    Input Text    id=query-name    ${Name}
-    wait until element is visible   xpath=//input[@placeholder="Please select"]
-    click element     xpath=//input[@placeholder="Please select"]
-    click element     xpath=//*[@class="zd-select-option" and contains(text(),'Or')]
-    click element     xpath=//*[text()=' + Group ']
-    click element     xpath=//li/query-builder//button[text()=' + Filter ']
-    scroll element into view  xpath=//*[@name="queryBuilderValueField"]//input[@placeholder="Please select"]
-    click element     xpath=//*[@name="queryBuilderValueField"]//input[@placeholder="Please select"]
-    click element     xpath=//input[@placeholder="Search"]
-    ${value}  get text   xpath=//*[@class="zd-select-option"]
-    input text  xpath=//input[@placeholder="Search"]  ${value}
-    wait until element is visible     xpath=//*[@class="zd-select-option"]  5
-    click element     xpath=//*[@class="zd-select-option"]
-    scroll element into view  xpath=//*[@name="queryBuilderValueDropdown"]//input[@placeholder="Please select"]
-    click element     xpath=//*[@name="queryBuilderValueDropdown"]//input[@placeholder="Please select"]
-    click element     xpath=//input[@placeholder="Search"]
-    ${value}  get text   xpath=//*[@class="zd-select-option"]
-    input text  xpath=//input[@placeholder="Search"]  ${value}
-    wait until element is visible     xpath=//*[@class="zd-select-option"]  5
-    click element     xpath=//*[@class="zd-select-option"]
-    Wait Until Element Is Visible    id=btn-slide-out-close
-    Wait Until Element Is Visible    id=btn-slide-out-run-confirm
-    Wait Until Element Is Visible    xpath=//label[@id='id']/span
+    wait until element is visible  ${ADD_FILTER_BUTTON}  20  Query Builder option not shown after waiting for 20 secs
+    click element     ${ADD_FILTER_BUTTON}
+    wait until element is visible  ${FILTER_NAME_TEXTBOX}  15  Failed to load query builder form in 15 secs
+    element should contain   ${QUERY_BUILDER_SLIDEOUT_HEADER}    Query Builder
+    wait until element is visible  ${FILTER_NAME_TEXTBOX}  15
+    Input Text    ${FILTER_NAME_TEXTBOX}    ${Name}
+    wait until element is visible   ${GROUP_PLEASE_SELECT_DROPDOWN}
+    click element     ${GROUP_PLEASE_SELECT_DROPDOWN}
+    click element     ${OR_OPTION}
+    click element     ${GROUP_BUTTON}
+    click element     ${FILTER_BUTTON}
+    scroll element into view  ${FIELD_PLEASE_SELECT_DROPDOWN}
+    click element     ${FIELD_PLEASE_SELECT_DROPDOWN}
+    click element     ${FILTER_SEARCH_TEXTBOX}
+    ${value}  get text   ${FILTER_QUESTION_OPTIONS}
+    input text  ${FILTER_SEARCH_TEXTBOX}   ${value}
+    wait until element is visible     ${FILTER_QUESTION_OPTIONS}  5
+    click element     ${FILTER_QUESTION_OPTIONS}
+    scroll element into view  ${VALUE_PLEASE_SELECT_DROPDOWN}
+    click element     ${VALUE_PLEASE_SELECT_DROPDOWN}
+    click element     ${FILTER_SEARCH_TEXTBOX}
+    ${value}  get text   ${FILTER_QUESTION_OPTIONS}
+    input text  ${FILTER_SEARCH_TEXTBOX}   ${value}
+    wait until element is visible     ${FILTER_QUESTION_OPTIONS}  5
+    click element     ${FILTER_QUESTION_OPTIONS}
+    Wait Until Element Is Visible    ${QUERY_BUILDER_CLOSE_BUTTON}
+    Wait Until Element Is Visible    ${QUERY_BUILDER_RUN_BUTTON}
+    Wait Until Element Is Visible    ${QUERY_BUILDER_GLOBAL_FILTER_TOGGLE}
     capture page screenshot
-    click element  id=btn-slide-out-run-save-confirm
+    click element  ${QUERY_BUILDER_SAVE_AND_RUN_BUTTON}
     set suite variable  ${Created_Global_Incident_Filter_Name}  ${Name}
     set suite variable  ${Selected_Global_Incident_Filter_Value}  ${value}
-    wait until page does not contain element  //div[@class='ag-loading']  30
-    wait until element is visible  //*[@id="portletBody"]//mat-chip/span[@class="ng-star-inserted"]  15
-    element should contain  //*[@id="portletBody"]//mat-chip/span[@class="ng-star-inserted"]  ${value}
+    wait until page does not contain element  ${AG_LOADING}   30
+    wait until element is visible  ${QUERY_BUILDER_CHIP}  15
+    element should contain  ${QUERY_BUILDER_CHIP}  ${value}
 
 
 Verify Added Filter In Query Builder
     [Arguments]   ${Name}  ${value}
-    ${status}  run keyword and return status  element should be visible  id=add-query
+    ${status}  run keyword and return status  element should be visible  ${ADD_FILTER_BUTTON}
     run keyword if    '${status}'=='False'       Reload Page And Allow Location Access
-    wait until element is visible  id=add-query  20  Query Builder option not shown after waiting for 20 secs
-    click element     id=add-query
-    wait until element is visible  id=query-name  15  Failed to load query builder form in 15 secs
-    element should contain   xpath=//*[@class="slide-out-form-title"]/h2/span    Query Builder
-    wait until element is visible  id=query-name  5
-    click element  //input[@placeholder="Select saved filter"]
-    input text  xpath=//input[@placeholder="Search"]  ${Name}
+    wait until element is visible  ${ADD_FILTER_BUTTON}  20  Query Builder option not shown after waiting for 20 secs
+    click element     ${ADD_FILTER_BUTTON}
+    wait until element is visible  ${FILTER_NAME_TEXTBOX}  15  Failed to load query builder form in 15 secs
+    element should contain   ${QUERY_BUILDER_SLIDEOUT_HEADER}    Query Builder
+    wait until element is visible  ${FILTER_NAME_TEXTBOX}  5
+    click element  ${QUERY_BUILDER_SAVED_FILTER_DROPDOWN}
+    input text  ${FILTER_SEARCH_TEXTBOX}   ${Name}
     sleep  3
     capture page screenshot
-    wait until element is visible     xpath=//*[@class="zd-select-option"]  5
-    element should contain     xpath=//*[@class="zd-select-option"]  ${Name}
-    click element  xpath=//*[@class="zd-select-option"]
-    scroll element into view  id=div-query-builder-dropdown-value
-    get value  id=div-query-builder-dropdown-value
-    click element  id=div-query-builder-dropdown-value
+    wait until element is visible     ${FILTER_QUESTION_OPTIONS}  5
+    element should contain     ${FILTER_QUESTION_OPTIONS}  ${Name}
+    click element  ${FILTER_QUESTION_OPTIONS}
+    scroll element into view  ${QUERY_BUILDER_VALUE_DROPDOWN}
+    get value  ${QUERY_BUILDER_VALUE_DROPDOWN}
+    click element  ${QUERY_BUILDER_VALUE_DROPDOWN}
     sleep  2
-    wait until page contains element    xpath=//*[@class="mbsc-scroller-wheel-item mbsc-material mbsc-ltr mbsc-wheel-item-checkmark mbsc-selected"]/div/div   10
-    element should contain     xpath=//*[@class="mbsc-scroller-wheel-item mbsc-material mbsc-ltr mbsc-wheel-item-checkmark mbsc-selected"]/div/div   ${value}
+    wait until page contains element    ${QUERY_BUILDER_VALUE_SELECTED_OPTION}   10
+    element should contain     ${QUERY_BUILDER_VALUE_SELECTED_OPTION}    ${value}
     capture page screenshot
     press keys    None     ESC
     click element  ${DASHBOARD_CLOSE_BUTTON}
@@ -216,36 +216,36 @@ Add A Query Builder To Filter Event Reference
     [Arguments]  ${reference}
     ${Current_Time}    Get Current Date   increment=00:00:00  result_format=%m-%d_%H-%M-%S
     ${Name}  set variable    Run_Filter${Current_Time}
-    ${status}  run keyword and return status  element should be visible  id=add-query
+    ${status}  run keyword and return status  element should be visible  ${ADD_FILTER_BUTTON}
     run keyword if    '${status}'=='False'       Reload Page And Allow Location Access
-    wait until element is visible  id=add-query  20  Query Builder option not shown after waiting for 20 secs
-    click element     id=add-query
-    wait until element is visible  id=query-name  15  Failed to load query builder form in 15 secs
-    element should contain   xpath=//*[@class="slide-out-form-title"]/h2/span    Query Builder
-    wait until element is visible  id=query-name  5
-    Input Text    id=query-name    ${Name}
-    wait until element is visible   xpath=//input[@placeholder="Please select"]
-    click element     xpath=//input[@placeholder="Please select"]
-    click element     xpath=//*[@class="zd-select-option" and contains(text(),'Or')]
-    click element     xpath=//*[text()=' + Group ']
-    click element     xpath=//li/query-builder//button[text()=' + Filter ']
-    scroll element into view  xpath=//*[@name="queryBuilderValueField"]//input[@placeholder="Please select"]
-    click element     xpath=//*[@name="queryBuilderValueField"]//input[@placeholder="Please select"]
-    click element     xpath=//input[@placeholder="Search"]
-    input text  xpath=//input[@placeholder="Search"]  Incident Reference
+    wait until element is visible  ${ADD_FILTER_BUTTON}  20  Query Builder option not shown after waiting for 20 secs
+    click element     ${ADD_FILTER_BUTTON}
+    wait until element is visible  ${FILTER_NAME_TEXTBOX}  15  Failed to load query builder form in 15 secs
+    element should contain   ${QUERY_BUILDER_SLIDEOUT_HEADER}    Query Builder
+    wait until element is visible  ${FILTER_NAME_TEXTBOX}  5
+    Input Text    ${FILTER_NAME_TEXTBOX}    ${Name}
+    wait until element is visible   ${GROUP_PLEASE_SELECT_DROPDOWN}
+    click element     ${GROUP_PLEASE_SELECT_DROPDOWN}
+    click element     ${OR_OPTION}
+    click element     ${GROUP_BUTTON}
+    click element     ${FILTER_BUTTON}
+    scroll element into view  ${FIELD_PLEASE_SELECT_DROPDOWN}
+    click element     ${FIELD_PLEASE_SELECT_DROPDOWN}
+    click element     ${FILTER_SEARCH_TEXTBOX}
+    input text  ${FILTER_SEARCH_TEXTBOX}   Incident Reference
     sleep  2
-    wait until element is visible     xpath=//*[@class="zd-select-option"]  5
-    click element     xpath=//*[@class="zd-select-option"]
-    scroll element into view  xpath=//*[@name="queryBuilderValueTextbox"]//input[@placeholder="Please Enter"]
-    click element     xpath=//*[@name="queryBuilderValueTextbox"]//input[@placeholder="Please Enter"]
-    input text  xpath=//*[@name="queryBuilderValueTextbox"]//input[@placeholder="Please Enter"]  ${reference}
+    wait until element is visible     ${FILTER_QUESTION_OPTIONS}  5
+    click element     ${FILTER_QUESTION_OPTIONS}
+    scroll element into view  ${VALUE_PLEASE_ANSWER_DROPDOWN}
+    click element     ${VALUE_PLEASE_ANSWER_DROPDOWN}
+    input text  ${VALUE_PLEASE_ANSWER_DROPDOWN}   ${reference}
     capture page screenshot
-    Wait Until Element Is Visible    id=btn-slide-out-close
-    Wait Until Element Is Visible    id=btn-slide-out-run-confirm
-    Wait Until Element Is Visible    xpath=//label[@id='id']/span
+    Wait Until Element Is Visible    ${QUERY_BUILDER_CLOSE_BUTTON}
+    Wait Until Element Is Visible    ${QUERY_BUILDER_RUN_BUTTON}
+    Wait Until Element Is Visible    ${QUERY_BUILDER_GLOBAL_FILTER_TOGGLE}
     capture page screenshot
-    click element  id=btn-slide-out-run-confirm
-    wait until page does not contain element  //div[@class='ag-loading']  30
-    wait until element is visible  //*[@id="portletBody"]//mat-chip/span[@class="ng-star-inserted"]  15
-    element should contain  //*[@id="portletBody"]//mat-chip/span[@class="ng-star-inserted"]  ${reference}
+    click element  ${QUERY_BUILDER_RUN_BUTTON}
+    wait until page does not contain element  ${AG_LOADING}   30
+    wait until element is visible  ${QUERY_BUILDER_CHIP}  15
+    element should contain  ${QUERY_BUILDER_CHIP}  ${reference}
     capture page screenshot

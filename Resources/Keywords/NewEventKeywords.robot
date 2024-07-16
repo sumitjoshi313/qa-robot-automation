@@ -67,12 +67,14 @@ Select Event Category
 Select Event Outcome
     [Arguments]  ${outcome}=Activated Alarms
     Wait Until Element Is Visible    ${SUBCATEGORY_DROPDOWN}  30   Category dropdown is not shown in Add new event Page
+    scroll element into view  ${SUBCATEGORY_DROPDOWN}
     click element  ${SUBCATEGORY_DROPDOWN}
-    sleep  2
+#    sleep  2
     scroll element into view  //div[@class='zd-select-option' and contains(text(),'${outcome}')]
     wait until page contains element  //div[@class='zd-select-option' and contains(text(),'${outcome}')]  5
-    ${clicked}=      run keyword and return status    click element    //div[@class='zd-select-option' and contains(text(),'${outcome}')]
-    run keyword if    '${clicked}'=='False'     Execute JavaScript    document.evaluate("//div[@class='zd-select-option' and contains(text(),'${outcome}')]", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.click()
+#    ${clicked}=      run keyword and return status    click element    //div[@class='zd-select-option' and contains(text(),'${outcome}')]
+#    run keyword if    '${clicked}'=='False'     Execute JavaScript    document.evaluate("//div[@class='zd-select-option' and contains(text(),'${outcome}')]", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.click()
+    Execute JavaScript    document.evaluate("//div[@class='zd-select-option' and contains(text(),'${outcome}')]", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.click()
 
 Select Event Type
     [Arguments]  ${type}=Alarm Not Set
@@ -571,25 +573,25 @@ Verify Fields Under Add Cost Question In Workflow
 Verify Cost Category In Workflow
     [Arguments]   ${Category_In_Slideout}
     ${Category_In_Workflow}  GET VALUE  ${COST_CATEGORY_IN_WORKFLOW}
-    should be equal as strings  ${Category_In_Workflow}  ${Category_In_Slideout}  Category_In_Workflow='${Category_In_Workflow}' is not equal to Category_In_Slideout='${Category_In_Slideout}'
+    run keyword and continue on failure  should be equal as strings  ${Category_In_Workflow}  ${Category_In_Slideout}  Category_In_Workflow='${Category_In_Workflow}' is not equal to Category_In_Slideout='${Category_In_Slideout}'
     log to console  Category_In_Workflow='${Category_In_Workflow}' & Category_In_Slideout='${Category_In_Slideout}'
 
 Verify Brand Name In Workflow
     [Arguments]   ${Brand_In_Slideout}
     ${Brand_In_Workflow}  GET VALUE  ${COST_BRAND_IN_WORKFLOW}
-    should be equal as strings  ${Brand_In_Workflow}  ${Brand_In_Slideout}  Brand_In_Workflow='${Brand_In_Workflow}' is not equal to Brand_In_Slideout='${Brand_In_Slideout}'
+    run keyword and continue on failure  should be equal as strings  ${Brand_In_Workflow}  ${Brand_In_Slideout}  Brand_In_Workflow='${Brand_In_Workflow}' is not equal to Brand_In_Slideout='${Brand_In_Slideout}'
     log to console  Brand_In_Workflow='${Brand_In_Workflow}' & Brand_In_Slideout='${Brand_In_Slideout}'
 
 Verify Product Name In Workflow
     [Arguments]   ${ProductName_In_Slideout}
     ${ProductName_In_Workflow}  GET VALUE  ${COST_NAME_IN_WORKFLOW}
-    should be equal as strings  ${ProductName_In_Workflow}  ${ProductName_In_Slideout}  ProductName_In_Workflow='${ProductName_In_Workflow}' is not equal to ProductName_In_Slideout='${ProductName_In_Slideout}'
+    run keyword and continue on failure  should be equal as strings  ${ProductName_In_Workflow}  ${ProductName_In_Slideout}  ProductName_In_Workflow='${ProductName_In_Workflow}' is not equal to ProductName_In_Slideout='${ProductName_In_Slideout}'
     log to console  ProductName_In_Workflow='${ProductName_In_Workflow}' & ProductName_In_Slideout='${ProductName_In_Slideout}'
 
 Verify Product Code In Workflow
     [Arguments]   ${ProductCode_In_Slideout}
     ${ProductCode_In_Workflow}  GET VALUE  ${COST_CODE_IN_WORKFLOW}
-    should be equal as strings  ${ProductCode_In_Workflow}  ${ProductCode_In_Slideout}  ProductCode_In_Workflow='${ProductCode_In_Workflow}' is not equal to ProductCode_In_Slideout='${ProductCode_In_Slideout}'
+    run keyword and continue on failure  should be equal as strings  ${ProductCode_In_Workflow}  ${ProductCode_In_Slideout}  ProductCode_In_Workflow='${ProductCode_In_Workflow}' is not equal to ProductCode_In_Slideout='${ProductCode_In_Slideout}'
     log to console  ProductCode_In_Workflow='${ProductCode_In_Workflow}' & ProductCode_In_Slideout='${ProductCode_In_Slideout}'
 
 Verify Product Value In Workflow
@@ -603,19 +605,19 @@ Verify Product Value In Workflow
 Verify Product Quantity In Workflow
     [Arguments]   ${ProductQuantity_In_Slideout}
     ${ProductQuantity_In_Workflow}  GET VALUE  ${COST_QUANTITY_IN_WORKFLOW}
-    should be equal as strings  ${ProductQuantity_In_Workflow}  ${ProductQuantity_In_Slideout}  ProductQuantity_In_Workflow='${ProductQuantity_In_Workflow}' is not equal to ProductQuantity_In_Slideout='${ProductQuantity_In_Slideout}'
+    run keyword and continue on failure  should be equal as strings  ${ProductQuantity_In_Workflow}  ${ProductQuantity_In_Slideout}  ProductQuantity_In_Workflow='${ProductQuantity_In_Workflow}' is not equal to ProductQuantity_In_Slideout='${ProductQuantity_In_Slideout}'
     log to console  ProductQuantity_In_Workflow='${ProductQuantity_In_Workflow}' & ProductQuantity_In_Slideout='${ProductQuantity_In_Slideout}'
 
 Verify Product Recovered In Workflow
     [Arguments]   ${ProductRecovered_In_Slideout}
     ${ProductRecovered_In_Workflow}  GET VALUE  ${COST_RECOVERED_IN_WORKFLOW}
-    should be equal as strings  ${ProductRecovered_In_Workflow}  ${ProductRecovered_In_Slideout}  ProductRecovered_In_Workflow='${ProductRecovered_In_Workflow}' is not equal to ProductRecovered_In_Slideout='${ProductRecovered_In_Slideout}'
+    run keyword and continue on failure  should be equal as strings  ${ProductRecovered_In_Workflow}  ${ProductRecovered_In_Slideout}  ProductRecovered_In_Workflow='${ProductRecovered_In_Workflow}' is not equal to ProductRecovered_In_Slideout='${ProductRecovered_In_Slideout}'
     log to console  ProductRecovered_In_Workflow='${ProductRecovered_In_Workflow}' & ProductRecovered_In_Slideout='${ProductRecovered_In_Slideout}'
 
 Verify Product Damaged In Workflow
     [Arguments]   ${ProductDamaged_In_Slideout}
     ${ProductDamaged_In_Workflow}  GET VALUE  ${COST_DAMAGED_IN_WORKFLOW}
-    should be equal as strings  ${ProductDamaged_In_Workflow}  ${ProductDamaged_In_Slideout}  ProductDamaged_In_Workflow='${ProductDamaged_In_Workflow}' is not equal to ProductDamaged_In_Slideout='${ProductDamaged_In_Slideout}'
+    run keyword and continue on failure  should be equal as strings  ${ProductDamaged_In_Workflow}  ${ProductDamaged_In_Slideout}  ProductDamaged_In_Workflow='${ProductDamaged_In_Workflow}' is not equal to ProductDamaged_In_Slideout='${ProductDamaged_In_Slideout}'
     log to console  ProductDamaged_In_Workflow='${ProductDamaged_In_Workflow}' & ProductDamaged_In_Slideout='${ProductDamaged_In_Slideout}'
 
 Click On Link Resource Button
@@ -677,25 +679,25 @@ Get The Count of Products In Add Cost Slideout
 Verify Cost Category In Add Cost Slideout
     [Arguments]   ${Category_Added}
     ${Category_Present}  GET VALUE  ${COST_CATEGORY_DROPDOWN}
-    should be equal as strings  ${Category_Present}  ${Category_Added}  Category_Present='${Category_Present}' is not equal to Category_Added='${Category_Added}'
+    run keyword and continue on failure  should be equal as strings  ${Category_Present}  ${Category_Added}  Category_Present='${Category_Present}' is not equal to Category_Added='${Category_Added}'
     log to console  Category_Present='${Category_Present}' & Category_Added='${Category_Added}'
 
 Verify Brand Name In Add Cost Slideout
     [Arguments]   ${Brand_Added}
     ${Brand_Present}  GET VALUE  ${COST_BRAND_TEXT_BOX}
-    should be equal as strings  ${Brand_Present}  ${Brand_Added}  Brand_Present='${Brand_Present}' is not equal to Brand_Added='${Brand_Added}'
+    run keyword and continue on failure  should be equal as strings  ${Brand_Present}  ${Brand_Added}  Brand_Present='${Brand_Present}' is not equal to Brand_Added='${Brand_Added}'
     log to console  Brand_Present='${Brand_Present}' & Brand_Added='${Brand_Added}'
 
 Verify Product Name In Add Cost Slideout
     [Arguments]   ${Product_Added}
     ${Product_Present}  GET VALUE  ${COST_NAME_TEXT_BOX}
-    should be equal as strings  ${Product_Present}  ${Product_Added}  Product_Present='${Product_Present}' is not equal to Product_Added='${Product_Added}'
+    run keyword and continue on failure  should be equal as strings  ${Product_Present}  ${Product_Added}  Product_Present='${Product_Present}' is not equal to Product_Added='${Product_Added}'
     log to console  Product_Present='${Product_Present}' & Product_Added='${Product_Added}'
 
 Verify Product Code In Add Cost Slideout
     [Arguments]   ${Code_Added}
     ${Code_Present}  GET VALUE  ${COST_CODE_TEXT_BOX}
-    should be equal as strings  ${Code_Present}  ${Code_Added}  Code_Present='${Code_Present}' is not equal to Code_Added='${Code_Added}'
+    run keyword and continue on failure  should be equal as strings  ${Code_Present}  ${Code_Added}  Code_Present='${Code_Present}' is not equal to Code_Added='${Code_Added}'
     log to console  Code_Present='${Code_Present}' & Code_Added='${Code_Added}'
 
 Verify Product Value In Add Cost Slideout
@@ -709,19 +711,19 @@ Verify Product Value In Add Cost Slideout
 Verify Product Quantity In Add Cost Slideout
     [Arguments]   ${Quantity_Added}
     ${Quantity_Present}  GET VALUE  ${COST_QUANTITY_TEXT_BOX}
-    should be equal as strings  ${Quantity_Present}  ${Quantity_Added}  Quantity_Present='${Quantity_Present}' is not equal to Quantity_Added='${Quantity_Added}'
+    run keyword and continue on failure  should be equal as strings  ${Quantity_Present}  ${Quantity_Added}  Quantity_Present='${Quantity_Present}' is not equal to Quantity_Added='${Quantity_Added}'
     log to console  Quantity_Present='${Quantity_Present}' & Quantity_Added='${Quantity_Added}'
 
 Verify Product Recovered In Add Cost Slideout
     [Arguments]   ${Recovered_Added}
     ${Recovered_Present}  GET VALUE  ${COST_RECOVERED_TEXT_BOX}
-    should be equal as strings  ${Recovered_Present}  ${Recovered_Added}  Recovered_Present='${Recovered_Present}' is not equal to Recovered_Added='${Recovered_Added}'
+    run keyword and continue on failure  should be equal as strings  ${Recovered_Present}  ${Recovered_Added}  Recovered_Present='${Recovered_Present}' is not equal to Recovered_Added='${Recovered_Added}'
     log to console  Recovered_Present='${Recovered_Present}' & Recovered_Added='${Recovered_Added}'
 
 Verify Product Damaged In Add Cost Slideout
     [Arguments]   ${Damaged_Added}
     ${Damaged_Present}  GET VALUE  ${COST_DAMAGED_TEXT_BOX}
-    should be equal as strings  ${Damaged_Present}  ${Damaged_Added}  Damaged_Present='${Damaged_Present}' is not equal to Damaged_Added='${Damaged_Added}'
+    run keyword and continue on failure  should be equal as strings  ${Damaged_Present}  ${Damaged_Added}  Damaged_Present='${Damaged_Present}' is not equal to Damaged_Added='${Damaged_Added}'
     log to console  Damaged_Present='${Damaged_Present}' & Damaged_Added='${Damaged_Added}'
 
 Verify Subtotal of Product In Add Cost Slideout
@@ -976,7 +978,7 @@ Add New Task
     [Arguments]  ${add_attachment}=no
     ${Current_Time} =    Get Current Date   increment=00:00:00  result_format=%m-%d_%H-%M-%S
     wait until element is visible  ${ADD_NEW_TASK}   10   Add new task button (+) is not shown
-    sleep  1
+    sleep  3
     click element  ${ADD_NEW_TASK}
     wait until element is visible  ${ASSIGN_TASK_SLIDEOUT}   10  Assign task slideout is not shown
     wait until element is visible  ${TASK_TITLE_HEADER}   10  Task title header is not shown
@@ -1172,7 +1174,7 @@ Change The Event Status
     [Return]  ${selected_status}
 
 Select_Any_Status_Except_Current
-     Wait Until Page Contains Element    ${UNSELECTED_STATUS_IN_DROPDOWN}  10  Stasus dropdown is not shown
+     Wait Until Page Contains Element    ${UNSELECTED_STATUS_IN_DROPDOWN}  10  Status dropdown is not shown
      @{results}    Get Webelements    ${UNSELECTED_STATUS_IN_DROPDOWN}
      ${value}=  Evaluate  random.choice($results)  random
      ${status}  get text   ${value}
@@ -1201,7 +1203,7 @@ Change The Event Severity
     [Return]  ${selected_severity}
 
 Select_Any_Severity_Except_Current
-     Wait Until Page Contains Element    ${UNSELECTED_SEVERITY_IN_DROPDOWN}  10  Stasus dropdown is not shown
+     Wait Until Page Contains Element    ${UNSELECTED_SEVERITY_IN_DROPDOWN}  10  Severity dropdown is not shown
      @{results}    Get Webelements    ${UNSELECTED_SEVERITY_IN_DROPDOWN}
      ${value}=  Evaluate  random.choice($results)  random
      ${severity}  get text   ${value}
@@ -1230,7 +1232,7 @@ Change The Event Priority
     [Return]  ${selected_priority}
 
 Select_Any_Priority_Except_Current
-     Wait Until Page Contains Element    ${UNSELECTED_PRIORITY_IN_DROPDOWN}  10  Stasus dropdown is not shown
+     Wait Until Page Contains Element    ${UNSELECTED_PRIORITY_IN_DROPDOWN}  10  Priority dropdown is not shown
      @{results}    Get Webelements    ${UNSELECTED_PRIORITY_IN_DROPDOWN}
      ${value}=  Evaluate  random.choice($results)  random
      ${severity}  get text   ${value}

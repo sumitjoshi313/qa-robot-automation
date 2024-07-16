@@ -549,3 +549,26 @@ ${DATA_ON_ITS_WAY_MESSAGE}       Your data is on its way, You will be notified w
 ${DATA_GENERATED_MESSAGE}        Your data has been generated.
 ${VIEW_BUTTON_IN_MESSAGE}        xpath=//span[@class="mat-button-wrapper" and text()="View"]
 ${EXPORT_CSV_BUTTON}             id=btn-export-csv
+
+#Query Builder
+${ADD_FILTER_BUTTON}                id=add-query
+${FILTER_NAME_TEXTBOX}              id=query-name
+${QUERY_BUILDER_SLIDEOUT_HEADER}    xpath=//*[@class="slide-out-form-title"]/h2/span
+${GROUP_PLEASE_SELECT_DROPDOWN}     xpath=//input[@placeholder="Please select"]
+${OR_OPTION}                        xpath=//*[@class="zd-select-option" and contains(text(),'Or')]
+${GROUP_BUTTON}                     xpath=//*[text()=' + Group ']
+${FILTER_BUTTON}                    xpath=//li/query-builder//button[text()=' + Filter ']
+${FIELD_PLEASE_SELECT_DROPDOWN}     xpath=//*[@name="queryBuilderValueField"]//input[@placeholder="Please select"]
+${FILTER_SEARCH_TEXTBOX}            xpath=//input[@placeholder="Search"]
+${FILTER_QUESTION_OPTIONS}          xpath=//*[@class="zd-select-option"]
+${VALUE_PLEASE_SELECT_DROPDOWN}     xpath=//*[@name="queryBuilderValueDropdown"]//input[@placeholder="Please select"]
+${VALUE_PLEASE_ANSWER_DROPDOWN}     xpath=//*[@name="queryBuilderValueTextbox"]//input[@placeholder="Please Enter"]
+${QUERY_BUILDER_CLOSE_BUTTON}       id=btn-slide-out-close
+${QUERY_BUILDER_RUN_BUTTON}         id=btn-slide-out-run-confirm
+${QUERY_BUILDER_GLOBAL_FILTER_TOGGLE}   xpath=//label[@id='id']/span
+${QUERY_BUILDER_SAVE_AND_RUN_BUTTON}    id=btn-slide-out-run-save-confirm
+${AG_LOADING}                           xpath=//div[@class='ag-loading']
+${QUERY_BUILDER_CHIP}                   xpath=//*[@id="portletBody"]//mat-chip/span[@class="ng-star-inserted"]
+${QUERY_BUILDER_SAVED_FILTER_DROPDOWN}  xpath=//input[@placeholder="Select saved filter"]
+${QUERY_BUILDER_VALUE_DROPDOWN}         id=div-query-builder-dropdown-value
+${QUERY_BUILDER_VALUE_SELECTED_OPTION}  xpath=//*[@class="mbsc-scroller-wheel-item mbsc-material mbsc-ltr mbsc-wheel-item-checkmark mbsc-selected"]/div/div
