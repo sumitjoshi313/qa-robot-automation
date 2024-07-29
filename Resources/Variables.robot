@@ -3,7 +3,9 @@
 ${env}                    uat
 #&{VALID_USERNAME}         uat=satish.kumar+694@zinc.systems     production=matt.loveday+ssanalyst@zinc.systems
 &{VALID_USERNAME}         uat=satish.kumar+694@zinc.systems     production=satish.kumar+702@zinc.systems
+#&{VALID_USERNAME}         uat=aditya.sahay+694@zinc.systems     production=satish.kumar+702@zinc.systems
 &{VALID_PASSWORD}         uat=584TuDqvDB&P$y                    production=x4$F+FA+r3R4b7
+#&{VALID_PASSWORD}         uat=Atlassian@2412                  production=x4$F+FA+r3R4b7
 #&{VALID_PASSWORD}         uat=584TuDqvDB&P$y                    production=v*9&h8qSvBM%0J
 &{LOGGED_IN_USERNAME}     uat=Satish Kumar                      production=Satish Kumar
 #&{LOGGED_IN_USERNAME}     uat=Satish Kumar                      production=Matt Loveday
@@ -391,7 +393,8 @@ ${VEHICLE_REG_NO_PLACEHOLDER}    xpath=//input[@placeholder="Enter the vehicle r
 ${VEHICLE_MAKE}                  xpath=//input[@placeholder="Enter the vehicle manufacturer (e.g. Volkswagen)"]
 ${VEHICLE_MODEL}                 xpath=//input[@placeholder="Enter the vehicle model name (e.g. Golf)"]
 ${VEHICLE_COLOUR}                xpath=//input[@placeholder="Enter the colour of the vehicle"]
-${VEHICLE_TYPE}                  xpath=//input[@value="other"]/ancestor::label
+${VEHICLE_TYPE}                  xpath=//span[text()=' Vehicle Type']/parent::mat-label/following-sibling::mat-radio-group/mat-radio-button[contains(@id,'mat-radio') and not(contains(@class,"mat-radio-checked"))]
+${SELECTED_VEHICLE_TYPE}                  xpath=//span[text()=' Vehicle Type']/parent::mat-label/following-sibling::mat-radio-group/mat-radio-button[contains(@class,"mat-radio-checked")]/label//span[@class='mat-radio-label-content']
 ${VEHICLE_OWNER}                 xpath=//input[@placeholder="Enter the name of the vehicle owner"]
 ${VEHICLE_DESCRIPTION}           xpath=//textarea[contains(@placeholder,"Enter a description")]
 ${VEHICLE_BROWSE_FILES}          xpath=//input[@type='file']
@@ -405,6 +408,7 @@ ${VEHICLE_FILE_UPLOAD_CLOSE}   xpath=//button/span/i[@class="fal fa-times ng-sta
 ${VEHICLE_SUBMIT_BUTTON}         xpath=//button/span[text()=' Submit ']
 ${VEHICLE_CLOSE_BUTTON}          id=btn-slide-out-close
 ${RESPONSE_FORM_ADDED_TOAST_MESSAGE}       Response Form Vehicle Form added successfully
+${RESPONSE_FORM_UPDATED_TOAST_MESSAGE}       Response Form updated successfully
 ${VEHICLE_REG_NO_COLUMN}       xpath=//div[@col-id="vehicleRegNo"]/zs-ag-grid-response/span
 ${VEHICLE_FULL_PARTIAL_REG_COLUMN}      xpath=//div[@col-id="isThisAFullOrPartialRegNo"]/zs-ag-grid-response/span
 ${VEHICLE_MAKE_COLUMN}        xpath=//div[@col-id="test"]/zs-ag-grid-response/span
@@ -572,3 +576,52 @@ ${QUERY_BUILDER_CHIP}                   xpath=//*[@id="portletBody"]//mat-chip/s
 ${QUERY_BUILDER_SAVED_FILTER_DROPDOWN}  xpath=//input[@placeholder="Select saved filter"]
 ${QUERY_BUILDER_VALUE_DROPDOWN}         id=div-query-builder-dropdown-value
 ${QUERY_BUILDER_VALUE_SELECTED_OPTION}  xpath=//*[@class="mbsc-scroller-wheel-item mbsc-material mbsc-ltr mbsc-wheel-item-checkmark mbsc-selected"]/div/div
+
+${RESPONSE_FORM_QUESTION_LABEL}        xpath=//label[text()='Response questions']
+${VEHICLE_RESPONSE_FORM_OPTION}        xpath=//*[@label="Response questions"]//span[text()="' apostrophe vehicle response"]//parent::p/input
+${RESPONSE_FORMS_PAGE}                 xpath=//div[text()='Response forms']/preceding-sibling::i
+${RESPONSE_FORMS_FIRST_REFERENCEID}    xpath=//div[@row-id="0"]/div[@col-id="referenceId"]/zs-ag-grid-response/span
+${RESPONSE_FORMS_SECOND_REFERENCEID}   xpath=//div[@row-id="1"]/div[@col-id="referenceId"]/zs-ag-grid-response/span
+${RESPONSE_FORMS_THIRD_REFERENCEID}    xpath=//div[@row-id="2"]/div[@col-id="referenceId"]/zs-ag-grid-response/span
+${RESPONSE_FORMS_VIEW_ICON}            id=btn-list-action-view
+${RESPONSE_FORMS_EDIT_ICON}            id=btn-list-action-edit
+${RESPONSE_FORMS_DELETE_ICON}          id=btn-list-action-delete
+${RESPONSE_FORMS_PREVIEW_SLIDEOUT_TITLE}  xpath=//h3/span[text()=' Response']
+${RESPONSE_FORMS_PREVIEW_SLIDEOUT_CLOSE}  id=btn-right-panel-close
+${RESPONSE_FORMS_PREVIEW_REFERENCE_ID}  xpath=//span[text()=' Reference Id ']/following-sibling::span
+${RESPONSE_FORMS_PREVIEW_FORM_TYPES}    xpath=//span[text()=' Form Types ']/following-sibling::span
+${RESPONSE_FORMS_PREVIEW_EVENT_REF_ID}  xpath=//span[text()=' Event Reference Id ']/following-sibling::span
+${RESPONSE_FORMS_PREVIEW_SUBMITTED_DATE}  xpath=//span[text()=' Submitted Date & Time ']/following-sibling::span
+${RESPONSE_FORMS_PREVIEW_VEHICLE_REG_NO}  xpath=//p[text()='Vehicle Reg. No.']/parent::div/following-sibling::div/span
+${RESPONSE_FORMS_PREVIEW_FULL_OR_PARTIAL}  xpath=//p[text()='Is this a full or partial reg. no.?']/parent::div/following-sibling::div/span
+${RESPONSE_FORMS_PREVIEW_MAKE}          xpath=//p[text()='Make']/parent::div/following-sibling::div/span
+${RESPONSE_FORMS_PREVIEW_MODEL}         xpath=//p[text()='Model']/parent::div/following-sibling::div/span
+${RESPONSE_FORMS_PREVIEW_COLOUR}        xpath=//p[text()='Colour']/parent::div/following-sibling::div/span
+${RESPONSE_FORMS_PREVIEW_VEHICLE_TYPE}  xpath=//p[text()='Vehicle Type']/parent::div/following-sibling::div/span
+${RESPONSE_FORMS_PREVIEW_VEHICLE_OWNER}  xpath=//p[text()='Vehicle Owner (if known)']/parent::div/following-sibling::div/span
+${RESPONSE_FORMS_PREVIEW_DESCRIPTION}   xpath=//p[text()='Description']/parent::div/following-sibling::div/span
+${RESPONSE_FORMS_PREVIEW_ATTACHMENTS_PREVIEW}  xpath=//span[text()='Attachments']/parent::div/following::div[@class="thumbnail thumbnail-preview"]/img
+${RESPONSE_FORMS_PREVIEW_ATTACHMENTS_NAME}    xpath=//div[@class='column first-column']//div[text()=' Name: ']
+${RESPONSE_FORMS_PREVIEW_ATTACHMENTS_TYPE}    xpath=//div[@class='column first-column']//div[text()=' Type: ']
+${RESPONSE_FORMS_PREVIEW_ATTACHMENTS_SIZE}    xpath=//div[@class='column first-column']//div[text()=' Size: ']
+${RESPONSE_FORMS_PREVIEW_ATTACHMENTS_DOWNLOAD_ICON}  id=response-attachment-icon-download-0
+
+${RESPONSE_OPTION}                     xpath=//h4[@class="mat-line widget-title" and text()='Response']
+${SELECT_ACTIVITY_LABEL}               xpath=//mat-label[text()='Select activity']
+${SELECT_ACTIVITY_DROPDOWN}            id=add-response-type_dummy
+${VEHICLE_FORM_OPTION}                 xpath=//div[text()='Vehicle Form']
+
+${EDIT_RESPONSE_SLIDEOUT_TITLE}        xpath=//h2/span[text()='Edit Response']
+${VEHICLE_RESPONSE_FORM_ATTACHED_IMAGE}  xpath=//img[@class="container-image"]
+${VEHICLE_RESPONSE_FORM_ATTACHED_IMAGE_EDIT_BUTTON}  id=btn-file-edit-icon0
+${RESPONSE_FORM_CLOSE_BUTTON}          xpath=(//button[@id='btn-slide-out-close'])[2]
+
+${DESELECT_ALL_CHECKBOX}               xpath=//input[@aria-label="Toggle Select All Columns"]
+#${VEHICLE_REG_NO_COLUMN_DOB}          xpath=//div[@col-id="vehicleRegNo"]/zs-ag-grid-response/span
+#${VEHICLE_FULL_PARTIAL_REG_COLUMN_DOB}  xpath=//div[@col-id="isThisAFullOrPartialRegNo"]/zs-ag-grid-response/span
+#${VEHICLE_MAKE_COLUMN_DOB}            xpath=//div[@col-id="test"]/zs-ag-grid-response/span
+#${VEHICLE_MODEL_COLUMN_DOB}           xpath=//div[@aria-label="Model Column"]/div/div
+#${VEHICLE_COLOUR_COLUMN_DOB}          xpath=//div[@col-id="colour"]/zs-ag-grid-response/span
+#${VEHICLE_TYPE_COLUMN_DOB}            xpath=//div[@col-id="vehicleType"]/zs-ag-grid-response/span
+#${VEHICLE_OWNER_COLUMN_DOB}           xpath=//div[@col-id="vehicleOwnerIfKnow"]/zs-ag-grid-response/span
+#${VEHICLE_DESCRIPTION_COLUMN_DOB}     xpath=//div[@col-id="description"]/zs-ag-grid-response/span

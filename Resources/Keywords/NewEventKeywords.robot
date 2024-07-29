@@ -191,7 +191,9 @@ Verify Involved Entities Step Is Completed
 Click On Submit Button
     capture page screenshot
     wait until element is visible   ${SUBMIT_BUTTON}
-    click element  ${SUBMIT_BUTTON}
+    ${clicked}=      run keyword and return status    click element    ${SUBMIT_BUTTON}
+    run keyword if    '${clicked}'=='False'     Execute JavaScript    document.evaluate("//button[text()='Submit']", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.click()
+
 
 Verify Confirmation Popup And Select Proceed Option
     wait until element is visible  ${EVENT_SUBMIT_CONFIRMATION_POPUP}
@@ -923,6 +925,8 @@ Add Vehicle Response Form
     scroll element into view  ${VEHICLE_DESCRIPTION}
     sleep  1
     click element  ${VEHICLE_TYPE}
+    sleep  1
+    ${VEHICLE_TYPE_SELECTED}   get text  ${SELECTED_VEHICLE_TYPE}
     input text   ${VEHICLE_OWNER}   Automation Owner ${Current_Time}
     input text   ${VEHICLE_DESCRIPTION}   Automation Description ${Current_Time}
     sleep  2
@@ -957,7 +961,7 @@ Add Vehicle Response Form
     run keyword and continue on failure     element attribute value should be  ${VEHICLE_COLOUR_COLUMN}  title   Automation Red ${Current_Time}
     click element  ${COLUMNS_COLOUR_CHECKBOX}
     sleep  1
-    run keyword and continue on failure     element attribute value should be  ${VEHICLE_TYPE_COLUMN}  title   other
+    run keyword and continue on failure     element attribute value should be  ${VEHICLE_TYPE_COLUMN}  title   ${VEHICLE_TYPE_SELECTED}
     click element  ${COLUMNS_VEHICLE_TYPE_CHECKBOX}
     sleep  1
     run keyword and continue on failure     element attribute value should be  ${VEHICLE_OWNER_COLUMN}  title   Automation Owner ${Current_Time}
