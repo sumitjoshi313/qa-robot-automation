@@ -166,7 +166,7 @@ Verify Editing A Response Form Which Is Added Through Workflow
     Click On Next Button
     Verify Detail Step Is Completed
     Go To Response Form Question And Select Option To Trigger Response Form
-    ${Form_Added_Through_Workflow}  Add_Vehicle_Response_Form_Details_And_Return_Data
+    ${Form_Added_Through_Workflow}  Add_Vehicle_Response_Form_Details_And_Return_Data  Company / Fleet
     Verify Response Form Added Toast Message
     Click On Submit Button
     Verify Confirmation Popup And Select Proceed Option
@@ -178,7 +178,7 @@ Verify Editing A Response Form Which Is Added Through Workflow
     Verify Vehicle Response Form Data Under Edit Page  ${Form_Added_Through_Workflow}
     Go To Responses Page Under DOB
     Edit First Response Form In The Widget List
-    ${Form_Edited_Data}  Add_Vehicle_Response_Form_Details_And_Return_Data
+    ${Form_Edited_Data}  Add_Vehicle_Response_Form_Details_And_Return_Data  Company / Fleet
     Verify Response Form Edited Toast Message
     Go To Responses Page Under DOB
     Select First Response Form In The Widget List

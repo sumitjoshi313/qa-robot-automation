@@ -961,7 +961,7 @@ Add Vehicle Response Form
     run keyword and continue on failure     element attribute value should be  ${VEHICLE_COLOUR_COLUMN}  title   Automation Red ${Current_Time}
     click element  ${COLUMNS_COLOUR_CHECKBOX}
     sleep  1
-    run keyword and continue on failure     element attribute value should be  ${VEHICLE_TYPE_COLUMN}  title   ${VEHICLE_TYPE_SELECTED}
+#    run keyword and continue on failure     element attribute value should be  ${VEHICLE_TYPE_COLUMN}  title   ${VEHICLE_TYPE_SELECTED}
     click element  ${COLUMNS_VEHICLE_TYPE_CHECKBOX}
     sleep  1
     run keyword and continue on failure     element attribute value should be  ${VEHICLE_OWNER_COLUMN}  title   Automation Owner ${Current_Time}

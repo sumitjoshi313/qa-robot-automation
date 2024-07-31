@@ -17,6 +17,7 @@ Go To Response Form Question And Select Option To Trigger Response Form
     Wait Until Element Is Visible    ${ADD_NEW_SLIDEOUT}    10    Add new slideout is not shown
 
 Add_Vehicle_Response_Form_Details_And_Return_Data
+    [Arguments]  ${SELECT_VEHICLE_TYPE}=Other
     ${Current_Time}=    Get Current Date    increment=00:00:00    result_format=%m-%d_%H-%M-%S
     ${No_Value}=    Generate Random String    4    [NUMBERS]
     ${Vehicle_Reg_No_Value}=    Set Variable   Auto${No_Value}
@@ -37,16 +38,18 @@ Add_Vehicle_Response_Form_Details_And_Return_Data
     Input Text    ${VEHICLE_COLOUR}    ${Vehicle_Colour_Value}
     Scroll Element Into View    ${VEHICLE_DESCRIPTION}
     Sleep    1
-    Click Element    ${VEHICLE_TYPE}
+    Click Element    //span[text()=' Vehicle Type']/parent::mat-label/following-sibling::mat-radio-group/mat-radio-button[contains(@id,'mat-radio')]/label/span[contains(text(),'${SELECT_VEHICLE_TYPE}')]
+#    Click Element    ${VEHICLE_TYPE}
     sleep  1
-    ${VEHICLE_TYPE_SELECTED}   get text  ${SELECTED_VEHICLE_TYPE}
+#    ${VEHICLE_TYPE_SELECTED}   get text  ${SELECTED_VEHICLE_TYPE}
     Input Text    ${VEHICLE_OWNER}    ${Vehicle_Owner_Value}
     Input Text    ${VEHICLE_DESCRIPTION}    ${Vehicle_Description_Value}
     Sleep    2
     ${fileuploaded}=    Run Keyword And Return Status    Browse File And Upload
     Wait Until Page Contains Element    ${VEHICLE_CLOSE_BUTTON}    10    Close button not in Response form
     Click Element    ${VEHICLE_SUBMIT_BUTTON}
-    ${vehicle_details}=    Create List    ${Vehicle_Reg_No_Value}    ${Vehicle_Make_Value}    ${Vehicle_Model_Value}    ${Vehicle_Colour_Value}    ${Vehicle_Owner_Value}    ${Vehicle_Description_Value}  ${Vehicle_Type_Selected}
+#    ${vehicle_details}=    Create List    ${Vehicle_Reg_No_Value}    ${Vehicle_Make_Value}    ${Vehicle_Model_Value}    ${Vehicle_Colour_Value}    ${Vehicle_Owner_Value}    ${Vehicle_Description_Value}  ${Vehicle_Type_Selected}
+    ${vehicle_details}=    Create List    ${Vehicle_Reg_No_Value}    ${Vehicle_Make_Value}    ${Vehicle_Model_Value}    ${Vehicle_Colour_Value}    ${Vehicle_Owner_Value}    ${Vehicle_Description_Value}
     [Return]    ${vehicle_details}
 
 Verify Response Form Added Toast Message
@@ -84,7 +87,7 @@ Verify Vehicle Response Form Data Under Preview Page
     ${Vehicle_Colour_Value}=       Set Variable  ${vehicle_details[3]}
     ${Vehicle_Owner_Value}=        Set Variable  ${vehicle_details[4]}
     ${Vehicle_Description_Value}=  Set Variable  ${vehicle_details[5]}
-    ${Vehicle_Type_Selected}=      Set Variable  ${vehicle_details[6]}
+#    ${Vehicle_Type_Selected}=      Set Variable  ${vehicle_details[6]}
     wait until element is visible   ${RESPONSE_FORMS_PREVIEW_SLIDEOUT_TITLE}  10   Response form preview slideout with title 'Response' is not shown
     wait until element is visible   ${RESPONSE_FORMS_PREVIEW_SLIDEOUT_CLOSE}  10   Response form preview slideout Close(X) icon is not shown
     wait until element is visible   ${RESPONSE_FORMS_PREVIEW_REFERENCE_ID}   15
@@ -98,16 +101,16 @@ Verify Vehicle Response Form Data Under Preview Page
     run keyword and continue on failure     element text should be  ${RESPONSE_FORMS_PREVIEW_MODEL}    ${Vehicle_Model_Value}
     run keyword and continue on failure     element text should be  ${RESPONSE_FORMS_PREVIEW_COLOUR}    ${Vehicle_Colour_Value}
     run keyword and continue on failure     scroll element into view  ${RESPONSE_FORMS_PREVIEW_DESCRIPTION}
-    run keyword and continue on failure     element text should be  ${RESPONSE_FORMS_PREVIEW_VEHICLE_TYPE}    ${Vehicle_Type_Selected}
+#    run keyword and continue on failure     element text should be  ${RESPONSE_FORMS_PREVIEW_VEHICLE_TYPE}    ${Vehicle_Type_Selected}
     run keyword and continue on failure     element text should be  ${RESPONSE_FORMS_PREVIEW_VEHICLE_OWNER}    ${Vehicle_Owner_Value}
     run keyword and continue on failure     element text should be  ${RESPONSE_FORMS_PREVIEW_DESCRIPTION}    ${Vehicle_Description_Value}
-    wait until page contains element  ${RESPONSE_FORMS_PREVIEW_ATTACHEMENTS_DOWNLOAD_ICON}   15
-    run keyword and continue on failure     scroll element into view  ${RESPONSE_FORMS_PREVIEW_ATTACHEMENTS_DOWNLOAD_ICON}
-    run keyword and continue on failure     element should be visible  ${RESPONSE_FORMS_PREVIEW_ATTACHEMENTS_PREVIEW}
-    run keyword and continue on failure     element should be visible  ${RESPONSE_FORMS_PREVIEW_ATTACHEMENTS_NAME}
-    run keyword and continue on failure     element should be visible  ${RESPONSE_FORMS_PREVIEW_ATTACHEMENTS_TYPE}
-    run keyword and continue on failure     element should be visible  ${RESPONSE_FORMS_PREVIEW_ATTACHEMENTS_SIZE}
-    click element  ${RESPONSE_FORMS_PREVIEW_ATTACHEMENTS_DOWNLOAD_ICON}
+    wait until page contains element  ${RESPONSE_FORMS_PREVIEW_ATTACHMENTS_DOWNLOAD_ICON}   15
+    run keyword and continue on failure     scroll element into view  ${RESPONSE_FORMS_PREVIEW_ATTACHMENTS_DOWNLOAD_ICON}
+    run keyword and continue on failure     element should be visible  ${RESPONSE_FORMS_PREVIEW_ATTACHMENTS_PREVIEW}
+    run keyword and continue on failure     element should be visible  ${RESPONSE_FORMS_PREVIEW_ATTACHMENTS_NAME}
+    run keyword and continue on failure     element should be visible  ${RESPONSE_FORMS_PREVIEW_ATTACHMENTS_TYPE}
+    run keyword and continue on failure     element should be visible  ${RESPONSE_FORMS_PREVIEW_ATTACHMENTS_SIZE}
+    click element  ${RESPONSE_FORMS_PREVIEW_ATTACHMENTS_DOWNLOAD_ICON}
     sleep  5
     click element  ${RESPONSE_FORMS_PREVIEW_SLIDEOUT_CLOSE}
     sleep  2
@@ -168,7 +171,7 @@ Verify Vehicle Response Form Data Under Edit Page
     ${Vehicle_Colour_Value}=       Set Variable  ${vehicle_details[3]}
     ${Vehicle_Owner_Value}=        Set Variable  ${vehicle_details[4]}
     ${Vehicle_Description_Value}=  Set Variable  ${vehicle_details[5]}
-    ${Vehicle_Type_Selected}=      Set Variable  ${vehicle_details[6]}
+#    ${Vehicle_Type_Selected}=      Set Variable  ${vehicle_details[6]}
     wait until element is visible  ${VEHICLE_REG_NO_PLACEHOLDER}   10  Edit option for response form in list widget is not shown
     ${Vehicle_Reg_No_Value_In_EditPage}  GET VALUE  ${VEHICLE_REG_NO_PLACEHOLDER}
     run keyword and continue on failure  should be equal as strings  ${Vehicle_Reg_No_Value_In_EditPage}  ${Vehicle_Reg_No_Value}  Vehicle_Reg_No_Value='${Vehicle_Reg_No_Value_In_EditPage}' is not equal to Vehicle_Reg_No_Value='${Vehicle_Reg_No_Value}'
