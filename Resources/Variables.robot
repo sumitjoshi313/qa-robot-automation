@@ -196,7 +196,7 @@ ${SUBMIT_BUTTON}     xpath=//button[text()='Submit']
 ${UPLOAD_ICON}     id=action-upload
 ${EVENT_SUBMIT_CONFIRMATION_POPUP}  xpath=//div/div[text()=' You are about to submit this event. Are you sure you wish to proceed? ']
 ${CANCEL_BUTTON}               id=btn-confirmation-cancel
-${PROCEED_BUTTON}               id=btn-confirmation-yes
+${PROCEED_BUTTON}               xpath=//zd-button[@id="btn-confirmation-yes"]/button
 ${EVENT_ID}               id=incidentID
 ${ADD_COST_TO_INCIDENT_LABEL}     xpath=//label[text()='Would you like to add any costs?']
 ${COST_YES_OPTION}     xpath=//*[@label="Would you like to add any costs?"]//span[text()='Yes']//parent::p/input
@@ -585,7 +585,7 @@ ${RESPONSE_FORMS_SECOND_REFERENCEID}   xpath=//div[@row-id="1"]/div[@col-id="ref
 ${RESPONSE_FORMS_THIRD_REFERENCEID}    xpath=//div[@row-id="2"]/div[@col-id="referenceId"]/zs-ag-grid-response/span
 ${RESPONSE_FORMS_VIEW_ICON}            id=btn-list-action-view
 ${RESPONSE_FORMS_EDIT_ICON}            id=btn-list-action-edit
-${RESPONSE_FORMS_DELETE_ICON}          id=btn-list-action-delete
+${RESPONSE_FORMS_DELETE_ICON}          id=btn-list-action-delete-response
 ${RESPONSE_FORMS_PREVIEW_SLIDEOUT_TITLE}  xpath=//h3/span[text()=' Response']
 ${RESPONSE_FORMS_PREVIEW_SLIDEOUT_CLOSE}  id=btn-right-panel-close
 ${RESPONSE_FORMS_PREVIEW_REFERENCE_ID}  xpath=//span[text()=' Reference Id ']/following-sibling::span
@@ -625,3 +625,20 @@ ${DESELECT_ALL_CHECKBOX}               xpath=//input[@aria-label="Toggle Select 
 #${VEHICLE_TYPE_COLUMN_DOB}            xpath=//div[@col-id="vehicleType"]/zs-ag-grid-response/span
 #${VEHICLE_OWNER_COLUMN_DOB}           xpath=//div[@col-id="vehicleOwnerIfKnow"]/zs-ag-grid-response/span
 #${VEHICLE_DESCRIPTION_COLUMN_DOB}     xpath=//div[@col-id="description"]/zs-ag-grid-response/span
+
+
+${SUBMITTED_RESPONSE_LIST_BUTTON}     xpath=//span[text()="Submitted Response List"]
+${ADD_RESPONSE_BUTTON}                xpath=//span[text()="Add Response"]
+${RESPONSE_LIST_HEADER}               xpath=//h3/span[text()=' Response List']
+${RESPONSE_LIST_CLOSE_BUTTON}         id=btn-right-panel-close
+${RESPONSE_LIST_RESPONSE_TITLE}       xpath=//div[@class="response-title"]
+${RESPONSE_LIST_DATE_TIME}            xpath=//span[text()='Date and time added:']/following-sibling::span
+${RESPONSE_LIST_VIEW_ICON}      xpath=//i[@class="fal fa-external-link"]
+${RESPONSE_LIST_EDIT_ICON}      xpath=//i[@class="fal fa-pencil"]
+${RESPONSE_LIST_DELETE_ICON}      xpath=//i[@class="fal fa-trash-alt"]
+${RESPONSE_DELETE_CONFIRM_POPUP}      xpath=//div[contains(text(),' Are you sure wish to permanently delete "ST-')]
+${RESPONSE_DELETE_OPTION}      xpath=//button[text()='Delete']
+${RESPONSE_CANCEL_OPTION}      xpath=//button[text()='Cancel']
+${BACK_TO_RESPONSE_FORM_LIST}      xpath=//i[@class="fal fa-arrow-left"]
+${CANCEL_RESPONSE_FORM_SUBMISSION_POPUP}      xpath=//div[text()=' You are about to cancel this response form submission and all data entered will be lost. Are you sure you wish to proceed? ']
+${RESPONSE_DELETED_SUCCESS_TOAST}   Response deleted successfully

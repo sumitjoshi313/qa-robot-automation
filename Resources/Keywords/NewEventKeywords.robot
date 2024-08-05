@@ -197,12 +197,14 @@ Click On Submit Button
 
 
 Verify Confirmation Popup And Select Proceed Option
+#    sleep  2
+    capture page screenshot
     wait until element is visible  ${EVENT_SUBMIT_CONFIRMATION_POPUP}
     wait until element is visible  ${CANCEL_BUTTON}
     click element  ${PROCEED_BUTTON}
 
 Verify Toast Message for Event Created Successfull
-    sleep  5
+#    sleep  2
     capture page screenshot
     run keyword and continue on failure  wait until page contains  has been submitted   30   Toast message not shown after submitting event creation
 
@@ -482,6 +484,7 @@ Verify Total Amount Of Damaged Products
     ${Expected_Cost}=    Calculate Total Cost Of Damaged Products from Subtotals
     log to console  Actual_Total Amount Of Damaged='${Actual_Cost}',Expected_Total Amount Of Damaged='${Expected_Cost}'
     should be equal as numbers    ${Actual_Cost}    ${Expected_Cost}   Displayed Total Amount Of Damaged is not same as expected
+    press keys    None     ESC
     [Return]   ${Actual_Cost}
 
 Calculate Total Cost Of Damaged Products from Subtotals
