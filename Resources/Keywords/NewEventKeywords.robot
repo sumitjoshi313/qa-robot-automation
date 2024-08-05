@@ -192,6 +192,7 @@ Click On Submit Button
     capture page screenshot
     wait until element is visible   ${SUBMIT_BUTTON}
     ${clicked}=      run keyword and return status    click element    ${SUBMIT_BUTTON}
+    sleep  1
     run keyword if    '${clicked}'=='False'     Execute JavaScript    document.evaluate("//button[text()='Submit']", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.click()
 
 
@@ -201,6 +202,8 @@ Verify Confirmation Popup And Select Proceed Option
     click element  ${PROCEED_BUTTON}
 
 Verify Toast Message for Event Created Successfull
+    sleep  5
+    capture page screenshot
     run keyword and continue on failure  wait until page contains  has been submitted   30   Toast message not shown after submitting event creation
 
 Verify Toast Message for Event Cost Linked Successfull
