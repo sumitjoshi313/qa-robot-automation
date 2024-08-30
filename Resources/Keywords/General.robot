@@ -42,6 +42,7 @@ Go To Home Page
     run keyword and ignore error  Execute JavaScript    document.evaluate("//button[normalize-space()='Discard']", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.click()
     run keyword and ignore error  Execute JavaScript    document.evaluate("//button[text()='Yes, Leave']", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.click()
     run keyword and ignore error  Execute JavaScript    document.evaluate("//button[@id='btn-right-panel-close']", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.click()
+    run keyword and ignore error  Execute JavaScript    document.evaluate("//*[@id='bottom-sheet-close']", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.click()
     WAIT UNTIL ELEMENT IS VISIBLE  ${DASHBOARD_HEADER}  30  Failed to go to dashboard page after 30 secs
     set selenium implicit wait  5
     capture page screenshot

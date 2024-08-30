@@ -25,7 +25,7 @@ Login With Valid Credentials
 Verify Login Successful
     [Documentation]    Verifies that the login was successful.
     WAIT UNTIL ELEMENT IS VISIBLE    ${HOME_BUTTON}     45      Home Button not visible, Login failed
-#    sleep  5
+    sleep  5
     ${element_present}=    Run Keyword And Return Status    Page Should Contain Element    ${ALLOW_BUTTON}
     RUN KEYWORD IF    ${element_present}   click element    ${ALLOW_BUTTON}
     WAIT UNTIL ELEMENT IS VISIBLE  ${DASHBOARD_HEADER}

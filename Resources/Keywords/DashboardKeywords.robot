@@ -80,6 +80,7 @@ Add Incidents List Widget In DashBoard Page
     ${Name}  set variable    AutomationWidget${Current_Time}
     wait until element is visible  ${DASHBOARD_ADD_WIDGET_BUTTON}  5  Add widget button is not shown
     click element   ${DASHBOARD_ADD_WIDGET_BUTTON}
+    sleep  2
     wait until element is visible  ${DASHBOARD_LIST_WIDGET_OPTION}  5  List widget option is not shown
     click element   ${DASHBOARD_LIST_WIDGET_OPTION}
     wait until element is visible  ${DASHBOARD_ADD_WIDGET_SLIDEOUT}  5  Add widget slideout is not shown

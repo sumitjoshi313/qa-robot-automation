@@ -1076,6 +1076,11 @@ Add New Task
     run keyword and continue on failure  element text should be  ${TASK_PREVIEW_PAGE_TASK_STATUS}    Pending
     ${Formatted_Created_Date_Selected}=   Convert Date	   ${Created_date}    result_format=%d/%m/%Y - %H:%M  date_format=%d/%m/%Y %H:%M
     run keyword and continue on failure  element text should be  ${TASK_PREVIEW_PAGE_CREATED_DATETIME}    ${Formatted_Created_Date_Selected}
+    ${DATE_TIME}    get text  ${TASK_PREVIEW_PAGE_CREATED_DATETIME}
+    ${parts}     Split String    ${DATE_TIME}    -
+    ${time}      Strip String    ${parts}[1]
+    log to console  time=${time}
+    validate time with tolerance  ${time}
     run keyword if   '${add_attachment}'=='yes' and '${fileuploaded}'=='True'  wait until page contains element  ${TASK_PREVIEW_PAGE_DOWNLOAD_ICON}  10  Attachment download icon not present in page
     run keyword if   '${add_attachment}'=='yes' and '${fileuploaded}'=='True'  scroll element into view  ${TASK_PREVIEW_PAGE_DOWNLOAD_ICON}
     run keyword and ignore error  scroll element into view  ${TASK_PREVIEW_PAGE_INSTRUCTION}
@@ -1328,6 +1333,7 @@ Navigate To Event Page
 Select All Records Page
     wait until element is visible  ${EVENT_ALL_RECORDS_PAGE}  25  All Records page is not shown
     click element   ${EVENT_ALL_RECORDS_PAGE}
+    sleep  10
 
 Get Random Event ID From The List Widget
      Wait Until Page Contains Element    ${EVENT_REFERENCE_NUMBERS}  30  Event reference numbers is not shown
