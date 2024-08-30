@@ -113,6 +113,8 @@ ${CREATED_BY_EXPORT_PAGE_COLUMN_HEADER}    xpath://span[@ref='eText'][text()='Cr
 ${CREATED_DATE_AND_TIME_EXPORT_PAGE_COLUMN_HEADER}    xpath://span[@ref='eText'][text()='Created Date & Time']
 ${DUE_DATE_AND_TIME_EXPORT_PAGE_COLUMN_HEADER}    xpath://span[@ref='eText'][text()='Due Date & Time']
 ${TASK_REFERENCE_CHECKBOX}    xpath://span[@class='ag-column-select-column-label' and text()='Task Reference']
+${CREATED_DATE_AND_TIME_CHECKBOX}    xpath://span[@class='ag-column-select-column-label' and text()='Created Date & Time']
+${DUE_DATE_AND_TIME_CHECKBOX}    xpath://span[@class='ag-column-select-column-label' and text()='Due Date & Time']
 ${TASK_TITLE_CHECKBOX}    xpath://span[@class='ag-column-select-column-label' and text()='Task Title']
 ${TASK_TYPE_CHECKBOX}      xpath://span[@class='ag-column-select-column-label' and text()='Task Type']
 ${ASSIGNED_TO_CHECKBOX}    xpath://span[@class='ag-column-select-column-label' and text()='Assigned To']

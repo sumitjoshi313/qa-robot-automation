@@ -158,7 +158,7 @@ RF_07_Verify Adding The Response Form In Event Workflow And Verify The Same In R
 
 Verify Adding The Response Form In Event Workflow And Verify Viewing Editng And Deleting It Under Submitted Response Form List
     [Documentation]    Test to adding a new response form in eevent workflow and verify data in list widget
-    [Tags]  Response-Form  DataExport
+    [Tags]  Response-Form
     Navigate To New Event Page
     Select Event Category  Daily Occurrence Book
     Select Event Outcome  Daily Occurrence Book
@@ -215,7 +215,7 @@ Verify Adding The Response Form In Event Workflow And Verify The Same In Submitt
 
 Verify Deleting Response Form In Response Form List Widget
     [Documentation]    Test verify data added in Edit response forms
-    [Tags]  Response-Form  DataExport
+    [Tags]  Response-Form
     Navigate To New Event Page
     Select Event Category  Daily Occurrence Book
     Select Event Outcome  Daily Occurrence Book
@@ -240,7 +240,7 @@ Verify Deleting Response Form In Response Form List Widget
 
 Verify Adding A Response Form Through Workflow And Submit The Event Again Edit The Event and Update the Response Form And verify the After Saving
     [Documentation]    Test verify editing response forms and validate the data
-    [Tags]  Response-Form  DataExport
+    [Tags]  Response-Form
     Navigate To New Event Page
     Select Event Category  Daily Occurrence Book
     Select Event Outcome  Daily Occurrence Book
@@ -273,35 +273,35 @@ Verify Adding A Response Form Through Workflow And Submit The Event Again Edit T
     Verify Vehicle Response Form Data Under Preview Page  ${Form_Edited_Data}
     Close Response Form Preview Slideout
 
-# This is failing due to https://zinc-digital.atlassian.net/browse/SYNAPSE-14709
-#Verify Searching The Event And Adding The Response Form In Event Workflow And Verify The Same In Submitted Response List By Searching And Editing The Event
-#    [Documentation]    Test to adding a new response form in eevent workflow and verify data in list widget
-#    [Tags]  Response-Form  DataExport1
-#    Navigate To New Event Page
-#    Select Event Category  Daily Occurrence Book
-#    Select Event Outcome  Daily Occurrence Book
-#    Select Event Type   DOB Entry
-#    Verify Reporter Step Is Completed
-#    Click On Next Button
-#    Select Locate Me Option In Map
-#    Verify Location Step Is Completed
-#    Click On Next Button
-#    Verify Detail Step Is Completed
-#    Click On Submit Button
-#    Verify Confirmation Popup And Select Proceed Option
-#    Verify Toast Message for Event Created Successfull
-#    Verify Event Created Successfully
-#    Navigate To Search Page
-#    Search For Event  dob
-#    Verify Search Page Elements
-#    Edit The Searched Event
-#    Go To Response Form Triggering Question While Editing Event
-#    Go To Response Form Question And Select Option To Trigger Response Form
-#    ${vehicle_details}  Add_Vehicle_Response_Form_Details_And_Return_Data
-#    Verify Response Form Added Toast Message
-#    Navigate To Submitted Response List
-#    Validate_Date_Time_Shown_In_Submitted_Response_List
-#    Verify Added Response Form Shown Under Submitted Response List
+
+Verify Searching The Event And Adding The Response Form In Event Workflow And Verify The Same In Submitted Response List By Searching And Editing The Event
+    [Documentation]    Test to adding a new response form in eevent workflow and verify data in list widget
+    [Tags]  Response-Form  widget-export123
+    Navigate To New Event Page
+    Select Event Category  Daily Occurrence Book
+    Select Event Outcome  Daily Occurrence Book
+    Select Event Type   DOB Entry
+    Verify Reporter Step Is Completed
+    Click On Next Button
+    Select Locate Me Option In Map
+    Verify Location Step Is Completed
+    Click On Next Button
+    Verify Detail Step Is Completed
+    Click On Submit Button
+    Verify Confirmation Popup And Select Proceed Option
+    Verify Toast Message for Event Created Successfull
+    Verify Event Created Successfully
+    Navigate To Search Page
+    Search For Event  dob
+    Verify Search Page Elements
+    Edit The Searched Event
+    Go To Response Form Triggering Question While Editing Event
+    Go To Response Form Question And Select Option To Trigger Response Form
+    ${vehicle_details}  Add_Vehicle_Response_Form_Details_And_Return_Data
+    Verify Response Form Added Toast Message
+    Navigate To Submitted Response List
+    Validate_Date_Time_Shown_In_Submitted_Response_List
+    Verify Added Response Form Shown Under Submitted Response List
 
 Verify Adding Response Form Through Link Resource Option And Verify The Same In Response Form List
     [Documentation]    Test verify handling the error for invalid data in response form

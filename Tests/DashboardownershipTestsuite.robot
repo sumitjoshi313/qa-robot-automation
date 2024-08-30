@@ -32,6 +32,7 @@ TC_DO_39Verify Dashboard Ownership Page Share With Access Level
     Click On Add New Button
     Select Access Level From Dropdown
     Click On Share Button
+    Verify Dashboard Shared Success Message
 
 TC_DO_40Verify Dashboard Ownership Page Share With Individual
     [Documentation]    Test The Dashboard Ownership page Share With Individual Access
@@ -44,6 +45,7 @@ TC_DO_40Verify Dashboard Ownership Page Share With Individual
     Select Share With Individual Access
     Select Individual Access Level
     Click On Share Button
+    Verify Dashboard Shared Success Message
 
 
 TC_DO_41Verify Creators Email id On Dashboard Ownership Page

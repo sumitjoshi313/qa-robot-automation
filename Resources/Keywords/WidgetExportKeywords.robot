@@ -235,9 +235,6 @@ Go to tasks widget export page
 
 verify the naming convention of the file while exporting the task widget
     [Documentation]    Verify the file name under saved reports while exporting the task widget
-    Navigate To Tasks Module
-    Go To Tasks Page Under Tasks Module
-    Go To Tasks Widget Export Page
     Wait Until Element Is Visible    ${task_widget_export_naming_convention}    10    the naming convention is not visible
     ${extracted_task_widget_export_naming_convention}    Get Text     ${task_widget_export_naming_convention}
     Log To Console    ${extracted_task_widget_export_naming_convention}
@@ -322,53 +319,57 @@ Verify the task reference of newly added task
     Log To Console    ${extracted_task_reference}
 
 Verify Task Reference column header in task export page
-    Go To Tasks Widget Export Page
     Wait Until Element Is Visible    ${TASK_REFERENCE_EXPORT_PAGE_COLUMN_HEADER}    10
     ${extracted_task_reference_column_header}    Get Text    ${TASK_REFERENCE_EXPORT_PAGE_COLUMN_HEADER}
     Log To Console    ${extracted_task_reference_column_header}
+    Click Element    ${TASK_REFERENCE_CHECKBOX}
 
 Verify Task Title column header in task export page
     Wait Until Element Is Visible    ${TASK_TITLE_EXPORT_PAGE_COLUMN_HEADER}
     ${extracted_task_title_column_header}    Get Text    ${TASK_TITLE_EXPORT_PAGE_COLUMN_HEADER}
     Log To Console    ${extracted_task_title_column_header}
+    Click Element    ${TASK_TITLE_CHECKBOX}
 
 Verify Task Type column header in task export page
     Wait Until Element Is Visible    ${TASK_TYPE_EXPORT_PAGE_COLUMN_HEADER}
     ${extracted_task_type_column_header}    Get Text    ${TASK_TYPE_EXPORT_PAGE_COLUMN_HEADER}
     Log To Console    ${extracted_task_type_column_header}
+    Click Element    ${TASK_TYPE_CHECKBOX}
 
 Verify Assigned To column header in task export page
     Wait Until Element Is Visible    ${ASSIGNED_TO_EXPORT_PAGE_COLUMN_HEADER}
     ${extracted_assigned_to_column_header}    Get Text    ${ASSIGNED_TO_EXPORT_PAGE_COLUMN_HEADER}
     Log To Console    ${extracted_assigned_to_column_header}
+    Click Element    ${ASSIGNED_TO_CHECKBOX}
 
 Verify Created By column header in task export page
     Wait Until Element Is Visible    ${CREATED_BY_EXPORT_PAGE_COLUMN_HEADER}
     ${extracted_created_by_column_header}    Get Text    ${CREATED_BY_EXPORT_PAGE_COLUMN_HEADER}
     Log To Console    ${extracted_created_by_column_header}
+    Click Element    ${CREATED_BY_CHECKBOX}
 
 Verify Created date and time column header in task export page
     Wait Until Element Is Visible    ${CREATED_DATE_AND_TIME_EXPORT_PAGE_COLUMN_HEADER}
     ${extracted_created_date_and_time_column_header}    Get Text    ${CREATED_DATE_AND_TIME_EXPORT_PAGE_COLUMN_HEADER}
     Log To Console    ${extracted_created_date_and_time_column_header}
+    scroll element into view  ${CREATED_DATE_AND_TIME_CHECKBOX}
+    click element  ${CREATED_DATE_AND_TIME_CHECKBOX}
+
 
 Verify Due date and time column header in task export page
     Scroll Element Into View    ${DUE_DATE_AND_TIME_EXPORT_PAGE_COLUMN_HEADER}
     Wait Until Element Is Visible    ${DUE_DATE_AND_TIME_EXPORT_PAGE_COLUMN_HEADER}
     ${extracted_due_date_time_column_header}    Get Text    ${DUE_DATE_AND_TIME_EXPORT_PAGE_COLUMN_HEADER}
     Log To Console    ${extracted_due_date_time_column_header}
+    scroll element into view  ${DUE_DATE_AND_TIME_CHECKBOX}
+    click element  ${DUE_DATE_AND_TIME_CHECKBOX}
 
 Verify Event Reference column header in task export page
-    Click Element    ${TASK_REFERENCE_CHECKBOX}
-    Click Element    ${TASK_TITLE_CHECKBOX}
-    Click Element    ${TASK_TYPE_CHECKBOX}
-    Click Element    ${ASSIGNED_TO_CHECKBOX}
     Wait Until Element Is Visible    ${EVENT_REFERENCE_EXPORT_PAGE_COLUMN_HEADER}    10
     ${extracted_event_reference_column_header}    Get Text    ${EVENT_REFERENCE_EXPORT_PAGE_COLUMN_HEADER}
     Log To Console    ${extracted_event_reference_column_header}
 
 Verify Teams column header in task export page
-    Click Element    ${CREATED_BY_CHECKBOX}
     Wait Until Element Is Visible    ${TEAMS_EXPORT_PAGE_COLUMN_HEADER}
     ${extracted_teams_column_header}    Get Text    ${TEAMS_EXPORT_PAGE_COLUMN_HEADER}
     Log To Console    ${extracted_teams_column_header}

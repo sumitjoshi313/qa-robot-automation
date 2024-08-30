@@ -35,6 +35,7 @@ Select Access Level From Dropdown
     Sleep    3
 
 Click on Share Button
+    press keys    None     ESC
     Wait Until Element Is Visible    ${share Button}    45
     Double Click Element    ${share Button}
 
@@ -61,6 +62,7 @@ Select Individual Access Level
     Wait Until Element Is Visible    ${search text}    30
     Click Element    ${search text}
     Input Text    ${search text}    sai
+    sleep  2
     Wait Until Element Is Visible    ${user id}    40
     Click Element    ${user id}
 
@@ -123,8 +125,8 @@ Click on delete page
     Wait Until Element Is Visible    ${delete page}    30
     Click Element    ${delete page}
 
-verify message
-    Wait Until Page Contains    Dashboard shared successfully
+Verify Dashboard Shared Success Message
+    run keyword and continue on failure  Wait Until Page Contains    Dashboard shared successfully   15   Failed to show toast message as "Dashboard shared successfully"
     
 Delete access level
     Wait Until Element Is Visible    ${access level Delete}    30

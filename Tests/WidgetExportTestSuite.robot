@@ -93,6 +93,7 @@ Adding a new task and the perform task widget export
 Verify all the column headers on the task export page
     [Documentation]    Verify all the columns on the task export page
     [Tags]    widget-export
+    Go To Tasks Widget Export Page
     Verify Task Reference Column Header In Task Export Page
     Verify Task Title Column Header In Task Export Page
     Verify Task Type Column Header In Task Export Page
@@ -112,6 +113,7 @@ verify data source at the time of task widget export in the export page
 Verify the task export csv file name in the task export page
     [Documentation]    Verify the file name under saved reports while exporting the task widget
     [Tags]    widget-export
+    Go To Tasks Widget Export Page
     Verify The Naming Convention Of The File While Exporting The Task Widget
 
 Verify the date and time component while performing task export
