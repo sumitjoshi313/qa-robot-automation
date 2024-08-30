@@ -42,7 +42,7 @@ ${Data_source_Task}                   xpath=//div[@role="option" and text()="Tas
 ${Widget_saved_filter}                xpath=//*[@id="select-widget-filter"]/div/label/span/span[1]
 ${Saved_filter_search}                xpath=//input[@placeholder="Search"]
 ${Dashboard_page_search}              id=left-panel-search-box
-${Task_filter_assign}                 xpath=//div[text()="Task Filter Visibility Test1 "]
+${Task_filter_assign}                 xpath=//div[text()="Task Filter Visibility Test1 "] | //div[@class="zd-select-option" and contains(text(),"Task")]
 ${X_axis_button}                      id=chartXAxis_dummy
 ${X_axis_option}                      xpath=//div[@role="option" and text()="Assigned To"]
 ${Widget_size}                        xpath=//*[@id="widgetSize_dummy"]

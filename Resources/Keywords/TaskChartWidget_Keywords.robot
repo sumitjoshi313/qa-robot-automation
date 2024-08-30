@@ -48,6 +48,8 @@ Adding First Widget
 
 Adding Chart Widget
     Wait Until Element Is Visible    ${chart_widget}    30    Cannot find chart widget
+    sleep  1
+    scroll element into view  ${chart_widget}
     Click Element    ${chart_widget}
     Sleep    5
     Click Element    ${type_Of_chart}

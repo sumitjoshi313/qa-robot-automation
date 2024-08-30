@@ -11,6 +11,12 @@ Resource   General.robot
 
 *** Keywords ***
 Navigate To Data Module
+    scroll element into view   ${TASKS_MODULE}
+    sleep  0.5
+    scroll element into view   ${NOTIFICATIONS_MODULE}
+    sleep  0.5
+    scroll element into view   ${LOCATIONS_MODULE}
+    sleep  0.5
     scroll element into view   ${DATA_MODULE}
     wait until element is visible  ${DATA_MODULE}  5  Data module is not shown
     click element   ${DATA_MODULE}

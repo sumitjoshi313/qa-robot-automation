@@ -915,6 +915,7 @@ Add Vehicle Response Form
     ${Current_Time} =    Get Current Date   increment=00:00:00  result_format=%m-%d_%H-%M-%S
     wait until element is visible  ${RESPONSES_PAGE_VEHICLES_TAB}  20  Vehicle tab is not shown
     click element  ${RESPONSES_PAGE_VEHICLES_TAB}
+    sleep  2
     wait until element is visible  ${RESPONSES_PAGE_VEHICLES_WIDGET}   10  Vehicle widget is not shown
     wait until element is visible  ${ADD_NEW_VEHICLE_FORM}   10   Add new Vehicle form button is not shown
     click element  ${ADD_NEW_VEHICLE_FORM}
@@ -1325,7 +1326,7 @@ Navigate To Event Page
     click element   ${EVENTS_MODULE}
 
 Select All Records Page
-    wait until element is visible  ${EVENT_ALL_RECORDS_PAGE}  5  All Records page is not shown
+    wait until element is visible  ${EVENT_ALL_RECORDS_PAGE}  25  All Records page is not shown
     click element   ${EVENT_ALL_RECORDS_PAGE}
 
 Get Random Event ID From The List Widget

@@ -133,3 +133,265 @@ Apply a event query filter and perform event widget export
      Click Element    xpath://*[@name="queryBuilderValueField"]//input[@placeholder="Please select"]
      Click Element    xpath://div[contains(text(),'Reporter')]
      #to be done further
+
+Task Widget Export
+    Wait Until Element Is Visible   ${LOCATOR_EXPORT_CSV_BUTTON}    15
+    Sleep    3
+    Click Element    ${LOCATOR_EXPORT_CSV_BUTTON}
+#    ${Current_Time}=    Get Current Date    result_format= %d/%m/%Y %H:%M
+#    log to console   date and time of task export:${Current_Time}
+    Wait Until Page Contains    ${LOCATOR_EXPORT_NOTIFICATION}    15
+    Wait Until Page Contains    ${LOCATOR_EXPORT_COMPLETE}   20
+    Click Element    ${LOCATOR_VIEW_BUTTON}
+    Wait Until Element Is Visible    ${LOCATOR_SAVED_REPORT}    10
+    Wait Until Element Is Visible    ${LOCATOR_EXPORT_CSV_BUTTON}    10
+#    ${Task_exported_time}=    Get Current Date    result_format=Note added on %d/%m/%Y at %H:%M
+#    Log To Console    date and time on task export page:${Task_exported_time}
+    Click Element    ${LOCATOR_EXPORT_CSV_BUTTON}
+    Sleep    3
+#    [Return]  ${Current_Time}    ${Task_exported_time}
+
+Apply a task query filter and perform Export
+    [Documentation]    Apply query builder and perform task widget export
+    Navigate To Tasks Module
+    Go To Tasks Page Under Tasks Module
+    Wait Until Element Is Visible    ${TASKS_PAGE_Task_WIDGET}   10    widget named as tasks was not visible
+    Sleep    3
+    Wait Until Element Is Visible    ${Add query}    5    add query button was not visible
+    Click Element    ${Add query}
+    Wait Until Element Is Visible    ${SELECT_SAVED_FILTER}    10    select saved filter was not visible
+    Click Element    ${SELECT_SAVED_FILTER}
+    Click Element    ${SEARCH_SELECT_SAVED_FILTER}
+    Input Text    ${SEARCH_SELECT_SAVED_FILTER}    Automation
+    Sleep    2
+    Click Element    ${SAVED_FILTER_SELECTED_OPTION}
+    Sleep     1
+    Wait Until Element Is Visible    ${SAVE_AND_RUN_BUTTON}    10    save and run button was not visible
+    Click Element   ${SAVE_AND_RUN_BUTTON}
+    Wait Until Element Is Visible    ${OVERWRITE_BUTTON}     10    overwrite button is not visible
+    Click Element     ${OVERWRITE_BUTTON}
+    sleep  5
+    Wait Until Element Is Visible   ${APPLIED_QUERY_CHIP}    5    applied query chip was not visible
+    Scroll Element Into View    ${TASK_WIDGET_ROW_COUNT}
+    Wait Until Element Is Visible    ${TASK_WIDGET_ROW_COUNT}    10    task widget row count was not visible
+    Sleep    5
+    ${query_applied_task_row_count}    Get Text     ${TASK_WIDGET_ROW_COUNT}
+    Task Widget Export
+    ${query_applied_task_export_row_count}    Get Text    ${EXPORTED_TASK_ROW_COUNT}
+    Should Be Equal As Numbers    ${query_applied_task_row_count}    ${query_applied_task_export_row_count}
+
+Select overdue Query chip and perform task export
+    [Documentation]    Apply overdue filter and perform task widget export
+    Navigate To Tasks Module
+    Go To Tasks Page Under Tasks Module
+    Wait Until Element Is Visible    ${OVERDUE_QUERY_CHIP}    5    overdue query chip is not visible
+    Click Element    ${OVERDUE_QUERY_CHIP}
+    Wait Until Element Is Visible    ${TASK_REFERENCE_WIDGET_HEADER}    10    task reference header is not visible
+    Scroll Element Into View     ${OVERDUE_TASK_WIDGET_ROW_COUNT}
+    Sleep    3
+    Scroll Element Into View     ${OVERDUE_TASK_WIDGET_ROW_COUNT}
+    Wait Until Element Is Visible     ${OVERDUE_TASK_WIDGET_ROW_COUNT}     10    overdue record count is not visible
+    ${overdue_chip_applied_count}    Get Text    ${OVERDUE_TASK_WIDGET_ROW_COUNT}
+    Task Widget Export
+    ${overdue_chip_applied_export_count}    Get Text    ${EXPORTED_TASK_ROW_COUNT}
+    Should Be Equal As Numbers    ${overdue_chip_applied_count}    ${overdue_chip_applied_export_count}    the row count is not equal when overdue query is applied
+
+Perform Task widget export and verify the data source in the export page
+    [Documentation]    Verify the data source on the task export page
+    Navigate To Tasks Module
+    Go To Tasks Page Under Tasks Module
+    Task Widget Export
+    Wait Until Element Is Visible    ${DATA_SOURCE_TASK_EXPORT_PAGE}    5    data source is not visible after 5 seconds
+
+Verify deleting the report in the export page and then performing new export and verifying the naming convention
+    Navigate To Tasks Module
+    Go To Tasks Page Under Tasks Module
+    Task Widget Export
+    Wait Until Element Is Visible    ${task_widget_export_naming_convention}    5    task export csv file is not visible
+    ${exported_task_csv_file_before_deletion}    Get Text    ${task_widget_export_naming_convention}
+    Click Element    ${THREE_DOTS_ON_EXPORT_PAGE}
+    Click Element    ${DELETE_REPORT_BUTTON}
+    Wait Until Element Is Visible    ${DELETE_DIALOG_BOX}    10    dialog box is not visible
+    Click Element    ${DIALOG_BOX_DELETE_BUTTON}
+    Wait Until Page Contains    Deleted    5    Deleted toast message is not visible
+    Sleep    2
+    Navigate To Tasks Module
+    Go To Tasks Page Under Tasks Module
+    Task Widget Export
+    Wait Until Element Is Visible    ${task_widget_export_naming_convention}    5    the naming convention is not visible
+    ${exported_task_csv_file_after_deletion}    Get Text    ${task_widget_export_naming_convention}
+    Should Be Equal    ${exported_task_csv_file_before_deletion}    ${exported_task_csv_file_after_deletion}    the file name validation has failed
+
+Go to tasks widget export page
+    Navigate To Tasks Module
+    Go To Tasks Page Under Tasks Module
+    Wait Until Element Is Visible    ${LOCATOR_EXPORT_CSV_BUTTON}   20    export csv button is not visible
+    Sleep    3
+    Click Element    ${LOCATOR_EXPORT_CSV_BUTTON}
+    Wait Until Page Contains    ${LOCATOR_EXPORT_NOTIFICATION}     20    export toast message is not visible
+    Wait Until Page Contains    ${LOCATOR_EXPORT_COMPLETE}     20    export completed toast message is not visible
+    Click Element    ${LOCATOR_VIEW_BUTTON}
+    Wait Until Element Is Visible    ${LOCATOR_SAVED_REPORT}    10    saved report section is not visible
+
+verify the naming convention of the file while exporting the task widget
+    [Documentation]    Verify the file name under saved reports while exporting the task widget
+    Navigate To Tasks Module
+    Go To Tasks Page Under Tasks Module
+    Go To Tasks Widget Export Page
+    Wait Until Element Is Visible    ${task_widget_export_naming_convention}    10    the naming convention is not visible
+    ${extracted_task_widget_export_naming_convention}    Get Text     ${task_widget_export_naming_convention}
+    Log To Console    ${extracted_task_widget_export_naming_convention}
+
+Verify date and time of the task export
+    [Documentation]    Verify the date and time while exporting the task widget
+    Navigate To Tasks Module
+    Go To Tasks Page Under Tasks Module
+    Wait Until Element Is Visible   ${LOCATOR_EXPORT_CSV_BUTTON}    15    export csv button is not visible
+    Sleep    3
+    ${Exported_Time}=    Get Current Date    result_format=%d/%m/%Y %H:%M
+    log to console   Widget exported DateTime: ${Exported_Time}
+    Click Element    ${LOCATOR_EXPORT_CSV_BUTTON}
+    Wait Until Page Contains    ${LOCATOR_EXPORT_NOTIFICATION}    15
+    Wait Until Page Contains    ${LOCATOR_EXPORT_COMPLETE}   20
+    Click Element    ${LOCATOR_VIEW_BUTTON}
+    Wait Until Element Is Visible    ${LOCATOR_SAVED_REPORT}    5    saved report section is not visible
+    Wait Until Element Is Visible    ${LOCATOR_EXPORT_CSV_BUTTON}    5     export csv button is not visible
+    Wait Until Element Is Visible    ${task_export_date_and_time}    5    date and time is not visible on export page
+    ${date_and_time_in_Export_Module}    Get Text    ${task_export_date_and_time}
+    Log To Console    ${date_and_time_in_Export_Module}
+    should be equal  ${Exported_Time}  ${date_and_time_in_Export_Module}  Date of export is not correct in export module
+#    Navigate To Tasks Module
+#    Go To Tasks Page Under Tasks Module
+#    Go To Tasks Widget Export Page
+#    Wait Until Element Is Visible    ${task_export_date_and_time}    5
+#    ${extracted_task_export_date_and_time}    Get Text    ${task_export_date_and_time}
+#    Log To Console    ${extracted_task_export_date_and_time}
+
+Add a new task and perform task widget export
+    [Documentation]    Adding a new task and post it performing task export
+    [Arguments]  ${add_attachment}=no
+    Navigate To Tasks Module
+    Go To Tasks Page Under Tasks Module
+    wait until element is visible  ${ADD_NEW_TASK}   10   Add new task button (+) is not shown
+    sleep  1
+    click element  ${ADD_NEW_TASK}
+    wait until element is visible  ${ASSIGN_TASK_SLIDEOUT}   10  Assign task slideout is not shown
+    wait until element is visible  ${TASK_TITLE_HEADER}   10  Task title header is not shown
+    wait until element is visible  ${TASK_TITLE_TEXTBOX}   10  Task title text field is not shown
+    input text   ${TASK_TITLE_TEXTBOX}    AdityaAutomatedTask
+    wait until element is visible   ${TASK_TYPE_HEADER}  10  Task type header is not shown
+    wait until element is visible   ${TASK_TYPE_DROPDOWN}  10  Task type drop down is not shown
+    click element  ${TASK_TYPE_DROPDOWN}
+    ${dropdown_options}  CREATE LIST  Audit / Review   Incident Response  Operational Task  Dispatch
+    ${task_type_selected}=  Evaluate  random.choice($dropdown_options)
+    log to console  ${task_type_selected}
+    wait until element is visible  //div[@role='option' and contains(text(),'${task_type_selected}')]   10  Task type '${task_type_selected}' is not shown
+    click element   //div[@role='option' and contains(text(),'${task_type_selected}')]
+    wait until page contains element  ${TASK_ASSIGNED_TO_LABEL}  10  Assigned To label is not shown
+    click element  ${TASK_ASSIGNED_TO_FIELD}
+    wait until element is visible  ${TASK_ASSIGNED_TO_SEARCH_BOX}  5  Search box is not shown
+    input text  ${TASK_ASSIGNED_TO_SEARCH_BOX}    Aditya
+    wait until element is visible  ${TASK_ASSIGNED_TO_SEARCHED_RESULT}  10
+    click element  ${TASK_ASSIGNED_TO_SEARCHED_RESULT}
+    wait until page contains element  ${TASK_DUE_DATE_TIME_LABEL}  5
+    click element  ${TASK_DUE_DATE_TIME}
+    SLEEP  2
+    ${Tomorrow_Date} =    Get Current Date   increment=1 Day  result_format=%d/%m/%Y %H:%M
+    log to console  ${Tomorrow_Date}
+    Set_Date_And_Time  ${Tomorrow_Date}
+    sleep  1
+    ${Due_Date_Selected}   get element attribute  ${TASK_DUE_DATE_TIME}  value
+    wait until page contains element  ${TASK_INSTRUCTIONS_LABEL}  10  Instructions label is not shown
+    wait until page contains element  ${TASK_INSTRUCTIONS_TEXTBOX}  10   Instructions textbox is not shown
+    input text  ${TASK_INSTRUCTIONS_TEXTBOX}  This is automated instruction added
+    capture page screenshot
+    wait until page contains element  ${TASK_SLIDEOUT_CLOSE_BUTTON}  5  Close button not shown in Add task slideout
+    wait until page contains element  ${TASK_SLIDEOUT_SAVE_BUTTON}  5  Save button not shown in Add task slideout
+    click element  ${TASK_SLIDEOUT_SAVE_BUTTON}
+    wait until page contains  has been added successfully  15   Toast message is not shown
+    Sleep    4
+
+Verify the task reference of newly added task
+    [Documentation]    Verify task reference of the newly added task on the task export page
+    Click Element    ${LOCATOR_EXPORT_CSV_BUTTON}
+    Wait Until Page Contains    ${LOCATOR_EXPORT_NOTIFICATION}     30
+    Wait Until Page Contains    ${LOCATOR_EXPORT_COMPLETE}     30
+    Click Element    ${LOCATOR_VIEW_BUTTON}
+    Wait Until Element Is Visible    ${LOCATOR_SAVED_REPORT}    10
+    ${extracted_task_reference}    Get Text    xpath://div[@row-id='0']
+    Log To Console    ${extracted_task_reference}
+
+Verify Task Reference column header in task export page
+    Go To Tasks Widget Export Page
+    Wait Until Element Is Visible    ${TASK_REFERENCE_EXPORT_PAGE_COLUMN_HEADER}    10
+    ${extracted_task_reference_column_header}    Get Text    ${TASK_REFERENCE_EXPORT_PAGE_COLUMN_HEADER}
+    Log To Console    ${extracted_task_reference_column_header}
+
+Verify Task Title column header in task export page
+    Wait Until Element Is Visible    ${TASK_TITLE_EXPORT_PAGE_COLUMN_HEADER}
+    ${extracted_task_title_column_header}    Get Text    ${TASK_TITLE_EXPORT_PAGE_COLUMN_HEADER}
+    Log To Console    ${extracted_task_title_column_header}
+
+Verify Task Type column header in task export page
+    Wait Until Element Is Visible    ${TASK_TYPE_EXPORT_PAGE_COLUMN_HEADER}
+    ${extracted_task_type_column_header}    Get Text    ${TASK_TYPE_EXPORT_PAGE_COLUMN_HEADER}
+    Log To Console    ${extracted_task_type_column_header}
+
+Verify Assigned To column header in task export page
+    Wait Until Element Is Visible    ${ASSIGNED_TO_EXPORT_PAGE_COLUMN_HEADER}
+    ${extracted_assigned_to_column_header}    Get Text    ${ASSIGNED_TO_EXPORT_PAGE_COLUMN_HEADER}
+    Log To Console    ${extracted_assigned_to_column_header}
+
+Verify Created By column header in task export page
+    Wait Until Element Is Visible    ${CREATED_BY_EXPORT_PAGE_COLUMN_HEADER}
+    ${extracted_created_by_column_header}    Get Text    ${CREATED_BY_EXPORT_PAGE_COLUMN_HEADER}
+    Log To Console    ${extracted_created_by_column_header}
+
+Verify Created date and time column header in task export page
+    Wait Until Element Is Visible    ${CREATED_DATE_AND_TIME_EXPORT_PAGE_COLUMN_HEADER}
+    ${extracted_created_date_and_time_column_header}    Get Text    ${CREATED_DATE_AND_TIME_EXPORT_PAGE_COLUMN_HEADER}
+    Log To Console    ${extracted_created_date_and_time_column_header}
+
+Verify Due date and time column header in task export page
+    Scroll Element Into View    ${DUE_DATE_AND_TIME_EXPORT_PAGE_COLUMN_HEADER}
+    Wait Until Element Is Visible    ${DUE_DATE_AND_TIME_EXPORT_PAGE_COLUMN_HEADER}
+    ${extracted_due_date_time_column_header}    Get Text    ${DUE_DATE_AND_TIME_EXPORT_PAGE_COLUMN_HEADER}
+    Log To Console    ${extracted_due_date_time_column_header}
+
+Verify Event Reference column header in task export page
+    Click Element    ${TASK_REFERENCE_CHECKBOX}
+    Click Element    ${TASK_TITLE_CHECKBOX}
+    Click Element    ${TASK_TYPE_CHECKBOX}
+    Click Element    ${ASSIGNED_TO_CHECKBOX}
+    Wait Until Element Is Visible    ${EVENT_REFERENCE_EXPORT_PAGE_COLUMN_HEADER}    10
+    ${extracted_event_reference_column_header}    Get Text    ${EVENT_REFERENCE_EXPORT_PAGE_COLUMN_HEADER}
+    Log To Console    ${extracted_event_reference_column_header}
+
+Verify Teams column header in task export page
+    Click Element    ${CREATED_BY_CHECKBOX}
+    Wait Until Element Is Visible    ${TEAMS_EXPORT_PAGE_COLUMN_HEADER}
+    ${extracted_teams_column_header}    Get Text    ${TEAMS_EXPORT_PAGE_COLUMN_HEADER}
+    Log To Console    ${extracted_teams_column_header}
+
+Verify Task Status column header in task export page
+    Wait Until Element Is Visible    ${TASK_STATUS_EXPORT_PAGE_COLUMN_HEADER}
+    ${extracted_task_status_column_header}    Get Text    ${TASK_STATUS_EXPORT_PAGE_COLUMN_HEADER}
+    Log To Console    ${extracted_task_status_column_header}
+
+Perform task export after performing column selection and verify the column headers in the export page
+    Navigate To Tasks Module
+    Go To Tasks Page Under Tasks Module
+    Wait Until Element Is Visible    ${EDIT_BUTTON_LIST_WIDGET}    10
+    Wait Until Element Is Visible    ${COLUMN_TOOLBOX}    10
+    Click Element     ${COLUMN_TOOLBOX}
+    Click Element    ${TASK_REFERENCE_CHECKBOX}
+    Click Element    ${TASK_TITLE_CHECKBOX}
+    Click Element    ${TASK_TYPE_CHECKBOX}
+    Click Element    ${LOCATOR_EXPORT_CSV_BUTTON}
+    Wait Until Page Contains    ${LOCATOR_EXPORT_NOTIFICATION}     20
+    Wait Until Page Contains    ${LOCATOR_EXPORT_COMPLETE}     20
+    Click Element    ${LOCATOR_VIEW_BUTTON}
+    Page Should Not Contain Element    ${TASK_REFERENCE_EXPORT_PAGE_COLUMN_HEADER}     Task Reference is visible which is not correct
+    Page Should Not Contain Element    ${TASK_TITLE_EXPORT_PAGE_COLUMN_HEADER}     Task Title is visible which is not correct
+    Page Should Not Contain Element    ${TASK_TYPE_EXPORT_PAGE_COLUMN_HEADER}    Task Type is visible which is not correct
+

@@ -54,3 +54,75 @@ ${SAVED_REPORT_MODULE_BREADCRUMB}      xpath://div[@class="col-md-12 breadcrumbs
 ${SAVED_REPORT_DATE_SOURCE_SELECTED}   xpath://span[contains(@class,"mat-select-value-text")]/span
 ${SAVED_REPORT_WIDGET_NAME}            xpath://div[@class="report-content"]/div/div/span
 ${SAVED_REPORT_WIDGET_DATE_TIME}       xpath://div[@class="report-content"]/div/div/div
+
+
+${incident_widget_export_naming_convention}    xpath://span[@class='normal-text']
+${task_widget_export_naming_convention}    xpath://span[@class='normal-text']
+${task_export_date_and_time}    xpath://div[@class='ng-star-inserted']//span[@class='normal-text']/following-sibling::div
+${DATA_SOURCE_INCIDENT_EXPORT_PAGE}    xpath://mat-form-field[@id='field-report-datasource']
+${DATA_SOURCE_TASK_EXPORT_PAGE}     xpath://mat-form-field[@id='field-report-datasource']
+${EXPORT_PAGE_BREADCRUMB}    xpath://div[@class='col-md-12 breadcrumbs']
+${INCIDENT_EXPORT_DATE_COLUMN_HEADER}    xpath://span[@ref='eText'][normalize-space()='Date']
+${INCIDENT_EXPORT_REFERENCE_COLUMN_HEADER}    xpath://span[@ref='eText'][normalize-space()='Reference']
+${INCIDENT_EXPORT_CATEGORY_COLUMN_HEADER}    xpath://span[@ref='eText'][normalize-space()='Category']
+${INCIDENT_EXPORT_OUTCOME_COLUMN_HEADER}    xpath://span[@ref='eText'][normalize-space()='Outcome']
+${INCIDENT_EXPORT_TYPE_COLUMN_HEADER}    xpath://span[@ref='eText'][normalize-space()='Type']
+${INCIDENT_EXPORT_PRIORITY_COLUMN_HEADER}     xpath://span[@ref='eText'][normalize-space()='Priority']
+${INCIDENT_EXPORT_STATUS_COLUMN_HEADER}    xpath://span[@ref='eText'][normalize-space()='Status']
+${INCIDENT_EXPORT_SCORE_COLUMN_HEADER}    xpath://span[@ref='eText'][normalize-space()='Score']
+${INCIDENT_EXPORT_VENUE_COLUMN_HEADER}    xpath://span[@ref='eText'][normalize-space()='Venue']
+${INCIDENT_EXPORT_REPORTED_BY_COLUMN_HEADER}    xpath://span[@ref='eText'][normalize-space()='Reported By']
+${INCIDENT_EXPORT_ASSIGNED_TO_COLUMN_HEADER}    xpath://span[@ref='eText'][normalize-space()='Assigned To']
+${INCIDENT_EXPORT_SEVERITY_COLUMN_HEADER}    xpath://span[@ref='eText'][normalize-space()='Severity']
+
+
+
+${COLUMN_SELECTION_BUTTON}    xpath://span[text()='Columns']
+${DATE_COLUMN_SELECTION_BUTTON}    xpath://span[@class='ag-column-select-column-label' and text()='Date']
+${REFERENCE_COLUMN_SELECTION_BUTTON}    xpath://span[@class='ag-column-select-column-label' and text()='Reference']
+${CATEGORY_COLUMN_SELECTION_BUTTON}    xpath://span[@class='ag-column-select-column-label' and text()='Category']
+${OUTCOME_COLUMN_SELECTION_BUTTON}    xpath://span[@class='ag-column-select-column-label' and text()='Outcome']
+${TYPE_COLUMN_SELECTION_BUTTON}    xpath://span[@class='ag-column-select-column-label' and text()='Type']
+${PRIORITY_COLUMN_SELECTION_BUTTON}    xpath://span[@class='ag-column-select-column-label' and text()='Priority']
+${INCIDENT_WIDGET_EXPORT_FIRST_ROW}    xpath://div[@row-id='0']
+${TASK_WIDGET_EXPORT_FIRST_ROW}    xpath://div[@row-id='0']
+#${expected_query_filter_row_count_value}    xpath://span[@ref='lbRecordCount']
+${INCIDENT_OUTCOME_DATA}     xpath://*[@id="myGrid"]/div/div[2]/div[2]/div[4]/div[1]/div[2]/div/div[1]/div[2]/zs-aggrid-cell-render-data/div
+
+
+
+#Tasks locators
+${TASKS_PAGE_Task_WIDGET}    xpath://h3[contains(.,'tasks')]
+${Add query}      xpath://mat-chip[@id='add-query']
+${SELECT_SAVED_FILTER}    xpath://input[@placeholder='Select saved filter']
+${SEARCH_SELECT_SAVED_FILTER}    xpath://input[@placeholder='Search']
+${SAVED_FILTER_SELECTED_OPTION}    xpath://*[@class='zd-select-option']
+${SAVE_AND_RUN_BUTTON}    xpath://button[@id='btn-slide-out-run-save-confirm']
+${OVERWRITE_BUTTON}    xpath://button[text()='Overwrite']
+${APPLIED_QUERY_CHIP}     xpath://mat-chip[@id='rule-0']
+${EXPORTED_TASK_ROW_COUNT}    xpath://div[@class='ag-status-name-value ag-status-panel ag-status-panel-total-row-count']//span[@ref="eValue"]
+${OVERDUE_QUERY_CHIP}    xpath://mat-chip[@id='query-0']
+${TASK_REFERENCE_WIDGET_HEADER}     xpath://span[contains(@ref,'eText')][normalize-space()='Task Reference']
+${TASK_WIDGET_ROW_COUNT}    xpath://span[@ref='lbRecordCount']
+${OVERDUE_TASK_WIDGET_ROW_COUNT}    xpath://span[@ref='lbRecordCount']      #will delete this later
+${TASK_REFERENCE_EXPORT_PAGE_COLUMN_HEADER}    xpath://span[@ref='eText'][text()='Task Reference']
+${TASK_TITLE_EXPORT_PAGE_COLUMN_HEADER}    xpath://span[@ref='eText'][text()='Task Title']
+${TASK_TYPE_EXPORT_PAGE_COLUMN_HEADER}    xpath://span[@ref='eText'][text()='Task Type']
+${ASSIGNED_TO_EXPORT_PAGE_COLUMN_HEADER}    xpath://span[@ref='eText'][text()='Assigned To']
+${CREATED_BY_EXPORT_PAGE_COLUMN_HEADER}    xpath://span[@ref='eText'][text()='Created By']
+${CREATED_DATE_AND_TIME_EXPORT_PAGE_COLUMN_HEADER}    xpath://span[@ref='eText'][text()='Created Date & Time']
+${DUE_DATE_AND_TIME_EXPORT_PAGE_COLUMN_HEADER}    xpath://span[@ref='eText'][text()='Due Date & Time']
+${TASK_REFERENCE_CHECKBOX}    xpath://span[@class='ag-column-select-column-label' and text()='Task Reference']
+${TASK_TITLE_CHECKBOX}    xpath://span[@class='ag-column-select-column-label' and text()='Task Title']
+${TASK_TYPE_CHECKBOX}      xpath://span[@class='ag-column-select-column-label' and text()='Task Type']
+${ASSIGNED_TO_CHECKBOX}    xpath://span[@class='ag-column-select-column-label' and text()='Assigned To']
+${EVENT_REFERENCE_EXPORT_PAGE_COLUMN_HEADER}    xpath://span[@ref='eText'][text()='Event Reference']
+${CREATED_BY_CHECKBOX}    xpath://span[@class='ag-column-select-column-label' and text()='Created By']
+${TEAMS_EXPORT_PAGE_COLUMN_HEADER}    xpath://span[@ref='eText'][text()='Teams']
+${TASK_STATUS_EXPORT_PAGE_COLUMN_HEADER}     xpath://span[@ref='eText'][text()='Task Status']
+${EDIT_BUTTON_LIST_WIDGET}    xpath://button[@id='btn-list-action-edit']
+${COLUMN_TOOLBOX}    xpath://span[.='Columns']
+${THREE_DOTS_ON_EXPORT_PAGE}    xpath://button[@id='report-item-menu']
+${DELETE_REPORT_BUTTON}    xpath://button[@id='btn-report-item-menu-delete']
+${DELETE_DIALOG_BOX}    xpath://mat-dialog-container[@role='dialog']
+${DIALOG_BOX_DELETE_BUTTON}    xpath://zd-button[@id='btn-delete-confirmation']

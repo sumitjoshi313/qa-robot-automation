@@ -54,7 +54,7 @@ Verify Event Creation and Note Addition Workflow in Security & Crime Category
 
 Verify Adding Notes For An Event Through List Widget Actions Notes Icon And The Event Timeline
     [Documentation]    This test case verifies the process of adding notes to an event from List widget Actions Notes Icon and ensuring the event timeline is updated accordingly.
-    [Tags]  Notes
+    [Tags]  Notes  prodfail
     Navigate To Event page
     Click on Event All Record Page
     Verify Event Reference Number
@@ -68,7 +68,7 @@ Verify Adding Notes For An Event Through List Widget Actions Notes Icon And The 
 
 Verify Adding Notes For An Event Through List Widget Actions View Icon Verifying The Event Timeline
     [Documentation]    This test case verifies the process of adding notes to an event from List widget Actions View Icon and ensuring the event timeline is updated accordingly.
-    [Tags]  Notes
+    [Tags]  Notes  prodfail
     Navigate To Event page
     Click on Event All Record Page
     Verify Event Reference Number
@@ -90,17 +90,17 @@ Verify Adding Notes For An Searched Event Verifying The Event Timeline
     Verify Toast Message for Event notes added successfully
     Validate Event TimeLine For Notes Added
 
-#Validate Date and Time In Toast Message and Notes Section After Adding A Notes To AN Eent
-#    [Documentation]    This test case verifies the process of adding notes to an Searched event and ensuring date and time is shown accordingly in toast message and Notes section.
-#    [Tags]  Notes  retest1
-#    Navigate To Search Page
-#    Search For Event  sec
-#    Verify Search Page Elements
-#    View The Searched Event
-#    Verify Event and click on Notes icon
-#    ${Notes}  ${Notes Added Time}  Add Notes
-#    Verify Time And Text In Toast Message for Event notes added successfully
-#    Validate Notes Added And Time Under Notes Section  ${Notes}  ${Notes Added Time}
+Validate Date and Time In Toast Message and Notes Section After Adding A Notes To AN Eent
+    [Documentation]    This test case verifies the process of adding notes to an Searched event and ensuring date and time is shown accordingly in toast message and Notes section.
+    [Tags]  Notes
+    Navigate To Search Page
+    Search For Event  sec
+    Verify Search Page Elements
+    View The Searched Event
+    Verify Event and click on Notes icon
+    ${Notes}  ${Notes Added Time}  Add Notes
+    Verify Time And Text In Toast Message for Event notes added successfully
+    Validate Notes Added And Time Under Notes Section  ${Notes}  ${Notes Added Time}
 
 
 

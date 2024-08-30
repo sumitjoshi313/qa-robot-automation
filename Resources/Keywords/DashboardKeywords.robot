@@ -28,6 +28,7 @@ Add And Verify New Dashboard Page
     Wait Until Element Is Visible  ${DASHBOARD_ADD_PAGE_TITLE}  15  Add page slideout form is not shown
     Wait Until Element Is Visible  ${DASHBOARD_NAME_FIELD}  5  Name field is not shown in slideout
     Input Text    ${DASHBOARD_NAME_FIELD}    ${Name}
+    sleep  1
     Wait Until Element Is Visible  ${DASHBOARD_DESCRIPTION_FIELD}  5  Description field is not shown in slideout
     Input Text    ${DASHBOARD_DESCRIPTION_FIELD}    ${Description}
     Wait Until Element Is Visible  ${DASHBOARD_ICON_FIELD}  15  Dashboard icon is not shown
@@ -123,6 +124,7 @@ Update Dashboard Page Name And Title
     ${Description}  set variable    Automation updated description on ${Current_Time}
     Wait Until Element Is Visible  ${DASHBOARD_NAME_FIELD}  5  Name field is not shown in slideout
     Input Text    ${DASHBOARD_NAME_FIELD}    ${Name}
+    sleep  1
     Wait Until Element Is Visible  ${DASHBOARD_DESCRIPTION_FIELD}  5  Description field is not shown in slideout
     Input Text    ${DASHBOARD_DESCRIPTION_FIELD}    ${Description}
     click element  ${DASHBOARD_SAVE_BUTTON}

@@ -115,7 +115,7 @@ Validate Notes Added And Time Under Notes Section
     run keyword and continue on failure  should contain  ${Notes Added Shown}  ${Notes Added}
 
 Verify Time And Text In Toast Message for Event notes added successfully
-    ${Notes Added Date}=    Get Current Date    result_format=%d-%m-%Y
+    ${Notes Added Date}=    Get Current Date    result_format=%d/%m/%Y
     Wait Until Page Contains    Note Added Successfully by     15    #Note Added Successfully by Satish Kumar on 22-07-2024 at 06:55
     ${Toast Message} =   get text   //*[contains(text(),'Note Added Successfull')]
     ${Split}    Split String    ${Toast Message}    ${SPACE}at${SPACE}

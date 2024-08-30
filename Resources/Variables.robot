@@ -577,8 +577,8 @@ ${QUERY_BUILDER_SAVED_FILTER_DROPDOWN}  xpath=//input[@placeholder="Select saved
 ${QUERY_BUILDER_VALUE_DROPDOWN}         id=div-query-builder-dropdown-value
 ${QUERY_BUILDER_VALUE_SELECTED_OPTION}  xpath=//*[@class="mbsc-scroller-wheel-item mbsc-material mbsc-ltr mbsc-wheel-item-checkmark mbsc-selected"]/div/div
 
-${RESPONSE_FORM_QUESTION_LABEL}        xpath=//label[text()='Response questions']
-${VEHICLE_RESPONSE_FORM_OPTION}        xpath=//*[@label="Response questions"]//span[text()="' apostrophe vehicle response"]//parent::p/input
+${RESPONSE_FORM_QUESTION_LABEL}        xpath=//label[text()='Response questions' or text()='Response form question']
+${VEHICLE_RESPONSE_FORM_OPTION}        xpath=//span[text()="' apostrophe vehicle response" or text()="Trigger response form"]//parent::p/input
 ${RESPONSE_FORMS_PAGE}                 xpath=//div[text()='Response forms']/preceding-sibling::i
 ${RESPONSE_FORMS_FIRST_REFERENCEID}    xpath=//div[@row-id="0"]/div[@col-id="referenceId"]/zs-ag-grid-response/span
 ${RESPONSE_FORMS_SECOND_REFERENCEID}   xpath=//div[@row-id="1"]/div[@col-id="referenceId"]/zs-ag-grid-response/span

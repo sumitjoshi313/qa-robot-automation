@@ -12,7 +12,8 @@ Resource   General.robot
 Go To Response Form Question And Select Option To Trigger Response Form
     scroll element into view   ${RESPONSE_FORM_QUESTION_LABEL}
     wait until element is visible  ${RESPONSE_FORM_QUESTION_LABEL}
-    scroll element into view  ${VEHICLE_RESPONSE_FORM_OPTION}
+    scroll element into view  ${SUBMIT_BUTTON}
+    sleep   0.5
     click element  ${VEHICLE_RESPONSE_FORM_OPTION}
     Wait Until Element Is Visible    ${ADD_NEW_SLIDEOUT}    10    Add new slideout is not shown
 
@@ -112,12 +113,15 @@ Verify Vehicle Response Form Data Under Preview Page
     run keyword and continue on failure     element should be visible  ${RESPONSE_FORMS_PREVIEW_ATTACHMENTS_SIZE}
     click element  ${RESPONSE_FORMS_PREVIEW_ATTACHMENTS_DOWNLOAD_ICON}
     sleep  5
+
+Close Response Form Preview Slideout
     click element  ${RESPONSE_FORMS_PREVIEW_SLIDEOUT_CLOSE}
     sleep  2
 
 Go To Vehicle Response Form Tab
     wait until element is visible  ${RESPONSES_PAGE_VEHICLES_TAB}  20  Vehicle tab is not shown
     click element  ${RESPONSES_PAGE_VEHICLES_TAB}
+    sleep  2
     wait until element is visible  ${RESPONSES_PAGE_VEHICLES_WIDGET}   10  Vehicle widget is not shown
     wait until element is visible  ${ADD_NEW_VEHICLE_FORM}   10   Add new Vehicle form button is not shown
 
@@ -140,7 +144,9 @@ Verify Error Handling For Invalid Data
     element should be visible  //mat-error[text()='Please enter a valid registration number. must have no more than 8 characters.']
 
 Select Response Option
-    wait until element is visible  ${RESPONSE_OPTION}  10  Cost(s) option is not shown in Add To Event Popup
+    sleep  5
+    scroll element into view  ${RESPONSE_OPTION}
+    wait until element is visible  ${RESPONSE_OPTION}  10  Response option is not shown in link resource Popup
     click element  ${RESPONSE_OPTION}
 
 Select Plus Icon To Add New Response Form
@@ -200,5 +206,71 @@ Verify Vehicle Response Form Data Under Edit Page
     sleep  2
 
 
+Navigate To Submitted Response List
+    scroll element into view  ${SUBMITTED_RESPONSE_LIST_BUTTON}
+    wait until element is visible  ${SUBMITTED_RESPONSE_LIST_BUTTON}
+    click element  ${SUBMITTED_RESPONSE_LIST_BUTTON}
+    wait until element is visible  ${RESPONSE_LIST_HEADER}  5  Response List Slideout is not shown
 
+Close Submitted Response List Slideout
+    wait until element is visible  ${RESPONSE_LIST_CLOSE_BUTTON}
+    click element  ${RESPONSE_LIST_CLOSE_BUTTON}
 
+Verify Added Response Form Shown Under Submitted Response List
+    wait until element is visible  ${RESPONSE_LIST_RESPONSE_TITLE}  5  Response Title is not shown or no response form is seen under Submitted response form list
+    wait until element is visible  ${RESPONSE_LIST_DATE_TIME}  5  Response Added Date & Time is not shown
+    wait until element is visible  ${RESPONSE_LIST_VIEW_ICON}  5  Response View button is not shown
+    wait until element is visible  ${RESPONSE_LIST_EDIT_ICON}  5  Response Edit button is not shown
+
+Validate_Date_Time_Shown_In_Submitted_Response_List
+    wait until element is visible  ${RESPONSE_LIST_DATE_TIME}  5  Response Added Date & Time is not shown
+    ${Response_Added_Date}=    Get Current Date    result_format=%d/%m/%Y
+    ${DATE_TIME} =   get text    ${RESPONSE_LIST_DATE_TIME}
+    ${Split}    Split String    ${DATE_TIME}    ${SPACE}
+    LOG TO CONSOLE  Date Of Response form added in Submitted list page=${Split}[0]              # This will have "22-07-2024"
+    LOG TO CONSOLE  Time Of Response form added in Submitted list page=${Split}[1]      # This will have "12:06"
+    run keyword and continue on failure  Validate Time with Tolerance  ${Split}[1]
+    run keyword and continue on failure  should be equal  ${Response_Added_Date}  ${Split}[0]
+
+View Response Form From Submitted Reponse List Slideout
+    wait until element is visible  ${RESPONSE_LIST_VIEW_ICON}  5  Response View button is not shown
+    click element  ${RESPONSE_LIST_VIEW_ICON}
+
+Edit Response Form From Submitted Reponse List Slideout
+    wait until element is visible  ${RESPONSE_LIST_EDIT_ICON}  5  Response Edit button is not shown
+    click element  ${RESPONSE_LIST_EDIT_ICON}
+
+Delete Response Form From Submitted Reponse List Slideout
+    wait until element is visible  ${RESPONSE_LIST_DELETE_ICON}  5  Response Delete button is not shown
+    click element  ${RESPONSE_LIST_DELETE_ICON}
+
+Verify Delete Confirmation Popup And Select Delete Option
+    wait until element is visible  ${RESPONSE_DELETE_CONFIRM_POPUP}
+    wait until element is visible  ${RESPONSE_CANCEL_OPTION}
+    click element  ${RESPONSE_DELETE_OPTION}
+    wait until page contains  ${RESPONSE_DELETED_SUCCESS_TOAST}  15  Failed to show "Response deleted successfully" after deleting the response from Submitted response form List
+
+Handle Response Form Submission Cancel Popup
+    wait until element is visible  ${CANCEL_RESPONSE_FORM_SUBMISSION_POPUP}
+    wait until element is visible  ${CANCEL_BUTTON}
+    click element  ${PROCEED_BUTTON}
+
+Go Back To Response Form List From View Page
+    WAIT UNTIL ELEMENT IS VISIBLE  ${BACK_TO_RESPONSE_FORM_LIST}
+    click element  ${BACK_TO_RESPONSE_FORM_LIST}
+
+Go To Response Form Triggering Question While Editing Event
+    FOR    ${i}    IN RANGE    1    8
+        wait until page contains element  ${SUBMIT_BUTTON}  25
+        ${Responsequestion}       Run Keyword And Return Status    page should contain element  ${RESPONSE_FORM_QUESTION_LABEL}
+        Run Keyword If    ${Responsequestion} == True   exit for loop
+        Run Keyword If    ${Responsequestion} == False   click on next button
+        Run Keyword If    ${i} == 7 and ${Responsequestion} == False   Reload Page And Allow Location Access
+        Run Keyword If    ${i} == 7 and ${Responsequestion} == False   Fail  Failed to view Response question for event
+    END
+
+Delete First Response Form In The Widget List
+    sleep  2
+    wait until element is visible  ${RESPONSE_FORMS_DELETE_ICON}   10  Delete option for response form in list widget is not shown
+    click element  ${RESPONSE_FORMS_DELETE_ICON}
+    sleep  2
