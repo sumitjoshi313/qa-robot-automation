@@ -84,6 +84,7 @@ ${DASHBOARD_DELETE_PAGE_OPTION}      id=dashboard-collection-item-menu-delete
 ${DASHBOARD_DELETE_CONFIRMATION}      xpath=//div[@class='col-md-12 text-center confirmation-title']
 ${DASHBOARD_DELETE_CONFIRM}      id=btn-delete-confirmation
 ${DASHBOARD_DELETE_CANCEL}      id=btn-cancel-confirmation
+${DASHBOARD_ALL_AUTOMATED_PAGES_MENU}      xpath=//*[contains(@id,'left-panel-dynamic-page-title') and contains(text(),'Automation_')]/following-sibling::span
 
 ${DASHBOARD_ADD_WIDGET_BUTTON}      xpath=//button[@id='add-widget-btn']/span/span
 ${DASHBOARD_LIST_WIDGET_OPTION}      id=widget-ag-grid

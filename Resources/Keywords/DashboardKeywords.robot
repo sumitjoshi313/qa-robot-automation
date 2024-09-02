@@ -252,3 +252,24 @@ Add A Query Builder To Filter Event Reference
     wait until element is visible  ${QUERY_BUILDER_CHIP}  15
     element should contain  ${QUERY_BUILDER_CHIP}  ${reference}
     capture page screenshot
+
+Delete All Automation Dashboard Page
+    FOR    ${index}    IN RANGE    20
+        sleep  2
+        ${status}  run keyword and return status  wait until element is visible  ${DASHBOARD_ALL_AUTOMATED_PAGES_MENU}  1
+        run keyword if    '${status}'=='False'      log to console  No automation dashboards found
+        run keyword if    '${status}'=='False'       exit for loop
+        scroll element into view  ${DASHBOARD_ALL_AUTOMATED_PAGES_MENU}
+        run keyword and ignore error      click element  ${DASHBOARD_CLOSE_BUTTON}
+        wait until element is visible  ${DASHBOARD_ALL_AUTOMATED_PAGES_MENU}  5  Dashboard doesnot conatian page with name 'Automation_'
+        click element  ${DASHBOARD_ALL_AUTOMATED_PAGES_MENU}
+        wait until element is visible  ${DASHBOARD_DELETE_PAGE_OPTION}  5  Delete option is not shown
+        sleep  0.5
+        click element   ${DASHBOARD_DELETE_PAGE_OPTION}
+        run keyword and continue on failure  wait until element contains   ${DASHBOARD_DELETE_CONFIRMATION}   Automation_   5
+        run keyword and continue on failure  Wait Until Element Is Visible  ${DASHBOARD_DELETE_CANCEL}  2  Cancel button is not shown
+        click element  ${DASHBOARD_DELETE_CONFIRM}
+        wait until page contains  Deleted  10  'Deleted' toast message is not shown
+        navigate to dashboard page
+    END
+

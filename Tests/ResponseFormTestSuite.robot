@@ -44,6 +44,7 @@ RF_04_Verify Adding The Response Form In Event Detail Page And Verify The Same I
     Select All Records Page
     Search And Open Any Event Reference From List  DOB
     Validate Event Detail Page is opened  DOB
+    sleep  15
     Go To Responses Page Under DOB
     Select Plus Icon To Add New Response Form
     Select Vehicle Response Form Option From Select Activity

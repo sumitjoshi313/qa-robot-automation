@@ -126,6 +126,7 @@ Go To Vehicle Response Form Tab
     wait until element is visible  ${ADD_NEW_VEHICLE_FORM}   10   Add new Vehicle form button is not shown
 
 Verify Error Handling For Mandatory Fileds
+    sleep  1
     click element  ${ADD_NEW_VEHICLE_FORM}
     wait until element is visible  ${ADD_NEW_SLIDEOUT}  10   Add new slideout is not shown
     wait until element is visible  ${VEHICLE_REG_NO_PLACEHOLDER}  10   Vehicle Reg No Question is not shown
@@ -135,6 +136,7 @@ Verify Error Handling For Mandatory Fileds
     element should be visible  //mat-error[text()='Please enter a valid registration number. is required']
 
 Verify Error Handling For Invalid Data
+    sleep  1
     click element  ${ADD_NEW_VEHICLE_FORM}
     wait until element is visible  ${ADD_NEW_SLIDEOUT}  10   Add new slideout is not shown
     wait until element is visible  ${VEHICLE_REG_NO_PLACEHOLDER}  10   Vehicle Reg No Question is not shown
@@ -150,6 +152,7 @@ Select Response Option
     click element  ${RESPONSE_OPTION}
 
 Select Plus Icon To Add New Response Form
+    sleep  1
     wait until element is visible  ${ADD_NEW_VEHICLE_FORM}   10   Add new Vehicle form button is not shown
     click element  ${ADD_NEW_VEHICLE_FORM}
     wait until element is visible  ${ADD_NEW_SLIDEOUT}  10   Add new slideout is not shown

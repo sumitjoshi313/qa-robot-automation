@@ -27,6 +27,8 @@ TC_DO_39Verify Dashboard Ownership Page Share With Access Level
     [Documentation]    Test The Dashboard Ownership page Share With Access Level
     [Tags]  Dashboard-Ownership
     Navigate To DashBoard Page
+    Add And Verify New Dashboard Page
+#    Navigate To DashBoard Page
     Click On Share Tab
     Verify Share Dashboard Page Popup
     Click On Add New Button
@@ -52,7 +54,7 @@ TC_DO_41Verify Creators Email id On Dashboard Ownership Page
     [Documentation]    Test The Creators Email id On Dashboard Ownership Page
     [Tags]   Dashboard-Ownership
     Navigate To DashBoard Page
-    Navigate To Creator Dashboard Page
+#    Navigate To Creator Dashboard Page
     Click On Share Tab
     Verify Share Dashboard Page popup
     Verify Creates Email Id
@@ -105,6 +107,7 @@ TC_DO_45Verify Delete access level As Creator
     Verify Update Popup
     Click On Delete Button
     Verify Delete Message
+    Click On Close Button
 
 
 

@@ -918,6 +918,7 @@ Add Vehicle Response Form
     sleep  2
     wait until element is visible  ${RESPONSES_PAGE_VEHICLES_WIDGET}   10  Vehicle widget is not shown
     wait until element is visible  ${ADD_NEW_VEHICLE_FORM}   10   Add new Vehicle form button is not shown
+    sleep  2
     click element  ${ADD_NEW_VEHICLE_FORM}
     wait until element is visible  ${ADD_NEW_SLIDEOUT}  10   Add new slideout is not shown
     wait until element is visible  ${VEHICLE_FORM_TITLE}  10   Vehicle form title is not shown
@@ -1180,16 +1181,18 @@ Change The Event Status
     wait until element is visible   ${CHANGE_STATUS_SEARCH_BOX}   5
     input text  ${CHANGE_STATUS_SEARCH_BOX}  ${status}
     sleep  3
+    scroll element into view  ${UNSELECTED_STATUS_IN_DROPDOWN}
     wait until element is visible  ${UNSELECTED_STATUS_IN_DROPDOWN}  5
     click element  ${UNSELECTED_STATUS_IN_DROPDOWN}
     wait until element is visible  ${CHANGE_STATUS_SLIDEOUT_SAVE_BUTTON}  5  Save button not shown
     ${selected_status}  GET VALUE  ${CHANGE_STATUS_DROPDOWN}
     click element  ${CHANGE_STATUS_SLIDEOUT_SAVE_BUTTON}
     wait until page contains  ${CHANGE_STATUS_SUCCESS_TOAST_MESSAGE}   15  Failed to show "Assigned Incident Successfully"
-    sleep  2
+    sleep  5
     [Return]  ${selected_status}
 
 Select_Any_Status_Except_Current
+     scroll element into view  ${UNSELECTED_STATUS_IN_DROPDOWN}
      Wait Until Page Contains Element    ${UNSELECTED_STATUS_IN_DROPDOWN}  10  Status dropdown is not shown
      @{results}    Get Webelements    ${UNSELECTED_STATUS_IN_DROPDOWN}
      ${value}=  Evaluate  random.choice($results)  random

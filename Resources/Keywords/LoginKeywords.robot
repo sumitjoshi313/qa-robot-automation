@@ -27,6 +27,7 @@ Verify Login Successful
     WAIT UNTIL ELEMENT IS VISIBLE    ${HOME_BUTTON}     45      Home Button not visible, Login failed
     sleep  5
     ${element_present}=    Run Keyword And Return Status    Page Should Contain Element    ${ALLOW_BUTTON}
+    sleep  2
     RUN KEYWORD IF    ${element_present}   click element    ${ALLOW_BUTTON}
     WAIT UNTIL ELEMENT IS VISIBLE  ${DASHBOARD_HEADER}
     PAGE SHOULD CONTAIN ELEMENT  ${DASHBOARD_HEADER}

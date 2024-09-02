@@ -75,3 +75,9 @@ Validate Deleting Dashboard Page
     Add And Verify New Dashboard Page
     Delete Dashboard Page
 
+Validate Deleting All Dashboard Page
+    [Documentation]    Test the adding of new dashboard and verify
+    [Tags]  Dashboard   Delete-All_Page
+    Navigate To DashBoard Page
+    Delete All Automation Dashboard Page
+

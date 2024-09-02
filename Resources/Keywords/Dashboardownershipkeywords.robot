@@ -61,7 +61,7 @@ Select Individual Access Level
     Click Element    ${input text id}
     Wait Until Element Is Visible    ${search text}    30
     Click Element    ${search text}
-    Input Text    ${search text}    sai
+    Input Text    ${search text}    ${NEW_ASSIGNE.${env}}
     sleep  2
     Wait Until Element Is Visible    ${user id}    40
     Click Element    ${user id}
@@ -129,6 +129,7 @@ Verify Dashboard Shared Success Message
     run keyword and continue on failure  Wait Until Page Contains    Dashboard shared successfully   15   Failed to show toast message as "Dashboard shared successfully"
     
 Delete access level
+    scroll element into view   ${access level Delete}
     Wait Until Element Is Visible    ${access level Delete}    30
     Click Element    ${access level Delete}
 
