@@ -915,7 +915,7 @@ Add Vehicle Response Form
     ${Current_Time} =    Get Current Date   increment=00:00:00  result_format=%m-%d_%H-%M-%S
     wait until element is visible  ${RESPONSES_PAGE_VEHICLES_TAB}  20  Vehicle tab is not shown
     click element  ${RESPONSES_PAGE_VEHICLES_TAB}
-    sleep  2
+    sleep  5
     wait until element is visible  ${RESPONSES_PAGE_VEHICLES_WIDGET}   10  Vehicle widget is not shown
     wait until element is visible  ${ADD_NEW_VEHICLE_FORM}   10   Add new Vehicle form button is not shown
     sleep  2

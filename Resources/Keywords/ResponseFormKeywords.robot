@@ -64,8 +64,10 @@ Verify Response Form Edited Toast Message
 Go To Responses Page Under DOB
     wait until element is visible  ${RESPONSE_FORMS_PAGE}  10  Responses page is not shown
     click element  ${RESPONSE_FORMS_PAGE}
+    sleep  0.5
 
 Select First Response Form In The Widget List
+    sleep  2
     wait until element is visible  ${LIST_WIDGET_COLUMNS_OPTION}   30  Columns option in list widget is not shown
     click element  ${RESPONSE_FORMS_FIRST_REFERENCEID}
     sleep  2
@@ -121,7 +123,7 @@ Close Response Form Preview Slideout
 Go To Vehicle Response Form Tab
     wait until element is visible  ${RESPONSES_PAGE_VEHICLES_TAB}  20  Vehicle tab is not shown
     click element  ${RESPONSES_PAGE_VEHICLES_TAB}
-    sleep  2
+    sleep  5
     wait until element is visible  ${RESPONSES_PAGE_VEHICLES_WIDGET}   10  Vehicle widget is not shown
     wait until element is visible  ${ADD_NEW_VEHICLE_FORM}   10   Add new Vehicle form button is not shown
 
@@ -163,6 +165,7 @@ Select Vehicle Response Form Option From Select Activity
     click element  ${SELECT_ACTIVITY_DROPDOWN}
     wait until element is visible  ${VEHICLE_FORM_OPTION}  5  Vehicle Form dropdown is not shown
     click element  ${VEHICLE_FORM_OPTION}
+    sleep  4
     Wait Until Element Is Visible    ${ADD_NEW_SLIDEOUT}    10    Add new slideout is not shown
 
 Edit First Response Form In The Widget List
