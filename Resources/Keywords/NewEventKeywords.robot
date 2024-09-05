@@ -1111,6 +1111,7 @@ Link Event To Task
 
 
 Update Task And Verify Data
+    sleep  3
     wait until element is visible   ${COLUMNS_TASK_REFERENCE}  5  Task reference is not shown
     click element  ${COLUMNS_TASK_REFERENCE}
     wait until element is visible   ${TASK_PREVIEW_PAGE_UPDATE_TASK_BUTTON}  15  Update Task button is not shown
@@ -1124,7 +1125,7 @@ Update Task And Verify Data
     wait until page contains element  ${TASK_SLIDEOUT_SAVE_BUTTON}  5  Save button not shown in Add task slideout
     capture page screenshot
     click element  ${TASK_SLIDEOUT_SAVE_BUTTON}
-    sleep  1
+    sleep  5
     wait until element is visible   ${TASK_PREVIEW_PAGE_CLOSE_BUTTON}  5
     click element  ${TASK_PREVIEW_PAGE_CLOSE_BUTTON}
     sleep  5

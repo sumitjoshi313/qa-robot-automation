@@ -1,6 +1,7 @@
 *** Variables ***
 
-${share tab}    xpath=//*[@id="div-dynamicPages-action-icons"]/button[3]
+
+${share tab}    xpath=//i[@id='btn-dynamicPages-share']/ancestor::button
 ${share dashboard page}    xpath=//div[text()="Share Dashboard"]
 ${Add New Button}    xpath=//button[text()='Add New']
 

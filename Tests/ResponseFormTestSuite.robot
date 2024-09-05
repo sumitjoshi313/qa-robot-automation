@@ -39,7 +39,7 @@ RF_03_Verify response form behavior with invalid data Entered
 
 RF_04_Verify Adding The Response Form In Event Detail Page And Verify The Same In Response Form List
     [Documentation]    Test to adding a new response form in eevent detail page and verify data in list widget
-    [Tags]  Response-Form  Response-Form_04
+    [Tags]  Response-Form  Response-Form_04  sep5
     Navigate To Event Page
     Select All Records Page
     Search And Open Any Event Reference From List  DOB

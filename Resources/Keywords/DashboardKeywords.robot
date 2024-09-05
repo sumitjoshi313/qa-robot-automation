@@ -15,8 +15,8 @@ Verify Dashboard Page Elements
     Wait Until Element Is Visible    ${DASHBOARD_HEADER}  30   Dashboard header is not shown in Dashboard Page
     @{Dashboard_Locators} =     Create List    ${DASHBOARD_HAMBUGER_BUTTON}    ${DASHBOARD_ADD_PAGE_BUTTON}   ${DASHBOARD_FILTER_LIST}   ${DASHBOARD_PAGES_NAME}  ${DASHBOARD_PAGE_MENU}
                          ...      ${SELECTED_DASHBOARD_TITLE}   ${SELECTED_DASHBOARD_DESCRIPTION}   ${DASHBOARD_SELECT_TIMEFRAME_DROPDOWN}    ${DASHBOARD_FILTER_BUTTON}
-                         ...      ${DASHBOARD_3DOTS_BUTTON}
-#                         ...      ${DASHBOARD_REFRESH_BUTTON}  ${DASHBOARD_SHARE_BUTTON}  ${DASHBOARD_3DOTS_BUTTON}   #651 site has refresh and share options
+#                         ...      ${DASHBOARD_3DOTS_BUTTON}
+                         ...      ${DASHBOARD_REFRESH_BUTTON}  ${DASHBOARD_SHARE_BUTTON}  ${DASHBOARD_3DOTS_BUTTON}   #651 site has refresh and share options
     General.Verify_Elements_In_Page  @{Dashboard_Locators}
 
 Add And Verify New Dashboard Page
