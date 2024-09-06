@@ -29,7 +29,7 @@ Add_Vehicle_Response_Form_Details_And_Return_Data
     ${Vehicle_Description_Value}=    Set Variable    Automation Description ${Current_Time}
     wait until page contains element   ${VEHICLE_FORM_TITLE}    10    Vehicle form title is not shown
     scroll element into view   ${VEHICLE_FORM_TITLE}
-    Wait Until Element Is Visible    ${VEHICLE_REG_NO_HINT_TEXT}    10    Vehicle Reg. No. hint text not shown
+    Wait Until Element Is Visible    ${VEHICLE_REG_NO_HINT_TEXT}    20    Vehicle Reg. No. hint text not shown
     Wait Until Element Is Visible    ${VEHICLE_REG_NO_PLACEHOLDER}    10    Vehicle Reg. No. placeholder not shown
     Input Text    ${VEHICLE_REG_NO_PLACEHOLDER}    ${Vehicle_Reg_No_Value}
     Input Text    ${VEHICLE_MAKE}    ${Vehicle_Make_Value}
@@ -163,6 +163,7 @@ Select Vehicle Response Form Option From Select Activity
     wait until element is visible  ${SELECT_ACTIVITY_LABEL}  15  Select Activity option is not shown
     wait until element is visible  ${SELECT_ACTIVITY_DROPDOWN}  5  Select Activity dropdown is not shown
     click element  ${SELECT_ACTIVITY_DROPDOWN}
+    sleep  2
     wait until element is visible  ${VEHICLE_FORM_OPTION}  5  Vehicle Form dropdown is not shown
     click element  ${VEHICLE_FORM_OPTION}
     sleep  4

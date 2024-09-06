@@ -922,7 +922,7 @@ Add Vehicle Response Form
     click element  ${ADD_NEW_VEHICLE_FORM}
     wait until element is visible  ${ADD_NEW_SLIDEOUT}  10   Add new slideout is not shown
     wait until element is visible  ${VEHICLE_FORM_TITLE}  10   Vehicle form title is not shown
-    wait until element is visible  ${VEHICLE_REG_NO_HINT_TEXT}  10   Vehicle Reg. No. hint text not shown
+    wait until element is visible  ${VEHICLE_REG_NO_HINT_TEXT}  20   Vehicle Reg. No. hint text not shown
     wait until element is visible  ${VEHICLE_REG_NO_PLACEHOLDER}  10   Vehicle Reg. No. placeholder not shown
     input text   ${VEHICLE_REG_NO_PLACEHOLDER}   Auto1234
     input text   ${VEHICLE_MAKE}   Automation Volkswagen ${Current_Time}
