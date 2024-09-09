@@ -287,7 +287,7 @@ Add a new task and perform task widget export
     wait until page contains element  ${TASK_ASSIGNED_TO_LABEL}  10  Assigned To label is not shown
     click element  ${TASK_ASSIGNED_TO_FIELD}
     wait until element is visible  ${TASK_ASSIGNED_TO_SEARCH_BOX}  5  Search box is not shown
-    input text  ${TASK_ASSIGNED_TO_SEARCH_BOX}    Aditya
+    input text  ${TASK_ASSIGNED_TO_SEARCH_BOX}    ${NEW_ASSIGNE.${env}}
     wait until element is visible  ${TASK_ASSIGNED_TO_SEARCHED_RESULT}  10
     click element  ${TASK_ASSIGNED_TO_SEARCHED_RESULT}
     wait until page contains element  ${TASK_DUE_DATE_TIME_LABEL}  5
