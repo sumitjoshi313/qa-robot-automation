@@ -60,6 +60,7 @@ Go To People Page Under Dashboard Module
 Navigate to Suspect List Widget
     Wait Until Element Is Visible    ${PEOPLE_SUSPECT_TAB}  15  Suspects tab is not present in People Dashboard page
     Click Element    ${PEOPLE_SUSPECT_TAB}
+    sleep  2
     Wait Until Element Is Visible    ${TESTING_SUSPECT_LIST_WIDGET}
     Click Element    ${LOCATOR_TOGGLE_LIST_WIDGET_GRID_BUTTON}
     Sleep    3
@@ -67,6 +68,7 @@ Navigate to Suspect List Widget
 Navigate to Witness List Widget
     Wait Until Element Is Visible    ${PEOPLE_WITNESS_TAB}  15  Witness tab is not present in People Dashboard page
     Click Element    ${PEOPLE_WITNESS_TAB}
+    sleep  2
     Wait Until Element Is Visible    ${TESTING_WITNESS_LIST_WIDGET}
     Click Element    ${TESTING_WITNESS_LIST_WIDGET}
     Sleep    3
@@ -74,7 +76,9 @@ Navigate to Witness List Widget
 Navigate to Victim List Widget
     Wait Until Element Is Visible    ${PEOPLE_VICTIM_TAB}  15  Victim tab is not present in People Dashboard page
     Click Element    ${PEOPLE_VICTIM_TAB}
+    sleep  2
     Wait Until Element Is Visible    ${TESTING_VICTIM_LIST_WIDGET}  10   Victims widget is not present in the Victim tab
+    wait until element is visible  ${LOCATOR_TOGGLE_LIST_WIDGET_GRID_BUTTON}
     Click Element    ${LOCATOR_TOGGLE_LIST_WIDGET_GRID_BUTTON}
     Sleep    3
 

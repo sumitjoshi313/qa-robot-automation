@@ -160,3 +160,5 @@ xarray-dataclasses==1.5.0
 xlrd==2.0.1
 xmlmerge==1.1.4
 zipp==3.15.0
+robotframework-screencaplibrary==1.6.0
+robotframework-imaplibrary==0.3.0
