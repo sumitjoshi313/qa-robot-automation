@@ -61,7 +61,7 @@ Select Individual Access Level
     Click Element    ${input text id}
     Wait Until Element Is Visible    ${search text}    30
     Click Element    ${search text}
-    Input Text    ${search text}    ${NEW_ASSIGNE.${env}}
+    Input Text    ${search text}    Vaishakh
     sleep  2
     Wait Until Element Is Visible    ${user id}    40
     Click Element    ${user id}
