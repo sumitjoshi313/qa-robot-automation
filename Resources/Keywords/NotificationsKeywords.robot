@@ -4,7 +4,6 @@ Library           String
 Library           Collections
 Library           DateTime
 Resource         ../Variables.robot
-Library          RPA.Notifier
 *** Variables ***
 ${GMAIL_ID}           satish.kumar@zinc.systems
 ${APP_PASSWORD}       lnqf ukcb eeyz jsev
