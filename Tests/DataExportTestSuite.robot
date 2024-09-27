@@ -15,7 +15,7 @@ ${TEMPLATES}   ${empty}
 
 *** Test Cases ***
 
-Generate and Export The Saved Template
+Generate and Export The Saved Event Template From Data Module
     [Documentation]    Test for generating the downloading the saved template
     [Tags]  DataExport  test123
     Navigate To Data Module

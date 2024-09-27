@@ -15,5 +15,5 @@ Navigate To Tasks Module
     click element   ${TASKS_MODULE}
 
 Go To Tasks Page In Task Module
-    wait until element is visible  ${TASKS_PAGE}  5  Tasks module is not shown
+    wait until element is visible  ${TASKS_PAGE}  15  Tasks page is not shown
     click element   ${TASKS_PAGE}

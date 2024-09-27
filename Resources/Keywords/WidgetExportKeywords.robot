@@ -54,8 +54,10 @@ Navigate To Dashboard Module
     Click Element    ${LOCATOR_DASHBOARDS_NAVBAR}
 
 Go To People Page Under Dashboard Module
+    scroll element into view  ${DASHBOARD_PEOPLE_PAGE}
     Wait Until Element Is Visible    ${DASHBOARD_PEOPLE_PAGE}  15  People page is not present in Dashboard Module
     Click Element    ${DASHBOARD_PEOPLE_PAGE}
+    sleep  2
 
 Navigate to Suspect List Widget
     Wait Until Element Is Visible    ${PEOPLE_SUSPECT_TAB}  15  Suspects tab is not present in People Dashboard page
@@ -69,7 +71,7 @@ Navigate to Witness List Widget
     Wait Until Element Is Visible    ${PEOPLE_WITNESS_TAB}  15  Witness tab is not present in People Dashboard page
     Click Element    ${PEOPLE_WITNESS_TAB}
     sleep  2
-    Wait Until Element Is Visible    ${TESTING_WITNESS_LIST_WIDGET}
+    Wait Until Element Is Visible    ${TESTING_WITNESS_LIST_WIDGET}  10   Witness widget is not present in the Witness tab
     Click Element    ${TESTING_WITNESS_LIST_WIDGET}
     Sleep    3
 

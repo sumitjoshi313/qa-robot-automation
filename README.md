@@ -22,3 +22,5 @@ Navigate to the project directory
 chmod +x RunTests.sh
 sh ./RunTests.sh
 
+### To get all the testcases name into a file run below command
+python testcasename.py > test_cases.txt

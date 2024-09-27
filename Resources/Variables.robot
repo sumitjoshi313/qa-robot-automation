@@ -9,7 +9,7 @@ ${env}                    uat
 #&{VALID_PASSWORD}         uat=584TuDqvDB&P$y                    production=v*9&h8qSvBM%0J
 &{LOGGED_IN_USERNAME}     uat=Satish Kumar                      production=Satish Kumar
 #&{LOGGED_IN_USERNAME}     uat=Satish Kumar                      production=Matt Loveday
-&{NEW_ASSIGNE}            uat=Vaishakh                          production=Vaishakh
+&{NEW_ASSIGNE}            uat=Vaishakh Pai                          production=Vaishakh Pai
 #${VALID_USERNAME}         satish.kumar+658@zinc.systems
 #${VALID_PASSWORD}         &4Z4UjUB8M!
 ${INVALID_USERNAME}       satish.kumar+658@zinc.syst
@@ -444,6 +444,8 @@ ${TASK_ASSIGNED_TO_LABEL}     xpath=//label[text()='Assigned To']
 ${TASK_ASSIGNED_TO_FIELD}     id=share-with-idinput
 ${TASK_ASSIGNED_TO_SEARCH_BOX}                xpath=//input[@placeholder="Search"]
 ${TASK_ASSIGNED_TO_SEARCHED_RESULT}           xpath=//*[@class='zd-select-option']
+${TASK_ASSIGNED_TO_CHANGE_REASON_LABEL}           xpath=//label[text()='Reason For Re-assigning Task']
+${TASK_ASSIGNED_TO_CHANGE_REASON}           xpath=//textarea[@id='task-assigned-change']
 ${TASK_DUE_DATE_TIME_LABEL}           xpath=//label[text()='Due Date & Time']
 ${TASK_DUE_DATE_TIME}           id=task-due-date
 ${TASK_INSTRUCTIONS_LABEL}           xpath=//label[text()='Instructions']
@@ -643,3 +645,11 @@ ${RESPONSE_CANCEL_OPTION}      xpath=//button[text()='Cancel']
 ${BACK_TO_RESPONSE_FORM_LIST}      xpath=//i[@class="fal fa-arrow-left"]
 ${CANCEL_RESPONSE_FORM_SUBMISSION_POPUP}      xpath=//div[text()=' You are about to cancel this response form submission and all data entered will be lost. Are you sure you wish to proceed? ']
 ${RESPONSE_DELETED_SUCCESS_TOAST}   Response deleted successfully
+
+${PAGES_NAME}      xpath=//i/following-sibling::div[contains(@id,'dynamic-page-title')]
+${PEOPLE_DASHBOARD_PAGE_EDIT}      xpath=//*[text()='People']/parent::div/span/button
+${ALL_RECORDS_EVENT_PAGE_EDIT}      xpath=//*[text()='All Records']/parent::div/span/button
+${TASKS_PAGE_EDIT}      xpath=//*[text()='Tasks']/parent::div/span/button
+${REORDER_TABS_BUTTON}      id=btn-reorder-tabs
+${REORDER_TABS_POPUP_HEADER}      xpath=//h3/span[text()=' Drag and drop to reorder tabs ']
+${TABS_NAME}      xpath=//*[@id='order-page-tabs']/div/div

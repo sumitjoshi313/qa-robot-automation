@@ -10,7 +10,7 @@ Test Teardown    Stop Test Case Recording
 Suite Teardown   Close Browser
 
 *** Test Cases ***
-Valid Dashboard Page
+Validate Dashboard Page Elements
     [Documentation]    Test the Dashboard page elements
     [Tags]  Dashboard
     Navigate To DashBoard Page

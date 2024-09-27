@@ -26,7 +26,7 @@ Add And Verify New Dashboard Page
     Wait Until Element Is Visible  ${DASHBOARD_ADD_PAGE_BUTTON}  15  Add page button in dashboard is not shown
     click element  ${DASHBOARD_ADD_PAGE_BUTTON}
     Wait Until Element Is Visible  ${DASHBOARD_ADD_PAGE_TITLE}  15  Add page slideout form is not shown
-    Wait Until Element Is Visible  ${DASHBOARD_NAME_FIELD}  5  Name field is not shown in slideout
+    Wait Until Element Is Visible  ${DASHBOARD_NAME_FIELD}  15  Name field is not shown in slideout
     Input Text    ${DASHBOARD_NAME_FIELD}    ${Name}
     sleep  1
     Wait Until Element Is Visible  ${DASHBOARD_DESCRIPTION_FIELD}  5  Description field is not shown in slideout
@@ -40,8 +40,9 @@ Add And Verify New Dashboard Page
     Wait Until Element Is Visible  ${DASHBOARD_ICON_RESULT_ITEM}  5  Dashboard icon not shown
     click element  ${DASHBOARD_ICON_RESULT_ITEM}
     run keyword and continue on failure  Wait Until Element Is Visible  ${DASHBOARD_CLOSE_BUTTON}  2  Close button is not shown
-    click element  ${DASHBOARD_SAVE_BUTTON}
     sleep  2
+    click element  ${DASHBOARD_SAVE_BUTTON}
+    sleep  10
     wait until page contains element   ${DASHBOARD_PAGE1_NAME}   15
     scroll element into view  ${DASHBOARD_PAGE1_NAME}
     run keyword and continue on failure  wait until element contains   ${DASHBOARD_PAGE1_NAME}   ${Name}   15
@@ -83,6 +84,7 @@ Add Incidents List Widget In DashBoard Page
     sleep  2
     wait until element is visible  ${DASHBOARD_LIST_WIDGET_OPTION}  5  List widget option is not shown
     click element   ${DASHBOARD_LIST_WIDGET_OPTION}
+    sleep  2
     wait until element is visible  ${DASHBOARD_ADD_WIDGET_SLIDEOUT}  5  Add widget slideout is not shown
     wait until element is visible  ${DASHBOARD_WIDGET_TYPE_SELECTED}  5   widget Type is not shown
     element should contain  ${DASHBOARD_WIDGET_TYPE_SELECTED}   List Widget
@@ -109,7 +111,7 @@ Add Incidents List Widget In DashBoard Page
     click element    ${DASHBOARD_SUBMIT_BUTTON}
     wait until element is visible    ${DASHBOARD_SAVE_BUTTON}
     click element    ${DASHBOARD_SAVE_BUTTON}
-    sleep  5
+    sleep  10
     ${status}  run keyword and return status  wait until element is visible  xpath=//h3[@class="m-portlet__head-text" and contains(text(),'${Name}')]   15
     run keyword if    '${status}'=='False'       Reload Page And Allow Location Access
     scroll element into view  //*[text()='${Created_DashboardPage_Name}']
@@ -180,7 +182,9 @@ Add A Global Incident Filter In Dashboard Page
     Wait Until Element Is Visible    ${QUERY_BUILDER_RUN_BUTTON}
     Wait Until Element Is Visible    ${QUERY_BUILDER_GLOBAL_FILTER_TOGGLE}
     capture page screenshot
+    sleep  3
     click element  ${QUERY_BUILDER_SAVE_AND_RUN_BUTTON}
+    sleep  3
     set suite variable  ${Created_Global_Incident_Filter_Name}  ${Name}
     set suite variable  ${Selected_Global_Incident_Filter_Value}  ${value}
     wait until page does not contain element  ${AG_LOADING}   30

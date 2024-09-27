@@ -1113,6 +1113,7 @@ Link Event To Task
 Update Task And Verify Data
     sleep  3
     wait until element is visible   ${COLUMNS_TASK_REFERENCE}  5  Task reference is not shown
+    ${TASK_REFERENCE}  get text   ${COLUMNS_TASK_REFERENCE}
     click element  ${COLUMNS_TASK_REFERENCE}
     wait until element is visible   ${TASK_PREVIEW_PAGE_UPDATE_TASK_BUTTON}  15  Update Task button is not shown
     click element  ${TASK_PREVIEW_PAGE_UPDATE_TASK_BUTTON}
@@ -1368,3 +1369,38 @@ Validate Event Detail Page is opened
     wait until element is visible      ${EVENT_BREADCRUMBS}   30   Failed to see incident id, hence failed to create new event
     ${breadcrumb} =   get text   ${EVENT_BREADCRUMBS}
     should contain  ${breadcrumb}  ${reference}
+
+Get Event Title From Detail Page
+    wait until element is visible      ${EVENT_ID}   30   Failed to see incident id, hence failed to create new event
+    ${ID} =   get text   ${EVENT_ID}
+    log to console  Event Title is '${ID}'
+    capture page screenshot
+    [Return]   ${ID}
+
+Update Assigned To For Task
+    sleep  3
+    wait until element is visible   ${COLUMNS_TASK_REFERENCE}  5  Task reference is not shown
+    ${TASK_REFERENCE}  get text   ${COLUMNS_TASK_REFERENCE}
+    click element  ${COLUMNS_TASK_REFERENCE}
+    wait until element is visible   ${TASK_PREVIEW_PAGE_UPDATE_TASK_BUTTON}  15  Update Task button is not shown
+    click element  ${TASK_PREVIEW_PAGE_UPDATE_TASK_BUTTON}
+    sleep  2
+    wait until element is visible  ${TASK_PREVIEW_PAGE_ASSIGNED_TO}
+    ${assigned}  GET TEXT  ${TASK_PREVIEW_PAGE_ASSIGNED_TO}
+    wait until page contains element  ${TASK_ASSIGNED_TO_FIELD}  5  Assigned To label is not shown
+    click element  ${TASK_ASSIGNED_TO_FIELD}
+    wait until element is visible  ${TASK_ASSIGNED_TO_SEARCH_BOX}  5  Search box is not shown
+     ${NEW_ASSIGNE}  Run Keyword If    '${assigned}' == '${LOGGED_IN_USERNAME.${env}}'    set variable  ${NEW_ASSIGNE.${env}}
+    ...    ELSE    set variable  ${LOGGED_IN_USERNAME.${env}}
+    input text  ${TASK_ASSIGNED_TO_SEARCH_BOX}  ${NEW_ASSIGNE}
+    sleep  3
+    wait until element is visible  ${TASK_ASSIGNED_TO_SEARCHED_RESULT}  5
+    click element  ${TASK_ASSIGNED_TO_SEARCHED_RESULT}
+    sleep  1
+    wait until element is visible   ${TASK_ASSIGNED_TO_CHANGE_REASON_LABEL}  5  Reason For Re-assigning Task label is not found
+    wait until element is visible   ${TASK_ASSIGNED_TO_CHANGE_REASON}  5  Reason For Re-assigning Task text field is not found
+    input text   ${TASK_ASSIGNED_TO_CHANGE_REASON}  Task reassigned through automation
+    wait until page contains element  ${TASK_SLIDEOUT_SAVE_BUTTON}  5  Save button not shown in Add task slideout
+    capture page screenshot
+    click element  ${TASK_SLIDEOUT_SAVE_BUTTON}
+    [Return]  ${TASK_REFERENCE}   ${NEW_ASSIGNE}

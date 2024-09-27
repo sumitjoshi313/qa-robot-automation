@@ -38,7 +38,7 @@ Search For Event
 View The Searched Event
     wait until element is visible  ${VIEW_SEARCHED_RESULT}   10  View button for searched event is not shown
     click element  ${VIEW_SEARCHED_RESULT}
-    sleep  5
+    sleep  10
 
 Edit The Searched Event
     wait until element is visible  ${EDIT_SEARCHED_RESULT}   10  Edit button for searched event is not shown
