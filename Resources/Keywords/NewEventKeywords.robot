@@ -1249,7 +1249,7 @@ Change The Event Priority
     ${selected_priority}  GET VALUE  ${CHANGE_PRIORITY_DROPDOWN}
     click element  ${CHANGE_PRIORITY_SLIDEOUT_SAVE_BUTTON}
     wait until page contains  ${CHANGE_PRIORITY_SUCCESS_TOAST_MESSAGE}   15  Failed to show "Assigned Incident Successfully"
-    sleep  2
+    sleep  5
     [Return]  ${selected_priority}
 
 Select_Any_Priority_Except_Current
