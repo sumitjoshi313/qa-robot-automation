@@ -29,6 +29,8 @@ Add_Vehicle_Response_Form_Details_And_Return_Data
     ${Vehicle_Description_Value}=    Set Variable    Automation Description ${Current_Time}
     wait until page contains element   ${VEHICLE_FORM_TITLE}    10    Vehicle form title is not shown
     scroll element into view   ${VEHICLE_FORM_TITLE}
+    sleep  5
+    capture page screenshot
     Wait Until Element Is Visible    ${VEHICLE_REG_NO_HINT_TEXT}    20    Vehicle Reg. No. hint text not shown
     Wait Until Element Is Visible    ${VEHICLE_REG_NO_PLACEHOLDER}    10    Vehicle Reg. No. placeholder not shown
     Input Text    ${VEHICLE_REG_NO_PLACEHOLDER}    ${Vehicle_Reg_No_Value}
